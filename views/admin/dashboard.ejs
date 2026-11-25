@@ -1,0 +1,57 @@
+<% layout("/layouts/boilerplate") -%>
+
+<section class="admin-page">
+  <div class="shell">
+    <div class="admin-heading">
+      <div><p class="eyebrow">Administrator workspace</p><h1>Your <em>dashboard.</em></h1></div>
+      <a class="text-link" href="/admin/contacts">All enquiries <span>→</span></a>
+    </div>
+
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Team access</p><h2>Administrators</h2></div></div>
+      <form class="invite-form" action="/admin/admins" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="invite-email">Invite a new administrator</label>
+        <div class="invite-controls">
+          <input id="invite-email" name="email" type="email" maxlength="254" placeholder="colleague@example.com" required>
+          <button class="button button-primary" type="submit">Send invitation <span>↗</span></button>
+        </div>
+        <p class="form-privacy">They’ll receive a one-time link to create their own password. The link expires in 24 hours.</p>
+      </form>
+      <div class="admin-list">
+        <% administrators.forEach((administrator) => { %>
+          <div class="admin-row">
+            <div class="avatar-mark"><%= (administrator.name || administrator.email).charAt(0).toUpperCase() %></div>
+            <div class="admin-identity"><strong><%= administrator.name %></strong><span><%= administrator.email %></span></div>
+            <span class="status-pill <%= administrator.isActive && administrator.isVerified ? 'status-active' : 'status-pending' %>">
+              <%= administrator.isActive && administrator.isVerified ? "Active" : "Pending setup" %>
+            </span>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Website enquiries</p><h2>Recent messages</h2></div><a class="text-link" href="/admin/contacts">View all <span>→</span></a></div>
+      <% if (contacts.length) { %>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>From</th><th>Topic</th><th>Received</th><th>Status</th></tr></thead>
+            <tbody>
+              <% contacts.forEach((contact) => { %>
+                <tr>
+                  <td><strong><%= contact.name %></strong><span><%= contact.email %></span></td>
+                  <td><%= contact.subject %></td>
+                  <td><%= new Date(contact.msgDate).toLocaleDateString() %></td>
+                  <td><span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>"><%= contact.isSeen ? "Read" : "New" %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="empty-state">No enquiries yet. New contact form messages will appear here.</p>
+      <% } %>
+    </section>
+  </div>
+</section>

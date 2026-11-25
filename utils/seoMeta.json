@@ -1,0 +1,47 @@
+{
+  "/": {
+    "title": "Zohostar | Thoughtful Zoho Solutions for Business",
+    "description": "Zohostar helps businesses set up and connect Zoho CRM, Books, Desk, Inventory, People, Projects, Campaigns, Analytics, Creator and other Zoho workflows.",
+    "keywords": "Zohostar, Zoho CRM setup, Zoho Books, Zoho Desk, Zoho Inventory, Zoho Campaigns, Zoho Analytics, Zoho implementation"
+  },
+  "/about": {
+    "title": "About Zohostar | Human-first Zoho Services",
+    "description": "Learn about Zohostar's considered, practical approach to helping businesses make better use of Zoho applications.",
+    "keywords": "about Zohostar, Zoho business solutions, Zoho consulting"
+  },
+  "/services": {
+    "title": "Zoho Services | Zohostar",
+    "description": "Explore practical Zoho CRM, Books, Inventory, Desk, People, Projects, Creator and integration services from Zohostar.",
+    "keywords": "Zoho CRM services, Zoho Books setup, Zoho Desk, Zoho Inventory, Zoho Creator"
+  },
+  "/projects": {
+    "title": "Project Examples | Zohostar",
+    "description": "Illustrative examples of CRM, finance and customer-support workflows Zohostar can help businesses shape.",
+    "keywords": "Zoho project examples, CRM workflows, business operations"
+  },
+  "/contact": {
+    "title": "Contact Zohostar | Start a Conversation",
+    "description": "Contact Zohostar to discuss your business workflows, Zoho applications and service requirements.",
+    "keywords": "contact Zohostar, Zoho business enquiry"
+  },
+  "/privacy": {
+    "title": "Privacy Policy | Zohostar",
+    "description": "Read the Zohostar website privacy information and learn how contact enquiries are handled.",
+    "keywords": "Zohostar privacy policy"
+  },
+  "/terms": {
+    "title": "Terms of Use | Zohostar",
+    "description": "Review the draft terms for using the Zohostar website and requesting services.",
+    "keywords": "Zohostar terms of use"
+  },
+  "/login": {
+    "title": "Administrator Sign In | Zohostar",
+    "description": "Secure administrator sign in for the Zohostar business website.",
+    "keywords": "Zohostar administrator login"
+  },
+  "/signup": {
+    "title": "Administrator Setup | Zohostar",
+    "description": "One-time initial administrator setup for Zohostar.",
+    "keywords": "Zohostar initial administrator setup"
+  }
+}

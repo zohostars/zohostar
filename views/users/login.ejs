@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate") -%>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <p class="eyebrow">Administrator access</p>
+    <h1>Welcome <em>back.</em></h1>
+    <p class="auth-intro">Sign in with your administrator email and password. We’ll send a one-time code to your email to finish signing in.</p>
+    <form action="/login" method="POST" class="auth-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="login-email">Email address</label>
+      <input id="login-email" type="email" name="email" autocomplete="username" maxlength="254" required>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+      <button class="button button-primary button-wide" type="submit">Continue to email code <span>↗</span></button>
+    </form>
+    <% if (initialSignupOpen) { %>
+      <p class="auth-footnote">First time here? <a href="/signup">Create the initial administrator account</a>.</p>
+    <% } %>
+    <a class="text-link" href="/">Return to website <span>→</span></a>
+  </div>
+</section>

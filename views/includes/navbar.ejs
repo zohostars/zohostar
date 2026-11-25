@@ -1,0 +1,29 @@
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Zohostar home">
+      <img src="/images/logo.jpeg" alt="" class="brand-mark">
+      <span>Zohostar</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span></span><span></span>
+    </button>
+    <div id="primary-nav" class="nav-links">
+      <a href="/services">Services</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <% if (currUser && currUser.role === "admin") { %>
+        <a class="nav-admin" href="/admin/dashboard">Admin dashboard</a>
+        <form action="/logout" method="POST" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="nav-signout">Sign out</button>
+        </form>
+      <% } %>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,41 @@
+<% layout("/layouts/boilerplate") -%>
+
+<section class="admin-page">
+  <div class="shell">
+    <div class="admin-heading">
+      <div><p class="eyebrow">Administrator workspace</p><h1>Contact <em>enquiries.</em></h1></div>
+      <a class="text-link" href="/admin/dashboard">Back to dashboard <span>→</span></a>
+    </div>
+    <div class="filter-links">
+      <a class="<%= filter === 'all' ? 'filter-current' : '' %>" href="/admin/contacts">All</a>
+      <a class="<%= filter === 'unread' ? 'filter-current' : '' %>" href="/admin/contacts?filter=unread">New</a>
+      <a class="<%= filter === 'read' ? 'filter-current' : '' %>" href="/admin/contacts?filter=read">Read</a>
+    </div>
+    <% if (contacts.length) { %>
+      <div class="enquiry-list">
+        <% contacts.forEach((contact) => { %>
+          <article class="enquiry-card">
+            <div class="enquiry-topline">
+              <div><h2><%= contact.name %></h2><a href="mailto:<%= contact.email %>"><%= contact.email %></a></div>
+              <span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>"><%= contact.isSeen ? "Read" : "New" %></span>
+            </div>
+            <p class="enquiry-topic"><%= contact.subject %> · <%= new Date(contact.msgDate).toLocaleString() %></p>
+            <p class="enquiry-message"><%= contact.message %></p>
+            <div class="enquiry-actions">
+              <form action="/admin/contacts/<%= contact._id %>/toggle-seen?_method=PATCH" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="text-link" type="submit">Mark as <%= contact.isSeen ? "new" : "read" %> <span>→</span></button>
+              </form>
+              <form action="/admin/contacts/<%= contact._id %>?_method=DELETE" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="text-link text-danger" type="submit">Delete <span>×</span></button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty-state admin-panel">There are no messages in this view.</p>
+    <% } %>
+  </div>
+</section>

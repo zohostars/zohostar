@@ -1,0 +1,20 @@
+<% layout("/layouts/boilerplate") -%>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <p class="eyebrow">Email verification</p>
+    <h1>Check your <em>inbox.</em></h1>
+    <p class="auth-intro">We sent a six-digit code to <strong><%= email %></strong>. Enter it below to verify the first administrator email.</p>
+    <form action="/signup/verify" method="POST" class="auth-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="signup-otp">Verification code</label>
+      <input id="signup-otp" class="otp-input" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <button class="button button-primary button-wide" type="submit">Verify email <span>↗</span></button>
+    </form>
+    <form action="<%= resendPath %>" method="POST" class="resend-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="email" value="<%= email %>">
+      <button class="text-link" type="submit">Send a new code <span>→</span></button>
+    </form>
+  </div>
+</section>

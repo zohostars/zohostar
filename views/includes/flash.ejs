@@ -1,0 +1,7 @@
+<div class="flash-messages" aria-live="polite">
+  <% ["success", "error", "info", "warning", "primary"].forEach((type) => { %>
+    <% if (locals[type] && locals[type].length) { %>
+      <div class="flash-message flash-<%= type %>" role="status"><%= locals[type][0] %></div>
+    <% } %>
+  <% }) %>
+</div>
