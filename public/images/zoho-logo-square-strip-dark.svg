@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640" width="640" height="640">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="383" y1="0" x2="760" y2="0">
+      <stop offset="0" stop-color="#d9533c"/>
+      <stop offset="0.125" stop-color="#b98f3a"/>
+      <stop offset="0.19" stop-color="#6f9a3c"/>
+      <stop offset="0.31" stop-color="#1fa35a"/>
+      <stop offset="0.5" stop-color="#1a9aa0"/>
+      <stop offset="0.62" stop-color="#1f8fd0"/>
+      <stop offset="0.85" stop-color="#f2b320"/>
+      <stop offset="1" stop-color="#f2b320"/>
+    </linearGradient>
+    <clipPath id="inStar"><path d="M569.1,17.1 L525.6,156.8 L378.9,156.8 L377.8,160.4 L500.1,243.3 L451.6,384.8 L454.7,387.1 L571.0,297.1 L689.3,387.1 L692.4,384.8 L641.9,243.3 L765.2,160.4 L764.1,156.8 L616.4,156.8 L572.9,17.1 Z"/></clipPath>
+    <clipPath id="outStar"><path clip-rule="evenodd" d="M-400,-400 H1400 V1400 H-400 Z M569.1,17.1 L525.6,156.8 L378.9,156.8 L377.8,160.4 L500.1,243.3 L451.6,384.8 L454.7,387.1 L571.0,297.1 L689.3,387.1 L692.4,384.8 L641.9,243.3 L765.2,160.4 L764.1,156.8 L616.4,156.8 L572.9,17.1 Z"/></clipPath>
+    <g id="word">
+      <rect x="111" y="187" width="99" height="2.4"/>
+      <polygon points="192.4,188 209,188 116,307 99.6,307"/>
+      <rect x="100" y="305" width="118" height="2.4"/>
+      <path fill-rule="evenodd" d="M210,247.5 a61,60.5 0 1,0 122,0 a61,60.5 0 1,0 -122,0 Z M226,247.5 a45,57.8 0 1,0 90,0 a45,57.8 0 1,0 -90,0 Z"/>
+      <rect x="337" y="188" width="13" height="119"/>
+      <rect x="419" y="188" width="13" height="119"/>
+      <rect x="350" y="245" width="69" height="2.2"/>
+      <path fill-rule="evenodd" d="M438,247.5 a61,60.5 0 1,0 122,0 a61,60.5 0 1,0 -122,0 Z M454,247.5 a45,57.8 0 1,0 90,0 a45,57.8 0 1,0 -90,0 Z"/>
+    </g>
+  </defs>
+  <g transform="translate(-337.22 87.70) scale(1.15)">
+    <path fill="url(#g)" d="M569.1,17.1 L525.6,156.8 L378.9,156.8 L377.8,160.4 L500.1,243.3 L451.6,384.8 L454.7,387.1 L571.0,297.1 L689.3,387.1 L692.4,384.8 L641.9,243.3 L765.2,160.4 L764.1,156.8 L616.4,156.8 L572.9,17.1 Z"/>
+    <g clip-path="url(#inStar)">
+      <rect x="300" y="174.0" width="600" height="100.0" fill="#000"/>
+      <use xlink:href="#word" fill="#fff" transform="translate(341.43 51.83) scale(0.6957)"/>
+    </g>
+    <g clip-path="url(#outStar)">
+      <use xlink:href="#word" fill="#f3f4f6" transform="translate(341.43 51.83) scale(0.6957)"/>
+    </g>
+  </g>
+</svg>

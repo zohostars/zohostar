@@ -1,18 +1,17 @@
 <header class="site-header">
   <nav class="site-nav shell" aria-label="Main navigation">
     <a class="brand" href="/" aria-label="Zohostar home">
-      <img src="/images/logo.jpeg" alt="" class="brand-mark">
-      <span>Zohostar</span>
+      <img src="/images/zohostar-logo.svg" alt="Zohostar" class="brand-mark">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="sr-only">Toggle navigation</span>
-      <span></span><span></span>
+      <span class="menu-line-one"></span><span class="menu-line-two"></span>
     </button>
     <div id="primary-nav" class="nav-links">
-      <a href="/services">Services</a>
-      <a href="/projects">Projects</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
+      <a href="/" class="<%= currentPath === "/" ? "is-active" : "" %>" <%= currentPath === "/" ? 'aria-current="page"' : "" %>>Home</a>
+      <a href="/services" class="<%= currentPath === "/services" ? "is-active" : "" %>" <%= currentPath === "/services" ? 'aria-current="page"' : "" %>>Services</a>
+      <a href="/projects" class="<%= currentPath === "/projects" ? "is-active" : "" %>" <%= currentPath === "/projects" ? 'aria-current="page"' : "" %>>Projects</a>
+      <a href="/contact" class="<%= currentPath === "/contact" ? "is-active" : "" %>" <%= currentPath === "/contact" ? 'aria-current="page"' : "" %>>Contact</a>
       <% if (currUser && currUser.role === "admin") { %>
         <a class="nav-admin" href="/admin/dashboard">Admin dashboard</a>
         <form action="/logout" method="POST" class="inline-form">
