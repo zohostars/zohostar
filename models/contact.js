@@ -14,10 +14,13 @@ const contactSchema = new mongoose.Schema({
   subject: {
     type: String,
     enum: [
+      "Website design or development",
+      "Custom web app or portal",
       "Zoho CRM",
       "Zoho Books or Inventory",
       "Zoho Desk or customer support",
       "Zoho People, Projects or collaboration",
+      "Integrations or workflow automation",
       "Custom app or integration",
       "Something else",
     ],

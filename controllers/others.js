@@ -2,17 +2,26 @@ const Contact = require("../models/contact");
 
 module.exports.contact = async (req, res) => {
   try {
-    const name = String(req.body.name || "").trim();
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const subject = String(req.body.subject || "").trim();
-    const message = String(req.body.message || "").trim();
+    const body = req.body || {};
+    const fields = [body.name, body.email, body.subject, body.message];
+    if (!fields.every((field) => typeof field === "string")) {
+      req.flash("error", "Please check the contact form and try again.");
+      return res.redirect("/contact");
+    }
+
+    const [rawName, rawEmail, rawSubject, rawMessage] = fields;
+    const name = rawName.trim();
+    const email = rawEmail.trim().toLowerCase();
+    const subject = rawSubject.trim();
+    const message = rawMessage.trim();
+    const validSubject = Contact.schema.path("subject").enumValues.includes(subject);
 
     if (
       !name ||
       name.length > 100 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       email.length > 254 ||
-      !subject ||
+      !validSubject ||
       !message ||
       message.length > 5000
     ) {

@@ -1,5 +1,10 @@
 const express = require("express");
-const { isLoggedIn, isAdmin, verifyCsrfToken } = require("../middleware");
+const {
+  isLoggedIn,
+  isAdmin,
+  verifyCsrfToken,
+  adminInviteLimiter,
+} = require("../middleware");
 const adminController = require("../controllers/admin");
 
 const router = express.Router();
@@ -15,6 +20,6 @@ router.get("/contacts", adminController.contactSubmissions);
 router.get("/contacts/:id/details", adminController.getContactDetails);
 router.patch("/contacts/:id/toggle-seen", adminController.toggleSeen);
 router.delete("/contacts/:id", adminController.deleteContact);
-router.post("/admins", adminController.inviteAdministrator);
+router.post("/admins", adminInviteLimiter, adminController.inviteAdministrator);
 
 module.exports = router;

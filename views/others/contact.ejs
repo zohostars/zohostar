@@ -21,6 +21,7 @@
       <p class="contact-placeholder">Phone and office address will be added when confirmed.</p>
     </div>
     <form class="contact-form" action="/contact" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="contact-name">Your name</label>
       <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
 

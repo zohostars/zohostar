@@ -1,7 +1,9 @@
 const express = require("express");
 const router = express.Router();
 const othersController = require("../controllers/others");
+const { verifyCsrfToken, contactSubmissionLimiter } = require("../middleware");
 
-router.post("/contact", othersController.contact);
+router.use(verifyCsrfToken);
+router.post("/contact", contactSubmissionLimiter, othersController.contact);
 
 module.exports = router;

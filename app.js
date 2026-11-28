@@ -45,8 +45,8 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 app.use(helmet());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "64kb" }));
+app.use(express.urlencoded({ extended: true, limit: "64kb", parameterLimit: 20 }));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
@@ -128,6 +128,12 @@ app.all(/.*/, (req, res, next) => {
 app.use((err, req, res, next) => {
   if (res.headersSent) {
     return next(err); // agar response already sent ho, dobara send mat karo
+  }
+  if (err.type === "entity.too.large") {
+    return res.status(413).send("Request body is too large.");
+  }
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).send("Invalid request body.");
   }
   let { statusCode = 500, message = "Something went wrong!" } = err;
   res.status(statusCode).render("error.ejs", { message, statusCode });

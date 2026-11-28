@@ -1,4 +1,36 @@
 const crypto = require("crypto");
+const { rateLimit } = require("express-rate-limit");
+
+const createRateLimiter = (limit, windowMs, message) =>
+  rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, res) =>
+      res.status(429).render("error.ejs", { message, statusCode: 429 }),
+  });
+
+module.exports.contactSubmissionLimiter = createRateLimiter(
+  5,
+  15 * 60 * 1000,
+  "Too many contact submissions. Please wait before trying again.",
+);
+module.exports.authenticationLimiter = createRateLimiter(
+  10,
+  15 * 60 * 1000,
+  "Too many authentication attempts. Please wait before trying again.",
+);
+module.exports.verificationCodeLimiter = createRateLimiter(
+  3,
+  60 * 60 * 1000,
+  "Too many verification code requests. Please wait before trying again.",
+);
+module.exports.adminInviteLimiter = createRateLimiter(
+  5,
+  60 * 60 * 1000,
+  "Too many administrator invitations. Please wait before trying again.",
+);
 
 module.exports.setCsrfToken = (req, res, next) => {
   if (!req.session.csrfToken) {
@@ -13,8 +45,10 @@ module.exports.verifyCsrfToken = (req, res, next) => {
   const submitted = String(req.body?._csrf || "");
   const expected = req.session.csrfToken || "";
   const validFormat = /^[a-f0-9]{64}$/.test(submitted);
+  const validExpectedFormat = /^[a-f0-9]{64}$/.test(expected);
   if (
     !validFormat ||
+    !validExpectedFormat ||
     !expected ||
     !crypto.timingSafeEqual(Buffer.from(submitted), Buffer.from(expected))
   ) {
