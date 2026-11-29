@@ -4,7 +4,10 @@
   <div class="shell">
     <div class="admin-heading">
       <div><p class="eyebrow">Administrator workspace</p><h1>Your <em>dashboard.</em></h1></div>
-      <a class="text-link" href="/admin/contacts">All enquiries <span>→</span></a>
+      <div class="admin-heading-actions">
+        <a class="text-link" href="/admin/settings">Website settings <span>→</span></a>
+        <a class="text-link" href="/admin/contacts">All enquiries<% if (unreadCount) { %> (<%= unreadCount %> new)<% } %> <span>→</span></a>
+      </div>
     </div>
 
     <section class="admin-panel">
@@ -32,18 +35,45 @@
     </section>
 
     <section class="admin-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Email notifications</p><h2>Contact enquiries</h2></div>
+      </div>
+      <form class="invite-form" action="/admin/settings/contact-email" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="contact-notification-email">Send new enquiries to</label>
+        <div class="invite-controls">
+          <input
+            id="contact-notification-email"
+            name="contactNotificationEmail"
+            type="email"
+            value="<%= notificationEmail %>"
+            maxlength="254"
+            autocomplete="email"
+            required>
+          <button class="button button-primary" type="submit">Save recipient <span>↗</span></button>
+        </div>
+        <p class="form-privacy">New contact submissions will be emailed to this address. Replies go to the person who submitted the enquiry.</p>
+      </form>
+    </section>
+
+    <section class="admin-panel">
       <div class="panel-heading"><div><p class="eyebrow">Website enquiries</p><h2>Recent messages</h2></div><a class="text-link" href="/admin/contacts">View all <span>→</span></a></div>
       <% if (contacts.length) { %>
         <div class="table-wrap">
           <table class="admin-table">
-            <thead><tr><th>From</th><th>Topic</th><th>Received</th><th>Status</th></tr></thead>
+            <thead><tr><th>From</th><th>Topic</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               <% contacts.forEach((contact) => { %>
-                <tr>
+                <tr data-contact-card data-contact-id="<%= contact._id %>" data-is-seen="<%= contact.isSeen %>">
                   <td><strong><%= contact.name %></strong><span><%= contact.email %></span></td>
                   <td><%= contact.subject %></td>
-                  <td><%= new Date(contact.msgDate).toLocaleDateString() %></td>
-                  <td><span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>"><%= contact.isSeen ? "Read" : "New" %></span></td>
+                  <td><%= formatDateTime(contact.msgDate) %></td>
+                  <td><span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>" data-contact-status><%= contact.isSeen ? "Read" : "New" %></span></td>
+                  <td class="admin-contact-actions">
+                    <button class="text-link" type="button" data-view-contact>View <span>→</span></button>
+                    <button class="text-link" type="button" data-toggle-contact-read>Mark as <%= contact.isSeen ? "new" : "read" %></button>
+                    <span class="settings-feedback" data-contact-feedback role="status"></span>
+                  </td>
                 </tr>
               <% }) %>
             </tbody>
@@ -53,5 +83,6 @@
         <p class="empty-state">No enquiries yet. New contact form messages will appear here.</p>
       <% } %>
     </section>
+    <%- include("contact-modal.ejs") %>
   </div>
 </section>

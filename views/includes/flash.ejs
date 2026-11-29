@@ -1,7 +1,16 @@
-<div class="flash-messages" aria-live="polite">
-  <% ["success", "error", "info", "warning", "primary"].forEach((type) => { %>
-    <% if (locals[type] && locals[type].length) { %>
-      <div class="flash-message flash-<%= type %>" role="status"><%= locals[type][0] %></div>
+<%
+  const flashMessages = [
+    ["success", success],
+    ["error", error],
+    ["info", info],
+    ["warning", warning],
+    ["primary", primary],
+  ];
+%>
+<div class="flash-messages" aria-live="polite" aria-atomic="true">
+  <% flashMessages.forEach(([type, messages]) => { %>
+    <% if (messages && messages.length) { %>
+      <div class="flash-message flash-<%= type %>" role="<%= type === 'error' ? 'alert' : 'status' %>"><%= messages[0] %></div>
     <% } %>
   <% }) %>
 </div>

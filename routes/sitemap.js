@@ -14,4 +14,11 @@ router.get("/sitemap.xml", (req, res) => {
   );
 });
 
+router.get("/robots.txt", (req, res) => {
+  const baseUrl = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
+  res.type("text/plain").send(
+    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /signup\n\nSitemap: ${baseUrl}/sitemap.xml\n`,
+  );
+});
+
 module.exports = router;

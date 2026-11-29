@@ -1,17 +1,23 @@
 <header class="site-header">
   <nav class="site-nav shell" aria-label="Main navigation">
     <a class="brand" href="/" aria-label="Zohostar home">
-      <img src="/images/zohostar-logo.svg" alt="Zohostar" class="brand-mark">
+      <img
+        src="<%= optimizeImageUrl(siteContent.brand.logoUrl || '/images/zohostar-logo.svg', 'brand') %>"
+        alt="Zohostar"
+        class="brand-mark"
+        data-default-logo="<%= !siteContent.brand.logoUrl || siteContent.brand.logoUrl === '/images/zohostar-logo.svg' %>">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="sr-only">Toggle navigation</span>
       <span class="menu-line-one"></span><span class="menu-line-two"></span>
     </button>
     <div id="primary-nav" class="nav-links">
-      <a href="/" class="<%= currentPath === "/" ? "is-active" : "" %>" <%= currentPath === "/" ? 'aria-current="page"' : "" %>>Home</a>
-      <a href="/services" class="<%= currentPath === "/services" ? "is-active" : "" %>" <%= currentPath === "/services" ? 'aria-current="page"' : "" %>>Services</a>
-      <a href="/projects" class="<%= currentPath === "/projects" ? "is-active" : "" %>" <%= currentPath === "/projects" ? 'aria-current="page"' : "" %>>Projects</a>
-      <a href="/contact" class="<%= currentPath === "/contact" ? "is-active" : "" %>" <%= currentPath === "/contact" ? 'aria-current="page"' : "" %>>Contact</a>
+      <% siteContent.navigation.links.forEach((link) => {
+        const path = link.url.split(/[?#]/)[0] || "/";
+        const isActive = currentPath === path;
+      %>
+        <a href="<%= link.url %>" class="<%= isActive ? 'is-active' : '' %>" <%= isActive ? 'aria-current="page"' : '' %>><%= link.label %></a>
+      <% }) %>
       <% if (currUser && currUser.role === "admin") { %>
         <a class="nav-admin" href="/admin/dashboard">Admin dashboard</a>
         <form action="/logout" method="POST" class="inline-form">

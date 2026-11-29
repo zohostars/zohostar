@@ -9,6 +9,17 @@ const siteSettingSchema = new mongoose.Schema(
     },
     adminSetupLock: String,
     adminSetupLockExpires: Date,
+    contactNotificationEmail: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      maxlength: 254,
+      match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    },
+    websiteContent: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
   },
   { versionKey: false },
 );

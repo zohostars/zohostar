@@ -25,6 +25,9 @@ const adminRouter = require("./routes/admin.js");
 const othersRouter = require("./routes/others.js");
 const sitemapRouter = require("./routes/sitemap.js");
 const seoMeta = require("./utils/seoMeta.json");
+const formatDateTime = require("./utils/dateTime.js");
+const { getSiteContent } = require("./utils/siteContent.js");
+const optimizeImageUrl = require("./utils/optimizeImageUrl.js");
 
 const dbUrl = process.env.ATLASDB_URL || process.env.ATLUSDB_URL;
 const sessionSecret = process.env.SECRET;
@@ -44,11 +47,21 @@ async function main() {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        "img-src": ["'self'", "data:", "https://res.cloudinary.com"],
+      },
+    },
+  }),
+);
 app.use(express.json({ limit: "64kb" }));
 app.use(express.urlencoded({ extended: true, limit: "64kb", parameterLimit: 20 }));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
+app.use("/", sitemapRouter);
 app.use(express.static(path.join(__dirname, "/public")));
 
 const store = MongoStore.create({
@@ -98,27 +111,32 @@ app.use((req, res, next) => {
   res.locals.primary = req.flash("primary");
   res.locals.currUser = req.user || null;
   res.locals.currentPath = req.path;
+  res.locals.formatDateTime = formatDateTime;
+  res.locals.optimizeImageUrl = optimizeImageUrl;
   next();
 });
 
-app.use((req, res, next) => {
-  let meta = seoMeta[req.path];
-  if (!meta) meta = seoMeta["/"];
-
-  res.locals.meta = meta;
+app.use(async (req, res, next) => {
+  res.locals.siteContent = await getSiteContent();
   next();
 });
 
 app.use((req, res, next) => {
   const domain = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
-  res.locals.requestUrl = `${domain}${req.originalUrl}`;
+  const isPrivatePath = /^\/(admin|login|signup)(?:\/|$)/.test(req.path);
+  const pageMeta = seoMeta[req.path];
+  res.locals.meta = {
+    ...(pageMeta || seoMeta["/"]),
+    robots: isPrivatePath || !pageMeta ? "noindex, nofollow" : "index, follow",
+  };
+  res.locals.siteOrigin = domain;
+  res.locals.requestUrl = `${domain}${req.path}`;
   next();
 });
 
 app.use("/", authRouter);
 app.use("/", homeRouter);
 app.use("/", othersRouter);
-app.use("/", sitemapRouter);
 app.use("/admin", adminRouter);
 
 app.all(/.*/, (req, res, next) => {

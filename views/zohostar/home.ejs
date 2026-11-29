@@ -1,16 +1,19 @@
 <% layout("/layouts/boilerplate") -%>
+<% const home = siteContent.home; %>
+<% const heroWords = home.hero.words.split("|").filter(Boolean); %>
+<% const partners = siteContent.partners.items.filter((partner) => partner.name && partner.logoUrl); %>
 
 <section class="hero-section">
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-mark"></span> A calmer way to run your business</p>
-      <h1>Good work deserves <em><span class="typing-word" aria-hidden="true" data-words="good systems.|calmer days.|connected teams.|custom websites.|business apps."><span class="typing-word-text">good systems.</span><span class="typing-word-reserve">custom websites.</span></span><span class="sr-only">good systems that make work calmer, connect teams, and include custom websites and business apps.</span></em></h1>
-      <p class="hero-lede">We help growing teams bring customer, finance and everyday operations together with Zoho—and build custom websites and business apps around the way your business actually works.</p>
+      <p class="eyebrow"><span class="eyebrow-mark"></span> <%= home.hero.eyebrow %></p>
+      <h1><%= home.hero.title %> <em><span class="typing-word" aria-hidden="true" data-words="<%= home.hero.words %>"><span class="typing-word-text"><%= heroWords[0] || home.hero.highlight %></span><span class="typing-word-reserve"><%= heroWords[heroWords.length - 1] || home.hero.highlight %></span></span><span class="sr-only"><%= home.hero.title %> <%= home.hero.highlight %></span></em></h1>
+      <p class="hero-lede"><%= home.hero.description %></p>
       <div class="button-row">
-        <a class="button button-primary" href="/contact">Tell us what you need <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/services">Explore our services <span aria-hidden="true">→</span></a>
+        <a class="button button-primary" href="<%= home.hero.primaryUrl %>"><%= home.hero.primaryLabel %> <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="<%= home.hero.secondaryUrl %>"><%= home.hero.secondaryLabel %> <span aria-hidden="true">→</span></a>
       </div>
-      <p class="hero-note">Clear advice. Thoughtful builds. Support from real people.</p>
+      <p class="hero-note"><%= home.hero.note %></p>
     </div>
     <div
       class="zoho-hero-art"
@@ -44,58 +47,71 @@
       <span class="zoho-art-stamp" aria-hidden="true">Made for<br>the way you work</span>
     </div>
   </div>
-  <div class="hero-rule shell"><span></span><span>Thoughtful Zoho and digital solutions for everyday business</span><span></span></div>
+  <div class="hero-rule shell"><span></span><span><%= home.hero.footerLine %></span><span></span></div>
 </section>
 
 <section class="section-pad section-warm">
   <div class="shell">
     <div class="section-heading">
-      <p class="eyebrow">What we help with</p>
-      <h2>Less busywork. <em>More good work.</em></h2>
-      <p>From the first conversation to the final handover, we make your Zoho tools useful and add custom websites or apps where they help your team most.</p>
+      <p class="eyebrow"><%= home.servicesSection.eyebrow %></p>
+      <h2><%= home.servicesSection.title %> <em><%= home.servicesSection.highlight %></em></h2>
+      <p><%= home.servicesSection.description %></p>
     </div>
-    <div class="service-grid">
-      <article class="service-card">
-        <span class="card-number">01</span>
-        <div class="service-glyph glyph-coral">↗</div>
-        <h3>Custom websites &amp; apps</h3>
-        <p>Build a polished website or a practical app around the way your business and customers work.</p>
-        <a href="/services#web">Explore website services <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="service-card">
-        <span class="card-number">02</span>
-        <div class="service-glyph glyph-green">↗</div>
-        <h3>Customer relationships</h3>
-        <p>Organise leads, follow-ups and customer conversations with a CRM shaped around your sales process.</p>
-        <a href="/services#crm">Zoho CRM <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="service-card">
-        <span class="card-number">03</span>
-        <div class="service-glyph glyph-green">⌁</div>
-        <h3>Finance &amp; operations</h3>
-        <p>Bring invoicing, expenses, stock and routine approvals into a clearer, more reliable flow.</p>
-        <a href="/services#operations">Books &amp; operations <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="service-card">
-        <span class="card-number">04</span>
-        <div class="service-glyph glyph-blue">✳</div>
-        <h3>Connected workspaces</h3>
-        <p>Connect service, people and project tools so your team can spend less time switching between tabs.</p>
-        <a href="/services#workspaces">Explore Zoho apps <span aria-hidden="true">→</span></a>
-      </article>
+    <div class="service-grid-scroll" tabindex="0" role="region" aria-label="Scroll through our services">
+      <div class="service-grid">
+        <% home.servicesSection.cards.forEach((card) => { %>
+          <% const tone = ["coral", "green", "blue"].includes(card.tone) ? card.tone : "green"; %>
+          <article class="service-card">
+            <span class="card-number"><%= card.number %></span>
+            <div class="service-glyph glyph-<%= tone %>"><%= card.icon %></div>
+            <h3><%= card.title %></h3>
+            <p><%= card.description %></p>
+            <a href="<%= card.url %>"><%= card.linkLabel %> <span aria-hidden="true">→</span></a>
+          </article>
+        <% }) %>
+      </div>
     </div>
   </div>
 </section>
+
+<% if (partners.length) { %>
+  <section class="partner-section" aria-label="Our partners">
+    <div class="shell">
+      <div class="partner-heading">
+        <p class="eyebrow"><%= siteContent.partners.eyebrow %></p>
+        <h2><%= siteContent.partners.title %></h2>
+        <p><%= siteContent.partners.description %></p>
+      </div>
+    </div>
+    <div class="partner-marquee">
+      <% [partners, partners].forEach((partnerSet, setIndex) => { %>
+        <div class="partner-track" <% if (setIndex) { %>aria-hidden="true"<% } %>>
+          <% partnerSet.forEach((partner) => { %>
+            <% if (partner.url) { %>
+              <a class="partner-logo" href="<%= partner.url %>" target="_blank" rel="noopener noreferrer" tabindex="<%= setIndex ? '-1' : '0' %>">
+                <img src="<%= optimizeImageUrl(partner.logoUrl, 'partner') %>" alt="<%= setIndex ? '' : partner.name %>" loading="lazy" decoding="async">
+              </a>
+            <% } else { %>
+              <span class="partner-logo">
+                <img src="<%= optimizeImageUrl(partner.logoUrl, 'partner') %>" alt="<%= setIndex ? '' : partner.name %>" loading="lazy" decoding="async">
+              </span>
+            <% } %>
+          <% }) %>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
 
 <section class="section-pad">
   <div class="shell intro-split">
     <div>
-      <p class="eyebrow">A considered approach</p>
-      <h2>Technology should fit <em>your people.</em></h2>
+      <p class="eyebrow"><%= home.approach.eyebrow %></p>
+      <h2><%= home.approach.title %> <em><%= home.approach.highlight %></em></h2>
     </div>
     <div>
-      <p class="body-large">We start by listening. Then we map the small, everyday details that make your business yours—before we configure a screen or build a custom website or app.</p>
-      <a class="text-link" href="/about">A little about us <span aria-hidden="true">→</span></a>
+      <p class="body-large"><%= home.approach.description %></p>
+      <a class="text-link" href="<%= home.approach.url %>"><%= home.approach.linkLabel %> <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -103,26 +119,18 @@
 <section class="section-pad section-warm">
   <div class="shell">
     <div class="section-heading">
-      <p class="eyebrow">A clear, collaborative process</p>
-      <h2>From first thought to <em>ready for real work.</em></h2>
-      <p>Good digital tools come from understanding the people and process behind them. We keep each step clear, useful and collaborative.</p>
+      <p class="eyebrow"><%= home.process.eyebrow %></p>
+      <h2><%= home.process.title %> <em><%= home.process.highlight %></em></h2>
+      <p><%= home.process.description %></p>
     </div>
     <div class="process-grid">
-      <article class="process-step">
-        <span class="process-step-number">01 / Understand</span>
-        <h3>Start with your goals</h3>
-        <p>We learn what you need to achieve, who the solution is for and which parts of your current process need to work better.</p>
-      </article>
-      <article class="process-step">
-        <span class="process-step-number">02 / Shape</span>
-        <h3>Design the right fit</h3>
-        <p>We agree on the approach, key features and priorities—whether that means a website, a custom app or a connected Zoho setup.</p>
-      </article>
-      <article class="process-step">
-        <span class="process-step-number">03 / Build &amp; refine</span>
-        <h3>Make it useful</h3>
-        <p>We build, configure and test with your feedback, then provide a considered handover so your team knows what to do next.</p>
-      </article>
+      <% home.process.steps.forEach((step) => { %>
+        <article class="process-step">
+          <span class="process-step-number"><%= step.index %></span>
+          <h3><%= step.title %></h3>
+          <p><%= step.description %></p>
+        </article>
+      <% }) %>
     </div>
   </div>
 </section>
@@ -130,46 +138,32 @@
 <section class="section-pad section-ink">
   <div class="shell">
     <div class="section-heading section-heading-inverse">
-      <p class="eyebrow">Ways we can help</p>
-      <h2>Made for real <em>working days.</em></h2>
-      <p>These are examples of the kinds of projects we can shape together—not a list of client case studies.</p>
+      <p class="eyebrow"><%= home.projectIdeas.eyebrow %></p>
+      <h2><%= home.projectIdeas.title %> <em><%= home.projectIdeas.highlight %></em></h2>
+      <p><%= home.projectIdeas.description %></p>
     </div>
     <div class="project-grid">
-      <a class="project-card project-card-one" href="/projects">
-        <img class="project-image" src="/images/Collaborative%20Office%20Consultation.png" alt="" loading="lazy">
-        <span class="project-shade"></span>
-        <span class="project-tag">Customer growth</span>
-        <h3>A clearer path from first enquiry to loyal customer.</h3>
-        <p class="project-card-description">Help visitors understand your offer and take a clear next step.</p>
-        <span class="project-arrow">Explore project ideas ↗</span>
-      </a>
-      <a class="project-card project-card-two" href="/projects">
-        <img class="project-image" src="/images/Focused%20Office%20Document%20Review.png" alt="" loading="lazy">
-        <span class="project-shade"></span>
-        <span class="project-tag">Finance workflows</span>
-        <h3>Less chasing, more confidence in the numbers.</h3>
-        <p class="project-card-description">Bring invoices and everyday finance work into a clearer flow.</p>
-        <span class="project-arrow">Explore project ideas ↗</span>
-      </a>
-      <a class="project-card project-card-three" href="/projects">
-        <img class="project-image" src="/images/Collaborative%20Teamwork%20in%20a%20Modern%20Office.png" alt="" loading="lazy">
-        <span class="project-shade"></span>
-        <span class="project-tag">Team operations</span>
-        <h3>A workspace that keeps the whole team in step.</h3>
-        <p class="project-card-description">Connect people, projects and customer work in one workspace.</p>
-        <span class="project-arrow">Explore project ideas ↗</span>
-      </a>
+      <% home.projectIdeas.cards.forEach((card, index) => { %>
+        <a class="project-card project-card-<%= index + 1 %>" href="<%= home.projectIdeas.url %>">
+          <% if (card.imageUrl) { %><img class="project-image" src="<%= optimizeImageUrl(card.imageUrl, 'content') %>" alt="" loading="lazy" decoding="async"><% } %>
+          <span class="project-shade"></span>
+          <span class="project-tag"><%= card.tag %></span>
+          <h3><%= card.title %></h3>
+          <p class="project-card-description"><%= card.description %></p>
+          <span class="project-arrow"><%= home.projectIdeas.linkLabel %> ↗</span>
+        </a>
+      <% }) %>
     </div>
-    <p class="sample-disclaimer">Illustrative project concepts. Specific scope and outcomes depend on your business needs.</p>
+    <p class="sample-disclaimer"><%= home.projectIdeas.disclaimer %></p>
   </div>
 </section>
 
 <section class="cta-section">
   <div class="shell cta-inner">
     <div>
-      <p class="eyebrow">Start with a conversation</p>
-      <h2>What would you like to <em>make easier?</em></h2>
+      <p class="eyebrow"><%= home.cta.eyebrow %></p>
+      <h2><%= home.cta.title %> <em><%= home.cta.highlight %></em></h2>
     </div>
-    <a class="button button-dark" href="/contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    <a class="button button-dark" href="<%= home.cta.url %>"><%= home.cta.buttonLabel %> <span aria-hidden="true">↗</span></a>
   </div>
 </section>

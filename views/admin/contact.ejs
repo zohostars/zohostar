@@ -12,24 +12,20 @@
       <a class="<%= filter === 'read' ? 'filter-current' : '' %>" href="/admin/contacts?filter=read">Read</a>
     </div>
     <% if (contacts.length) { %>
-      <div class="enquiry-list">
+      <div class="enquiry-list" data-contact-filter="<%= filter %>">
         <% contacts.forEach((contact) => { %>
-          <article class="enquiry-card">
+          <article class="enquiry-card" data-contact-card data-contact-id="<%= contact._id %>" data-is-seen="<%= contact.isSeen %>" id="contact-<%= contact._id %>">
             <div class="enquiry-topline">
               <div><h2><%= contact.name %></h2><a href="mailto:<%= contact.email %>"><%= contact.email %></a></div>
-              <span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>"><%= contact.isSeen ? "Read" : "New" %></span>
+              <span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>" data-contact-status aria-live="polite"><%= contact.isSeen ? "Read" : "New" %></span>
             </div>
-            <p class="enquiry-topic"><%= contact.subject %> · <%= new Date(contact.msgDate).toLocaleString() %></p>
-            <p class="enquiry-message"><%= contact.message %></p>
+            <p class="enquiry-topic"><%= contact.subject %> · <%= formatDateTime(contact.msgDate) %></p>
+            <p class="enquiry-message-preview"><%= contact.message.length > 220 ? `${contact.message.slice(0, 220)}…` : contact.message %></p>
             <div class="enquiry-actions">
-              <form action="/admin/contacts/<%= contact._id %>/toggle-seen?_method=PATCH" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <button class="text-link" type="submit">Mark as <%= contact.isSeen ? "new" : "read" %> <span>→</span></button>
-              </form>
-              <form action="/admin/contacts/<%= contact._id %>?_method=DELETE" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <button class="text-link text-danger" type="submit">Delete <span>×</span></button>
-              </form>
+              <button class="button button-primary" type="button" data-view-contact>View enquiry</button>
+              <button class="text-link" type="button" data-toggle-contact-read><%= contact.isSeen ? "Mark as new" : "Mark as read" %> <span aria-hidden="true">→</span></button>
+              <button class="text-link text-danger" type="button" data-delete-contact>Delete <span aria-hidden="true">×</span></button>
+              <span class="form-privacy" data-contact-feedback role="status"></span>
             </div>
           </article>
         <% }) %>
@@ -39,3 +35,5 @@
     <% } %>
   </div>
 </section>
+
+<%- include("contact-modal.ejs") %>

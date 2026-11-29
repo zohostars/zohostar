@@ -1,16 +1,132 @@
 const crypto = require("crypto");
 const Contact = require("../models/contact");
+const SiteSetting = require("../models/siteSetting");
 const User = require("../models/user");
-const { sendAdminInvite } = require("../utils/adminEmail");
+const { v2: cloudinary } = require("cloudinary");
+const { sendAdminInvite, sendContactReply } = require("../utils/adminEmail");
+const { getContactNotificationEmail } = require("../utils/contactNotifications");
+const formatDateTime = require("../utils/dateTime");
+const {
+  getSiteContent,
+  invalidateSiteContentCache,
+  SOCIAL_PLATFORMS,
+  validateSiteContent,
+} = require("../utils/siteContent");
 
 module.exports.adminDashboard = async (req, res) => {
-  const [contacts, administrators] = await Promise.all([
+  const [contacts, administrators, unreadCount] = await Promise.all([
     Contact.find().sort({ msgDate: -1 }).limit(10),
     User.find({ role: "admin" })
       .select("name email isActive isVerified createdAt")
       .sort({ createdAt: 1 }),
+    Contact.countDocuments({ isSeen: false }),
   ]);
-  res.render("admin/dashboard.ejs", { contacts, administrators });
+  const firstActiveAdmin = administrators.find(
+    (administrator) => administrator.isActive && administrator.isVerified,
+  );
+  const notificationEmail = await getContactNotificationEmail(
+    firstActiveAdmin?.email,
+  );
+  res.render("admin/dashboard.ejs", {
+    contacts,
+    administrators,
+    notificationEmail,
+    unreadCount,
+  });
+};
+
+module.exports.renderWebsiteSettings = async (_req, res) => {
+  res.render("admin/settings.ejs", {
+    siteContent: await getSiteContent(),
+    socialPlatforms: SOCIAL_PLATFORMS,
+  });
+};
+
+module.exports.updateWebsiteContent = async (req, res) => {
+  const { section } = req.params;
+  const currentContent = await getSiteContent();
+  let content;
+  try {
+    content = validateSiteContent(section, req.body?.content, currentContent[section]);
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
+
+  await SiteSetting.findOneAndUpdate(
+    { _id: "admin-setup" },
+    { $set: { [`websiteContent.${section}`]: content } },
+    { upsert: true, new: true },
+  );
+  invalidateSiteContentCache();
+  res.json({ success: true, message: "Website settings saved." });
+};
+
+module.exports.uploadImage = async (req, res) => {
+  const imageTypes = new Set([
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+  ]);
+  if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+    return res.status(400).json({ error: "Select an image to upload." });
+  }
+  if (!imageTypes.has(req.get("Content-Type"))) {
+    return res.status(415).json({
+      error: "Upload a JPG, PNG, WebP, or GIF image.",
+    });
+  }
+  if (
+    !process.env.CLOUD_NAME ||
+    !process.env.CLOUD_API_KEY ||
+    !process.env.CLOUD_API_SECRET
+  ) {
+    return res.status(503).json({
+      error: "Cloudinary image uploads are not configured on the server.",
+    });
+  }
+
+  cloudinary.config({
+    cloud_name: process.env.CLOUD_NAME,
+    api_key: process.env.CLOUD_API_KEY,
+    api_secret: process.env.CLOUD_API_SECRET,
+  });
+  try {
+    const uploaded = await new Promise((resolve, reject) => {
+      cloudinary.uploader
+        .upload_stream({ folder: "zohostar", resource_type: "image" }, (error, result) => {
+          if (error) return reject(error);
+          resolve(result);
+        })
+        .end(req.body);
+    });
+    res.json({
+      url: uploaded.secure_url,
+      publicId: uploaded.public_id,
+    });
+  } catch (_error) {
+    console.error("Cloudinary image upload failed.");
+    res.status(502).json({
+      error: "Image upload failed. Check Cloudinary configuration and try again.",
+    });
+  }
+};
+
+module.exports.updateContactNotificationEmail = async (req, res) => {
+  const value = req.body?.contactNotificationEmail;
+  const email = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    req.flash("error", "Enter a valid contact notification email address.");
+    return res.redirect("/admin/dashboard");
+  }
+
+  await SiteSetting.findOneAndUpdate(
+    { _id: "admin-setup" },
+    { $set: { contactNotificationEmail: email } },
+    { upsert: true, new: true, runValidators: true },
+  );
+  req.flash("success", `Contact enquiries will be sent to ${email}.`);
+  res.redirect("/admin/dashboard");
 };
 
 module.exports.contactSubmissions = async (req, res) => {
@@ -23,14 +139,39 @@ module.exports.contactSubmissions = async (req, res) => {
 };
 
 module.exports.toggleSeen = async (req, res) => {
+  const wantsJson = req.is("application/json");
+  const requestedState = req.body?.isSeen;
+  const validStates = [true, false, "true", "false"];
+  if (requestedState !== undefined && !validStates.includes(requestedState)) {
+    if (wantsJson) {
+      return res.status(400).json({ error: "Invalid message status." });
+    }
+    req.flash("error", "Invalid message status.");
+    return res.redirect("/admin/contacts");
+  }
+
   const contact = await Contact.findById(req.params.id);
   if (!contact) {
+    if (wantsJson) {
+      return res.status(404).json({ error: "Contact message not found." });
+    }
     req.flash("error", "Contact message not found.");
     return res.redirect("/admin/contacts");
   }
-  contact.isSeen = !contact.isSeen;
+  contact.isSeen =
+    requestedState === undefined
+      ? !contact.isSeen
+      : requestedState === true || requestedState === "true";
   await contact.save();
-  req.flash("success", `Message marked ${contact.isSeen ? "read" : "unread"}.`);
+  const message = `Message marked ${contact.isSeen ? "read" : "unread"}.`;
+  if (wantsJson) {
+    return res.json({
+      success: true,
+      isSeen: contact.isSeen,
+      message,
+    });
+  }
+  req.flash("success", message);
   res.redirect("/admin/contacts");
 };
 
@@ -39,14 +180,58 @@ module.exports.getContactDetails = async (req, res) => {
   if (!contact) {
     return res.status(404).json({ error: "Contact message not found." });
   }
-  res.json(contact);
+  res.json({
+    id: String(contact._id),
+    name: contact.name,
+    email: contact.email,
+    subject: contact.subject,
+    message: contact.message,
+    receivedAt: formatDateTime(contact.msgDate),
+    isSeen: contact.isSeen,
+  });
+};
+
+module.exports.replyToContact = async (req, res) => {
+  const subject =
+    typeof req.body?.subject === "string" ? req.body.subject.trim() : "";
+  const message =
+    typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  if (!subject || subject.length > 200 || !message || message.length > 10000) {
+    return res.status(400).json({
+      error: "Enter a subject and a reply of no more than 10,000 characters.",
+    });
+  }
+
+  const contact = await Contact.findById(req.params.id);
+  if (!contact) {
+    return res.status(404).json({ error: "Contact message not found." });
+  }
+
+  try {
+    await sendContactReply(contact, subject, message);
+  } catch (_error) {
+    console.error(`Contact reply delivery failed for ${contact._id}.`);
+    return res.status(502).json({
+      error: "The reply could not be sent. Check the email configuration and try again.",
+    });
+  }
+  res.json({ success: true, message: "Reply sent successfully." });
 };
 
 module.exports.deleteContact = async (req, res) => {
+  const wantsJson =
+    req.is("application/json") ||
+    (req.get("Accept") || "").includes("application/json");
   const contact = await Contact.findByIdAndDelete(req.params.id);
   if (!contact) {
+    if (wantsJson) {
+      return res.status(404).json({ error: "Contact message not found." });
+    }
     req.flash("error", "Contact message not found.");
     return res.redirect("/admin/contacts");
+  }
+  if (wantsJson) {
+    return res.json({ success: true, message: "Contact message deleted." });
   }
   req.flash("success", "Contact message deleted.");
   res.redirect("/admin/contacts");

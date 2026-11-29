@@ -1,30 +1,36 @@
 <% layout("/layouts/boilerplate") -%>
+<% const about = siteContent.about; %>
 
 <section class="page-hero">
   <div class="shell narrow-shell">
-    <p class="eyebrow">About Zohostar</p>
-    <h1>Thoughtful technology, <em>human first.</em></h1>
-    <p class="hero-lede">Zohostar helps businesses build useful digital experiences—from websites and custom apps to connected Zoho workflows.</p>
+    <p class="eyebrow"><%= about.hero.eyebrow %></p>
+    <h1><%= about.hero.title %> <em><%= about.hero.highlight %></em></h1>
+    <p class="hero-lede"><%= about.hero.description %></p>
   </div>
 </section>
 
 <section class="section-pad section-warm">
   <div class="shell about-layout">
-    <div class="about-aside"><span class="hand-note">Good systems<br>leave room for<br>good work.</span></div>
+    <div class="about-aside">
+      <% if (about.story.imageUrl) { %>
+        <img class="about-photo" src="<%= optimizeImageUrl(about.story.imageUrl, 'content') %>" alt="<%= about.story.imageAlt %>" loading="lazy" decoding="async">
+      <% } else { %>
+        <div class="about-photo about-photo-empty" role="img" aria-label="<%= about.story.imageAlt %>"></div>
+      <% } %>
+    </div>
     <div class="about-copy">
-      <p class="eyebrow">How we think</p>
-      <h2>Start with the work, <em>not the software.</em></h2>
-      <p>Every business has its own rhythm: the way it meets a customer, keeps a promise, and gets work over the line. Our approach is to understand that rhythm first, then shape technology around it.</p>
-      <p>That may mean a clear, responsive website, a custom app for a unique process, a better-connected Zoho setup, or a combination of all three. We aim for useful, understandable digital tools your team can own.</p>
-      <a class="text-link" href="/contact">Tell us about your business <span>→</span></a>
+      <p class="eyebrow"><%= about.story.eyebrow %></p>
+      <h2><%= about.story.title %> <em><%= about.story.highlight %></em></h2>
+      <% about.story.paragraphs.forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+      <a class="text-link" href="<%= about.story.url %>"><%= about.story.linkLabel %> <span>→</span></a>
     </div>
   </div>
 </section>
 
 <section class="section-pad">
   <div class="shell values-grid">
-    <article><span>01</span><h3>Listen closely</h3><p>We ask about the real process behind the request, including the small exceptions that matter.</p></article>
-    <article><span>02</span><h3>Keep it clear</h3><p>We favour sensible setup and useful documentation over complexity for its own sake.</p></article>
-    <article><span>03</span><h3>Build together</h3><p>Your people know the work best. We make room for feedback and practical handover.</p></article>
+    <% about.values.forEach((value) => { %>
+      <article><span><%= value.number %></span><h3><%= value.title %></h3><p><%= value.description %></p></article>
+    <% }) %>
   </div>
 </section>

@@ -1,4 +1,6 @@
 const brevo = require("@getbrevo/brevo");
+const { renderBrandedEmail } = require("./emailTemplate");
+const formatDateTime = require("./dateTime");
 
 function createEmailApi() {
   if (!process.env.BREVO_API_KEY) {
@@ -20,35 +22,118 @@ function sender() {
 
 async function sendAdminOtp(email, code) {
   const api = createEmailApi();
+  const content = renderBrandedEmail({
+    preheader: "Your Zohostar administrator sign-in code",
+    title: "Your sign-in code",
+    intro:
+      "Use this one-time code to finish signing in to your Zohostar administrator account.",
+    code,
+    notice:
+      "This code expires in 10 minutes. Zohostar staff will never ask you to share it.",
+    footer:
+      "You received this email because a sign-in was requested for your Zohostar administrator account.",
+  });
   await api.sendTransacEmail({
     sender: sender(),
     to: [{ email }],
     subject: "Your Zohostar administrator sign-in code",
-    textContent: `Your sign-in code is ${code}. It expires in 10 minutes.`,
-    htmlContent: `<p>Your Zohostar sign-in code is <strong>${code}</strong>.</p><p>It expires in 10 minutes. If you did not try to sign in, you can ignore this message.</p>`,
+    ...content,
   });
 }
 
 async function sendAdminVerification(email, code) {
   const api = createEmailApi();
+  const content = renderBrandedEmail({
+    preheader: "Verify your Zohostar administrator email",
+    title: "Verify your email address",
+    intro:
+      "Enter this one-time code to verify the email address for your Zohostar administrator account.",
+    code,
+    notice:
+      "This code expires in 10 minutes. If you did not request it, you can ignore this email.",
+    footer:
+      "You received this email because an administrator account setup was started with this address.",
+  });
   await api.sendTransacEmail({
     sender: sender(),
     to: [{ email }],
     subject: "Verify your Zohostar administrator email",
-    textContent: `Your email verification code is ${code}. It expires in 10 minutes.`,
-    htmlContent: `<p>Your Zohostar email verification code is <strong>${code}</strong>.</p><p>It expires in 10 minutes.</p>`,
+    ...content,
   });
 }
 
 async function sendAdminInvite(email, inviteUrl) {
   const api = createEmailApi();
+  const content = renderBrandedEmail({
+    preheader: "You’ve been invited to administer Zohostar",
+    title: "You’re invited to Zohostar",
+    intro: "An administrator has invited you to help manage the Zohostar workspace.",
+    action: {
+      label: "Create your administrator password",
+      url: inviteUrl,
+    },
+    notice:
+      "This invitation link expires in 24 hours. If you were not expecting this invitation, you can ignore this email.",
+    footer: "You received this email because an administrator invited you to Zohostar.",
+  });
   await api.sendTransacEmail({
     sender: sender(),
     to: [{ email }],
     subject: "You have been invited to administer Zohostar",
-    textContent: `An administrator invited you to Zohostar. Set your password using this link: ${inviteUrl}. The link expires in 24 hours.`,
-    htmlContent: `<p>An administrator invited you to manage Zohostar.</p><p><a href="${inviteUrl}">Create your administrator password</a></p><p>This link expires in 24 hours. If you were not expecting this invitation, you can ignore this message.</p>`,
+    ...content,
   });
 }
 
-module.exports = { sendAdminOtp, sendAdminVerification, sendAdminInvite };
+async function sendContactNotification(email, contact) {
+  const api = createEmailApi();
+  const content = renderBrandedEmail({
+    preheader: "A new enquiry was submitted through the Zohostar website",
+    title: "New contact enquiry",
+    intro: "A visitor has sent a new enquiry through the Zohostar contact form.",
+    details: [
+      { label: "Name", value: contact.name },
+      { label: "Email", value: contact.email },
+      { label: "Topic", value: contact.subject },
+      { label: "Received", value: formatDateTime(contact.msgDate) },
+    ],
+    message: contact.message,
+    notice: "Reply directly to this email to respond to the person who sent the enquiry.",
+    footer:
+      "You received this notification because contact email alerts are enabled for Zohostar.",
+  });
+  await api.sendTransacEmail({
+    sender: sender(),
+    to: [{ email }],
+    replyTo: { email: contact.email },
+    subject: "New Zohostar contact enquiry",
+    ...content,
+  });
+}
+
+async function sendContactReply(contact, subject, message) {
+  const api = createEmailApi();
+  const content = renderBrandedEmail({
+    preheader: "A reply from Zohostar about your enquiry",
+    title: "A reply to your enquiry",
+    intro: `Hello ${contact.name}, we have replied to your message.`,
+    message,
+    notice: "Reply to this email if you have any follow-up questions.",
+    footer:
+      "You received this message because you contacted Zohostar through the website.",
+  });
+  await api.sendTransacEmail({
+    sender: sender(),
+    to: [{ email: contact.email, name: contact.name }],
+    replyTo: sender(),
+    subject,
+    ...content,
+  });
+}
+
+module.exports = {
+  sendAdminOtp,
+  sendAdminVerification,
+  sendAdminInvite,
+  sendContactNotification,
+  sendContactReply,
+};

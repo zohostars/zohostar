@@ -1,0 +1,38 @@
+<dialog class="contact-modal" data-contact-modal aria-labelledby="contact-modal-title">
+  <div class="contact-modal-shell">
+    <header class="contact-modal-header">
+      <div><p class="eyebrow">Website enquiry</p><h2 id="contact-modal-title">Message details</h2></div>
+      <button class="contact-modal-close" type="button" data-close-contact aria-label="Close enquiry">×</button>
+    </header>
+    <input type="hidden" value="<%= csrfToken %>" data-contact-csrf>
+    <p class="contact-modal-loading" data-contact-loading role="status">Loading message…</p>
+    <p class="contact-modal-error" data-contact-error role="alert" hidden></p>
+    <div class="contact-modal-content" data-contact-content hidden>
+      <dl class="contact-detail-list">
+        <div><dt>From</dt><dd data-detail-name></dd></div>
+        <div><dt>Email</dt><dd><a data-detail-email></a></dd></div>
+        <div><dt>Subject</dt><dd data-detail-subject></dd></div>
+        <div><dt>Received</dt><dd data-detail-date></dd></div>
+      </dl>
+      <section class="contact-message-panel">
+        <h3>Message</h3>
+        <p data-detail-message></p>
+      </section>
+      <div class="contact-modal-actions">
+        <button class="text-link" type="button" data-modal-toggle-read>Mark as read <span aria-hidden="true">→</span></button>
+        <button class="text-link text-danger" type="button" data-modal-delete>Delete enquiry <span aria-hidden="true">×</span></button>
+      </div>
+      <form class="contact-reply-form" data-contact-reply-form>
+        <h3>Reply by email</h3>
+        <label for="contact-reply-subject">Subject</label>
+        <input id="contact-reply-subject" name="subject" maxlength="200" required>
+        <label for="contact-reply-message">Your reply</label>
+        <textarea id="contact-reply-message" name="message" rows="7" maxlength="10000" required></textarea>
+        <div class="settings-actions">
+          <button class="button button-primary" type="submit" data-send-reply>Send reply</button>
+          <span class="settings-feedback" data-reply-feedback role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</dialog>

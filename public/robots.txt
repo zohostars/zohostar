@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /login
-Disallow: /signup
-Disallow: /signup/
-
-Sitemap: https://zohostar.com/sitemap.xml

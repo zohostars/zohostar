@@ -42,7 +42,7 @@ module.exports.setCsrfToken = (req, res, next) => {
 
 module.exports.verifyCsrfToken = (req, res, next) => {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
-  const submitted = String(req.body?._csrf || "");
+  const submitted = String(req.get("X-CSRF-Token") || req.body?._csrf || "");
   const expected = req.session.csrfToken || "";
   const validFormat = /^[a-f0-9]{64}$/.test(submitted);
   const validExpectedFormat = /^[a-f0-9]{64}$/.test(expected);
@@ -52,6 +52,14 @@ module.exports.verifyCsrfToken = (req, res, next) => {
     !expected ||
     !crypto.timingSafeEqual(Buffer.from(submitted), Buffer.from(expected))
   ) {
+    if (
+      req.is("application/json") ||
+      (req.get("Accept") || "").includes("application/json")
+    ) {
+      return res.status(403).json({
+        error: "Your session has expired. Reload the page and try again.",
+      });
+    }
     return res.status(403).render("error.ejs", {
       message: "Your session has expired. Reload the page and try again.",
       statusCode: 403,

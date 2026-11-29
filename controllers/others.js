@@ -1,4 +1,6 @@
 const Contact = require("../models/contact");
+const { getContactNotificationEmail } = require("../utils/contactNotifications");
+const { sendContactNotification } = require("../utils/adminEmail");
 
 module.exports.contact = async (req, res) => {
   try {
@@ -29,14 +31,24 @@ module.exports.contact = async (req, res) => {
       return res.redirect("/contact");
     }
 
-    await Contact.create({
-      name,
-      email,
-      subject,
-      message,
-    });
-
-    req.flash("success", "Thank you. Your message has been received.");
+    const contact = await Contact.create({ name, email, subject, message });
+    try {
+      const recipient = await getContactNotificationEmail();
+      if (!recipient) {
+        throw new Error("No contact notification recipient is configured.");
+      }
+      await sendContactNotification(recipient, contact);
+      req.flash("success", "Thank you. Your message has been received.");
+    } catch (notificationError) {
+      console.error(
+        `Contact ${contact._id} was saved, but its email notification failed:`,
+        notificationError,
+      );
+      req.flash(
+        "warning",
+        "Your enquiry was received, but its email notification could not be sent. Please contact us directly if you need an immediate response.",
+      );
+    }
     res.redirect("/contact");
   } catch (error) {
     console.error("Contact form submission failed:", error);

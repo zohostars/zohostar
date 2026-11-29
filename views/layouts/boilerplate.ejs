@@ -6,15 +6,18 @@
     <meta name="description" content="<%= meta.description %>">
     <meta name="keywords" content="<%= meta.keywords %>">
     <meta name="author" content="Zohostar">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="<%= meta.robots %>">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<%= requestUrl %>">
     <meta property="og:title" content="<%= meta.title %>">
     <meta property="og:description" content="<%= meta.description %>">
-    <meta property="og:image" content="/images/zohostar.png">
+    <meta property="og:image" content="<%= siteOrigin %>/images/zohostar.png">
     <meta property="og:site_name" content="Zohostar">
     <meta name="theme-color" content="#0b0d14">
     <title><%= meta.title %></title>
+    <% if (meta.robots === "index, follow") { %>
+      <link rel="canonical" href="<%= requestUrl %>">
+    <% } %>
     <link rel="icon" href="/images/favicon.ico" sizes="any">
     <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/images/favicon-16x16.png" type="image/png" sizes="16x16">
