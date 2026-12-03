@@ -1,6 +1,6 @@
 # Zohostar
 
-Zohostar is a business website for Zoho application setup, workflows and enquiries. The public site includes service information, illustrative project ideas, contact details, and draft privacy/terms pages. Project cards are explicitly examples, not client case studies.
+Zohostar is a business website for Zoho application setup, workflows and enquiries. The public site (dark/light design, December 2026) has Home, Services, Work, About and Contact pages plus draft privacy/terms pages. Project idea cards are illustrative examples; client case studies appear on the Work page only once filled in from the admin.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ guide, see [docs/PROJECT-GUIDE.md](./docs/PROJECT-GUIDE.md).
 The server uses MongoDB and Brevo transactional email for administrator verification, sign-in codes and invitations.
 After signing in, use `/admin/contacts` to view enquiries and reply from the
 scrollable message dialog. Use `/admin/settings` to update the public logo,
-navigation, footer, homepage, about/services copy and partner logos. Image
+navigation, contact details, every page’s text, clients and case studies, project ideas, team, Zoho app list, enquiry topics and the footer. Use `/admin/backup` to download a full backup (content + enquiries), undo a recent settings save, or restore from a backup file. Image
 uploads require the optional Cloudinary credentials below. See
 [docs/PROJECT-GUIDE.md](./docs/PROJECT-GUIDE.md) for provider setup, the full
 website flow, image delivery, and sitemap/SEO behavior.

@@ -2,57 +2,99 @@ const Contact = require("../models/contact");
 const { getContactNotificationEmail } = require("../utils/contactNotifications");
 const { sendContactNotification } = require("../utils/adminEmail");
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Accepts Indian and international numbers: digits with optional +, spaces,
+// dashes and brackets. 10 digits for a plain Indian mobile, 7–15 otherwise.
+function normalizePhone(raw) {
+  const value = raw.trim().replace(/\s+/g, " ");
+  if (!/^[0-9+()\-\s]{7,20}$/.test(value)) return null;
+  if ((value.match(/\+/g) || []).length > 1 || (value.includes("+") && !value.startsWith("+"))) {
+    return null;
+  }
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) return null;
+  if (!value.startsWith("+") && digits.length === 10 && !/^[6-9]/.test(digits)) {
+    // A 10-digit number without a country code is treated as an Indian mobile.
+    return null;
+  }
+  return value;
+}
+
+const asText = (value) => (typeof value === "string" ? value : "");
+
 module.exports.contact = async (req, res) => {
+  const body = req.body || {};
+  const allowedTopics = res.locals.siteContent.contactPage.topics
+    .map((topic) => String(topic).trim())
+    .filter(Boolean);
+
+  const form = {
+    name: asText(body.name).trim().slice(0, 100),
+    email: asText(body.email).trim().toLowerCase().slice(0, 254),
+    phone: asText(body.phone).trim().slice(0, 20),
+    company: asText(body.company).trim().slice(0, 150),
+    message: asText(body.message).trim().slice(0, 5000),
+    topics: (Array.isArray(body.topics) ? body.topics : [body.topics])
+      .filter((topic) => typeof topic === "string")
+      .map((topic) => topic.trim())
+      .filter((topic, index, list) => allowedTopics.includes(topic) && list.indexOf(topic) === index),
+  };
+
+  const errors = {};
+  if (!form.name) errors.name = "Please enter your name.";
+  if (!EMAIL_PATTERN.test(form.email)) errors.email = "Please enter a valid email address.";
+  const phone = form.phone ? normalizePhone(form.phone) : null;
+  if (!form.phone) errors.phone = "Please enter your mobile number.";
+  else if (!phone) errors.phone = "Please enter a valid mobile number, e.g. +91 98765 43210.";
+  if (allowedTopics.length && !form.topics.length) {
+    errors.topics = "Choose at least one topic.";
+  }
+  if (!form.message) errors.message = "Please write a short message.";
+
+  if (Object.keys(errors).length) {
+    req.flash("contactForm", JSON.stringify(form));
+    req.flash("contactErrors", JSON.stringify(errors));
+    req.flash("contactError", "Please check the highlighted fields and try again.");
+    return res.redirect("/contact#enquiry");
+  }
+
+  let contact;
   try {
-    const body = req.body || {};
-    const fields = [body.name, body.email, body.subject, body.message];
-    if (!fields.every((field) => typeof field === "string")) {
-      req.flash("error", "Please check the contact form and try again.");
-      return res.redirect("/contact");
-    }
-
-    const [rawName, rawEmail, rawSubject, rawMessage] = fields;
-    const name = rawName.trim();
-    const email = rawEmail.trim().toLowerCase();
-    const subject = rawSubject.trim();
-    const message = rawMessage.trim();
-    const validSubject = Contact.schema.path("subject").enumValues.includes(subject);
-
-    if (
-      !name ||
-      name.length > 100 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      email.length > 254 ||
-      !validSubject ||
-      !message ||
-      message.length > 5000
-    ) {
-      req.flash("error", "Please check the contact form and try again.");
-      return res.redirect("/contact");
-    }
-
-    const contact = await Contact.create({ name, email, subject, message });
-    try {
-      const recipient = await getContactNotificationEmail();
-      if (!recipient) {
-        throw new Error("No contact notification recipient is configured.");
-      }
-      await sendContactNotification(recipient, contact);
-      req.flash("success", "Thank you. Your message has been received.");
-    } catch (notificationError) {
-      console.error(
-        `Contact ${contact._id} was saved, but its email notification failed:`,
-        notificationError,
-      );
-      req.flash(
-        "warning",
-        "Your enquiry was received, but its email notification could not be sent. Please contact us directly if you need an immediate response.",
-      );
-    }
-    res.redirect("/contact");
+    contact = await Contact.create({
+      name: form.name,
+      email: form.email,
+      phone,
+      company: form.company || undefined,
+      topics: form.topics,
+      subject: form.topics.length ? form.topics.join(", ") : "General enquiry",
+      message: form.message,
+    });
   } catch (error) {
     console.error("Contact form submission failed:", error);
-    req.flash("error", "We could not save your message. Please try again.");
-    res.redirect("/contact");
+    req.flash("contactForm", JSON.stringify(form));
+    req.flash("contactError", "We could not save your message. Please try again.");
+    return res.redirect("/contact#enquiry");
   }
+
+  try {
+    const recipient = await getContactNotificationEmail();
+    if (!recipient) {
+      throw new Error("No contact notification recipient is configured.");
+    }
+    await sendContactNotification(recipient, contact);
+  } catch (notificationError) {
+    console.error(
+      `Contact ${contact._id} was saved, but its email notification failed:`,
+      notificationError,
+    );
+    req.flash(
+      "contactNotice",
+      "Your enquiry was received, but our email alert could not be sent. If it's urgent, please also email or call us directly.",
+    );
+  }
+  req.flash("contactSent", "1");
+  res.redirect("/contact#enquiry");
 };
+
+module.exports.normalizePhone = normalizePhone;

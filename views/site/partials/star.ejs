@@ -1,0 +1,8 @@
+<%# The logo's star outline. Locals: cls, gid, viewBox, strokeWidth, draw %>
+<svg class="<%= cls %>" viewBox="<%= typeof viewBox === 'string' ? viewBox : '370 10 410 385' %>" fill="none" stroke-width="<%= typeof strokeWidth === 'number' ? strokeWidth : 3 %>" stroke-linejoin="miter" stroke-miterlimit="1.5" aria-hidden="true">
+  <defs>
+    <linearGradient id="zsTop<%= gid %>" gradientUnits="userSpaceOnUse" x1="383" y1="0" x2="760" y2="0"><stop offset="0" stop-color="#d9533c"/><stop offset="0.3" stop-color="#1fa35a"/><stop offset="0.62" stop-color="#1f8fd0"/><stop offset="1" stop-color="#f2b320"/></linearGradient>
+    <linearGradient id="zsBot<%= gid %>" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="688" y2="0"><stop offset="0" stop-color="#5f8a3d"/><stop offset="0.45" stop-color="#1fa35a"/><stop offset="0.78" stop-color="#1f8fd0"/><stop offset="1" stop-color="#f0b323"/></linearGradient>
+  </defs>
+  <path stroke="url(#zsTop<%= gid %>)" d="M425,186 L383,158 L528,160 L571,22 L614,160 L760,160 L638,242"/><path stroke="url(#zsBot<%= gid %>)" d="M638,242 L688,382 L571,293 L456,382 L483,305"/>
+</svg>

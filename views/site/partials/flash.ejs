@@ -1,0 +1,20 @@
+<%
+  const flashMessages = [
+    ["success", success],
+    ["error", error],
+    ["info", info],
+    ["warning", warning],
+    ["primary", primary],
+  ].filter(([, messages]) => messages && messages.length);
+  const skipFlash = typeof hideFlash !== "undefined" && hideFlash;
+%>
+<% if (flashMessages.length && !skipFlash) { %>
+  <div class="toasts" aria-live="polite">
+    <% flashMessages.forEach(([type, messages]) => { %>
+      <div class="toast toast-<%= type %>" role="<%= type === 'error' ? 'alert' : 'status' %>" data-toast>
+        <span><%= messages[0] %></span>
+        <button type="button" class="toast-close" aria-label="Dismiss message" data-toast-close>×</button>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

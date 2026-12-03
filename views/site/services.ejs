@@ -1,0 +1,77 @@
+<% layout("/layouts/site") -%>
+<%
+  const page = siteContent.servicesPage;
+  const items = page.items.filter((item) => item.title);
+  const apps = siteContent.zohoApps.items.filter((app) => app.name);
+%>
+
+<section class="wrap phero">
+  <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
+  <h1 class="h1 in d1" style="max-width: 14ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
+  <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 52ch"><%= page.hero.description %></p><% } %>
+  <div class="in d3 jumps">
+    <% items.forEach((item, index) => { %>
+      <a class="jump <%= accent(item.accent, index) %>" href="#<%= item.id %>"><span class="dotc"><%- icon(item.icon, 15, 1.8) %></span><%= item.jumpLabel || item.title %></a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap srows">
+  <% items.forEach((item, index) => { const checks = splitLines(item.checks); %>
+    <div id="<%= item.id %>" class="srow <%= accent(item.accent, index) %> rv">
+      <%- include("partials/deco.ejs", { strokeWidth: 2 }) %>
+      <div class="srow-main">
+        <div class="card-top"><span class="badge"><%- icon(item.icon, 26, 1.5) %></span><% if (item.label) { %><span class="num"><%= item.label %></span><% } %></div>
+        <h2 class="h2 srow-title"><%= item.title %></h2>
+        <% if (item.description) { %><p class="muted srow-text"><%= item.description %></p><% } %>
+        <% if (item.panel === "app" && checks.length) { %>
+          <ul class="checks" style="margin-top: 6px">
+            <% checks.forEach((check) => { %><li><span class="ck"><%- icon("check", 12, 3) %></span><%= check %></li><% }) %>
+          </ul>
+        <% } else { %>
+          <%- include("partials/tags.ejs", { tags: item.tags }) %>
+        <% } %>
+        <% if (item.buttonLabel) { %>
+          <div style="margin-top: 10px"><a class="btn<%= index === 0 ? '' : ' btn-ghost' %>" href="/contact?topic=<%= encodeURIComponent(item.jumpLabel || item.title) %>"><span><%= item.buttonLabel %></span><%- icon("arrowUpRight", 17, 1.8, "arr") %></a></div>
+        <% } %>
+      </div>
+      <% if (item.panel === "app") { %>
+        <div class="srow-side">
+          <%- include("partials/mini-app.ejs", { title: "Purchase approval · " + item.title }) %>
+          <%- include("partials/tags.ejs", { tags: item.tags }) %>
+        </div>
+      <% } else if (item.panel === "flow") { %>
+        <div class="panel panel-flow">
+          <p class="eyebrow" style="margin: 0">Zoho, connected</p>
+          <%- include("partials/flow.ejs") %>
+          <% if (checks.length) { %>
+            <ul class="checks"><% checks.forEach((check) => { %><li><span class="ck"><%- icon("check", 12, 3) %></span><%= check %></li><% }) %></ul>
+          <% } %>
+        </div>
+      <% } else { %>
+        <div class="panel">
+          <% if (page.panelTitle) { %><p class="eyebrow" style="margin-bottom: 18px"><%= page.panelTitle %></p><% } %>
+          <ul class="checks"><% checks.forEach((check) => { %><li><span class="ck"><%- icon("check", 12, 3) %></span><%= check %></li><% }) %></ul>
+          <% if (page.panelFooter) { %><p class="mono panel-foot"><%= page.panelFooter %></p><% } %>
+        </div>
+      <% } %>
+    </div>
+  <% }) %>
+</section>
+
+<% if (apps.length) { %>
+<section class="band">
+  <div class="wrap sec">
+    <%- include("partials/sec-head.ejs", { data: page.ecosystem }) %>
+    <div class="rv app-cloud">
+      <% apps.forEach((app, index) => { %><%- include("partials/app-chip.ejs", { app, index, onBg: true }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="band band-flat">
+  <div class="wrap cta-sec">
+    <%- include("partials/cta.ejs", { data: page.cta, gid: "SvcCta" }) %>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<%
+  const headerLinks = siteContent.header.links.filter((link) => link.label && link.url);
+  const isActive = (url) => {
+    const path = String(url).split(/[?#]/)[0] || "/";
+    return path !== "/" && (currentPath === path || currentPath.startsWith(path + "/"));
+  };
+%>
+<div class="nav-wrap">
+  <header class="nav" data-nav>
+    <a href="/" aria-label="Zohostar home" class="nav-logo">
+      <%- include("logo.ejs", { logoId: "Nav", width: 104, height: 54 }) %>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <% headerLinks.forEach((link) => { %>
+        <a class="nav-link<%= isActive(link.url) ? ' is-active' : '' %>" href="<%= link.url %>"<% if (isActive(link.url)) { %> aria-current="page"<% } %>><%= link.label %></a>
+      <% }) %>
+    </nav>
+    <div class="nav-right">
+      <% if (currUser && currUser.role === "admin") { %>
+        <a class="nav-link nav-admin" href="/admin/dashboard">Admin</a>
+      <% } %>
+      <button class="switch" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <%- icon("moonSmall", 15, 1.8) %>
+        <%- icon("sunSmall", 15, 1.8) %>
+        <span class="knob"><span class="knob-moon"><%- icon("moonSmall", 16, 2) %></span><span class="knob-sun"><%- icon("sunSmall", 16, 2) %></span></span>
+      </button>
+      <% if (siteContent.header.ctaLabel) { %>
+        <a class="btn btn-sm nav-cta" href="<%= siteContent.header.ctaUrl || '/contact' %>"><span><%= siteContent.header.ctaLabel %></span><%- icon("arrowUpRight", 16, 1.8, "arr") %></a>
+      <% } %>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="burger-open"><%- icon("menu", 20, 1.8) %></span>
+        <span class="burger-close"><%- icon("close", 20, 1.8) %></span>
+      </button>
+    </div>
+    <div class="m-menu" id="mobile-menu" hidden>
+      <% headerLinks.forEach((link, index) => { %>
+        <a class="m-link serif" href="<%= link.url %>"><%= link.label %> <span class="mono"><%= String(index + 1).padStart(2, "0") %></span></a>
+      <% }) %>
+      <% if (currUser && currUser.role === "admin") { %>
+        <a class="m-link serif" href="/admin/dashboard">Admin dashboard <span class="mono">→</span></a>
+      <% } %>
+      <% if (siteContent.header.ctaLabel) { %>
+        <a class="btn m-cta" href="<%= siteContent.header.ctaUrl || '/contact' %>"><%= siteContent.header.ctaLabel %></a>
+      <% } %>
+    </div>
+  </header>
+</div>

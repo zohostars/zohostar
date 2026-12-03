@@ -1,378 +1,41 @@
 <% layout("/layouts/boilerplate") -%>
-<% const partnerItems = siteContent.partners.items.length ? siteContent.partners.items : [{ name: "", url: "", logoUrl: "" }]; %>
 
 <section class="admin-page">
   <div class="shell">
     <div class="admin-heading">
       <div><p class="eyebrow">Administrator workspace</p><h1>Website <em>settings.</em></h1></div>
-      <a class="text-link" href="/admin/dashboard">Back to dashboard <span>→</span></a>
+      <div class="admin-heading-actions">
+        <a class="text-link" href="/admin/backup">Backup &amp; restore <span>→</span></a>
+        <a class="text-link" href="/admin/dashboard">Back to dashboard <span>→</span></a>
+      </div>
     </div>
-    <p class="settings-intro">Edit the live website content. Existing site copy is prefilled; new partner logos appear on the home page after you save.</p>
+    <p class="settings-intro">Edit the text, lists and images on the live website. Open a section, make your changes and press <strong>Save</strong> for that section — the website updates within a few seconds. Download a backup first if you are making big changes.</p>
     <nav class="settings-jump" aria-label="Website settings sections">
-      <a href="#branding">Branding</a>
-      <a href="#navigation">Navigation</a>
-      <a href="#footer">Footer &amp; social</a>
-      <a href="#home-content">Home page</a>
-      <a href="#about-content">About page</a>
-      <a href="#services-content">Services</a>
-      <a href="#partner-content">Partners</a>
+      <% settingsSections.forEach((section) => { %><a href="#settings-<%= section.key %>"><%= section.title %></a><% }) %>
     </nav>
 
-    <section class="admin-panel settings-panel" id="branding">
-      <div class="panel-heading"><div><p class="eyebrow">Identity</p><h2>Website logo</h2></div></div>
-      <form class="settings-form" data-content-form data-section="brand">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <label for="brand-logo-url">Logo image URL</label>
-        <div class="image-setting-row">
-          <input id="brand-logo-url" name="logoUrl" value="<%= siteContent.brand.logoUrl %>" data-image-url>
-          <img class="settings-image-preview settings-logo-preview" src="<%= siteContent.brand.logoUrl || '/images/zohostar-logo.svg' %>" alt="Current website logo" data-image-preview>
-        </div>
-        <div class="image-upload-control" data-image-field>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-cloudinary-file aria-label="Choose a new website logo">
-          <button class="button button-secondary" type="button" data-cloudinary-upload>Upload logo</button>
-          <span class="settings-feedback" data-upload-feedback role="status"></span>
-        </div>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save logo</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="navigation">
-      <div class="panel-heading"><div><p class="eyebrow">Site navigation</p><h2>Navbar links</h2></div></div>
-      <form class="settings-form" data-content-form data-section="navigation">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <div class="settings-row-head"><span>Button name</span><span>Link</span></div>
-        <% siteContent.navigation.links.forEach((link, index) => { %>
-          <div class="settings-row">
-            <input aria-label="Navigation button name" name="links.<%= index %>.label" value="<%= link.label %>" maxlength="80">
-            <input aria-label="Navigation link" name="links.<%= index %>.url" value="<%= link.url %>" maxlength="500">
-          </div>
-        <% }) %>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save navigation</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="footer">
-      <div class="panel-heading"><div><p class="eyebrow">Footer</p><h2>Columns and social accounts</h2></div></div>
-      <form class="settings-form" data-content-form data-section="footer">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <label for="footer-description">Brand description</label>
-        <textarea id="footer-description" name="brandDescription" rows="3" maxlength="1000"><%= siteContent.footer.brandDescription %></textarea>
-        <label for="footer-note">Bottom note</label>
-        <input id="footer-note" name="bottomNote" value="<%= siteContent.footer.bottomNote %>" maxlength="250">
-        <% siteContent.footer.columns.forEach((column, columnIndex) => { %>
-          <fieldset class="settings-fieldset">
-            <legend>Footer column <%= columnIndex + 1 %></legend>
-            <label>Column heading</label>
-            <input name="columns.<%= columnIndex %>.title" value="<%= column.title %>" maxlength="80">
-            <div class="settings-row-head"><span>Link name</span><span>Link</span></div>
-            <% column.links.forEach((link, linkIndex) => { %>
-              <div class="settings-row">
-                <input aria-label="Footer link name" name="columns.<%= columnIndex %>.links.<%= linkIndex %>.label" value="<%= link.label %>" maxlength="100">
-                <input aria-label="Footer link URL" name="columns.<%= columnIndex %>.links.<%= linkIndex %>.url" value="<%= link.url %>" maxlength="500">
-              </div>
-            <% }) %>
-          </fieldset>
-        <% }) %>
-        <fieldset class="settings-fieldset">
-          <legend>Social media links</legend>
-          <p class="form-privacy">Only platforms with a URL will be shown in the public footer.</p>
-          <% siteContent.footer.socialLinks.forEach((social, index) => { %>
-            <div class="settings-row social-setting-row">
-              <label for="social-link-<%= index %>"><%= social.platform %></label>
-              <input id="social-link-<%= index %>" name="socialLinks.<%= index %>.url" value="<%= social.url %>" maxlength="500" placeholder="https://...">
-              <input type="hidden" name="socialLinks.<%= index %>.platform" value="<%= social.platform %>">
+    <% settingsSections.forEach((section) => { %>
+      <section class="admin-panel settings-panel" id="settings-<%= section.key %>">
+        <details class="settings-section"<%= section.key === openSection ? " open" : "" %>>
+          <summary class="panel-heading settings-section-head">
+            <div><p class="eyebrow">Website content</p><h2><%= section.title %></h2></div>
+            <span class="settings-toggle" aria-hidden="true">＋</span>
+          </summary>
+          <% if (section.help) { %><p class="form-privacy settings-help"><%= section.help %></p><% } %>
+          <form class="settings-form" data-settings-form data-section="<%= section.key %>" novalidate>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <%- include("settings-node.ejs", { node: siteContent[section.key], tmpl: defaults[section.key], path: "", key: section.key, depth: 0 }) %>
+            <div class="settings-actions settings-actions-sticky">
+              <button class="button button-primary" type="submit">Save <%= section.title.toLowerCase() %></button>
+              <a class="text-link" href="<%= section.preview %>" target="_blank" rel="noopener">Preview page ↗</a>
+              <span class="settings-feedback" data-save-feedback role="status"></span>
             </div>
-          <% }) %>
-        </fieldset>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save footer</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="home-content">
-      <div class="panel-heading"><div><p class="eyebrow">Homepage</p><h2>Hero and sections</h2></div></div>
-      <form class="settings-form" data-content-form data-section="home">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <fieldset class="settings-fieldset">
-          <legend>Hero</legend>
-          <label>Eyebrow</label><input name="hero.eyebrow" value="<%= siteContent.home.hero.eyebrow %>" maxlength="150">
-          <label>Heading</label><input name="hero.title" value="<%= siteContent.home.hero.title %>" maxlength="180">
-          <label>Highlighted heading</label><input name="hero.highlight" value="<%= siteContent.home.hero.highlight %>" maxlength="180">
-          <label>Rotating words (separate with |)</label><input name="hero.words" value="<%= siteContent.home.hero.words %>" maxlength="500">
-          <label>Description</label><textarea name="hero.description" rows="3" maxlength="1000"><%= siteContent.home.hero.description %></textarea>
-          <div class="settings-row">
-            <div><label>Primary button</label><input name="hero.primaryLabel" value="<%= siteContent.home.hero.primaryLabel %>" maxlength="80"></div>
-            <div><label>Primary link</label><input name="hero.primaryUrl" value="<%= siteContent.home.hero.primaryUrl %>" maxlength="500"></div>
-          </div>
-          <div class="settings-row">
-            <div><label>Secondary button</label><input name="hero.secondaryLabel" value="<%= siteContent.home.hero.secondaryLabel %>" maxlength="80"></div>
-            <div><label>Secondary link</label><input name="hero.secondaryUrl" value="<%= siteContent.home.hero.secondaryUrl %>" maxlength="500"></div>
-          </div>
-          <label>Supporting note</label><input name="hero.note" value="<%= siteContent.home.hero.note %>" maxlength="250">
-          <label>Hero footer line</label><input name="hero.footerLine" value="<%= siteContent.home.hero.footerLine %>" maxlength="250">
-        </fieldset>
-        <fieldset class="settings-fieldset">
-          <legend>Services overview cards</legend>
-          <label>Eyebrow</label><input name="servicesSection.eyebrow" value="<%= siteContent.home.servicesSection.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="servicesSection.title" value="<%= siteContent.home.servicesSection.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="servicesSection.highlight" value="<%= siteContent.home.servicesSection.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Section description</label><textarea name="servicesSection.description" rows="2" maxlength="1000"><%= siteContent.home.servicesSection.description %></textarea>
-          <% siteContent.home.servicesSection.cards.forEach((card, index) => { %>
-            <div class="settings-item">
-              <h3>Overview card <%= index + 1 %></h3>
-              <div class="settings-row">
-                <div><label>Title</label><input name="servicesSection.cards.<%= index %>.title" value="<%= card.title %>" maxlength="180"></div>
-                <div><label>Link label</label><input name="servicesSection.cards.<%= index %>.linkLabel" value="<%= card.linkLabel %>" maxlength="100"></div>
-              </div>
-              <label>Description</label><textarea name="servicesSection.cards.<%= index %>.description" rows="2" maxlength="1000"><%= card.description %></textarea>
-              <div class="settings-row">
-                <div><label>Link</label><input name="servicesSection.cards.<%= index %>.url" value="<%= card.url %>" maxlength="500"></div>
-                <div><label>Icon character</label><input name="servicesSection.cards.<%= index %>.icon" value="<%= card.icon %>" maxlength="8"></div>
-              </div>
-              <input type="hidden" name="servicesSection.cards.<%= index %>.number" value="<%= card.number %>">
-              <input type="hidden" name="servicesSection.cards.<%= index %>.tone" value="<%= card.tone %>">
-            </div>
-          <% }) %>
-        </fieldset>
-        <fieldset class="settings-fieldset">
-          <legend>Approach, process and call to action</legend>
-          <label>Approach eyebrow</label><input name="approach.eyebrow" value="<%= siteContent.home.approach.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Approach heading</label><input name="approach.title" value="<%= siteContent.home.approach.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="approach.highlight" value="<%= siteContent.home.approach.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Approach description</label><textarea name="approach.description" rows="3" maxlength="1000"><%= siteContent.home.approach.description %></textarea>
-          <label>About link label</label><input name="approach.linkLabel" value="<%= siteContent.home.approach.linkLabel %>" maxlength="100">
-          <input type="hidden" name="approach.url" value="<%= siteContent.home.approach.url %>">
-          <label>Process eyebrow</label><input name="process.eyebrow" value="<%= siteContent.home.process.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Process heading</label><input name="process.title" value="<%= siteContent.home.process.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="process.highlight" value="<%= siteContent.home.process.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Process description</label><textarea name="process.description" rows="2" maxlength="1000"><%= siteContent.home.process.description %></textarea>
-          <% siteContent.home.process.steps.forEach((step, index) => { %>
-            <div class="settings-item">
-              <h3>Process step <%= index + 1 %></h3>
-              <label>Step heading</label><input name="process.steps.<%= index %>.title" value="<%= step.title %>" maxlength="180">
-              <label>Description</label><textarea name="process.steps.<%= index %>.description" rows="2" maxlength="1000"><%= step.description %></textarea>
-              <input type="hidden" name="process.steps.<%= index %>.index" value="<%= step.index %>">
-            </div>
-          <% }) %>
-          <label>Bottom CTA eyebrow</label><input name="cta.eyebrow" value="<%= siteContent.home.cta.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>CTA heading</label><input name="cta.title" value="<%= siteContent.home.cta.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="cta.highlight" value="<%= siteContent.home.cta.highlight %>" maxlength="180"></div>
-          </div>
-          <div class="settings-row">
-            <div><label>Button label</label><input name="cta.buttonLabel" value="<%= siteContent.home.cta.buttonLabel %>" maxlength="80"></div>
-            <div><label>Button link</label><input name="cta.url" value="<%= siteContent.home.cta.url %>" maxlength="500"></div>
-          </div>
-        </fieldset>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save homepage</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-      <form class="settings-form settings-secondary-form" data-content-form data-section="home">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <fieldset class="settings-fieldset">
-          <legend>Project examples</legend>
-          <label>Eyebrow</label><input name="projectIdeas.eyebrow" value="<%= siteContent.home.projectIdeas.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="projectIdeas.title" value="<%= siteContent.home.projectIdeas.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="projectIdeas.highlight" value="<%= siteContent.home.projectIdeas.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Description</label><textarea name="projectIdeas.description" rows="2" maxlength="1000"><%= siteContent.home.projectIdeas.description %></textarea>
-          <% siteContent.home.projectIdeas.cards.forEach((card, index) => { %>
-            <div class="settings-item">
-              <h3>Project idea <%= index + 1 %></h3>
-              <label>Label</label><input name="projectIdeas.cards.<%= index %>.tag" value="<%= card.tag %>" maxlength="100">
-              <label>Heading</label><input name="projectIdeas.cards.<%= index %>.title" value="<%= card.title %>" maxlength="250">
-              <label>Description</label><textarea name="projectIdeas.cards.<%= index %>.description" rows="2" maxlength="1000"><%= card.description %></textarea>
-              <div class="image-setting-row">
-                <input name="projectIdeas.cards.<%= index %>.imageUrl" value="<%= card.imageUrl %>" data-image-url aria-label="Project image URL">
-                <img class="settings-image-preview" <% if (card.imageUrl) { %>src="<%= card.imageUrl %>"<% } else { %>hidden<% } %> alt="Project preview" data-image-preview>
-              </div>
-              <div class="image-upload-control" data-image-field>
-                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-cloudinary-file aria-label="Choose project image">
-                <button class="button button-secondary" type="button" data-cloudinary-upload>Upload image</button>
-                <span class="settings-feedback" data-upload-feedback role="status"></span>
-              </div>
-            </div>
-          <% }) %>
-          <label>Disclaimer</label><input name="projectIdeas.disclaimer" value="<%= siteContent.home.projectIdeas.disclaimer %>" maxlength="500">
-          <div class="settings-row">
-            <div><label>Link label</label><input name="projectIdeas.linkLabel" value="<%= siteContent.home.projectIdeas.linkLabel %>" maxlength="100"></div>
-            <div><label>Link</label><input name="projectIdeas.url" value="<%= siteContent.home.projectIdeas.url %>" maxlength="500"></div>
-          </div>
-        </fieldset>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save project examples</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="about-content">
-      <div class="panel-heading"><div><p class="eyebrow">About page</p><h2>Story, image and values</h2></div></div>
-      <form class="settings-form" data-content-form data-section="about">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <fieldset class="settings-fieldset">
-          <legend>Page introduction</legend>
-          <label>Eyebrow</label><input name="hero.eyebrow" value="<%= siteContent.about.hero.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="hero.title" value="<%= siteContent.about.hero.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="hero.highlight" value="<%= siteContent.about.hero.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Description</label><textarea name="hero.description" rows="2" maxlength="1000"><%= siteContent.about.hero.description %></textarea>
-        </fieldset>
-        <fieldset class="settings-fieldset">
-          <legend>About story</legend>
-          <label>Eyebrow</label><input name="story.eyebrow" value="<%= siteContent.about.story.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="story.title" value="<%= siteContent.about.story.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="story.highlight" value="<%= siteContent.about.story.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Paragraph one</label><textarea name="story.paragraphs.0" rows="3" maxlength="2000"><%= siteContent.about.story.paragraphs[0] %></textarea>
-          <label>Paragraph two</label><textarea name="story.paragraphs.1" rows="3" maxlength="2000"><%= siteContent.about.story.paragraphs[1] %></textarea>
-          <label>Image description</label><input name="story.imageAlt" value="<%= siteContent.about.story.imageAlt %>" maxlength="250">
-          <div class="image-setting-row">
-            <input name="story.imageUrl" value="<%= siteContent.about.story.imageUrl %>" data-image-url aria-label="About image URL">
-            <img class="settings-image-preview" <% if (siteContent.about.story.imageUrl) { %>src="<%= siteContent.about.story.imageUrl %>"<% } else { %>hidden<% } %> alt="About image preview" data-image-preview>
-          </div>
-          <div class="image-upload-control" data-image-field>
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-cloudinary-file aria-label="Choose about image">
-            <button class="button button-secondary" type="button" data-cloudinary-upload>Upload image</button>
-            <span class="settings-feedback" data-upload-feedback role="status"></span>
-          </div>
-          <label>Contact link label</label><input name="story.linkLabel" value="<%= siteContent.about.story.linkLabel %>" maxlength="100">
-          <input type="hidden" name="story.url" value="<%= siteContent.about.story.url %>">
-        </fieldset>
-        <fieldset class="settings-fieldset">
-          <legend>Values</legend>
-          <% siteContent.about.values.forEach((value, index) => { %>
-            <div class="settings-item">
-              <h3>Value <%= index + 1 %></h3>
-              <label>Heading</label><input name="values.<%= index %>.title" value="<%= value.title %>" maxlength="150">
-              <label>Description</label><textarea name="values.<%= index %>.description" rows="2" maxlength="1000"><%= value.description %></textarea>
-              <input type="hidden" name="values.<%= index %>.number" value="<%= value.number %>">
-            </div>
-          <% }) %>
-        </fieldset>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save about page</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="services-content">
-      <div class="panel-heading"><div><p class="eyebrow">Services page</p><h2>Services and feature details</h2></div></div>
-      <form class="settings-form" data-content-form data-section="services">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <fieldset class="settings-fieldset">
-          <legend>Page introduction</legend>
-          <label>Eyebrow</label><input name="hero.eyebrow" value="<%= siteContent.services.hero.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="hero.title" value="<%= siteContent.services.hero.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="hero.highlight" value="<%= siteContent.services.hero.highlight %>" maxlength="180"></div>
-          </div>
-          <label>Description</label><textarea name="hero.description" rows="3" maxlength="1000"><%= siteContent.services.hero.description %></textarea>
-        </fieldset>
-        <% siteContent.services.items.forEach((service, index) => { %>
-          <fieldset class="settings-fieldset">
-            <legend>Service <%= index + 1 %></legend>
-            <label>Card eyebrow</label><input name="items.<%= index %>.eyebrow" value="<%= service.eyebrow %>" maxlength="150">
-            <label>Service name</label><input name="items.<%= index %>.title" value="<%= service.title %>" maxlength="180">
-            <label>Description</label><textarea name="items.<%= index %>.description" rows="3" maxlength="1500"><%= service.description %></textarea>
-            <label>Contact button label</label><input name="items.<%= index %>.linkLabel" value="<%= service.linkLabel %>" maxlength="100">
-            <input type="hidden" name="items.<%= index %>.id" value="<%= service.id %>">
-            <input type="hidden" name="items.<%= index %>.number" value="<%= service.number %>">
-          </fieldset>
-        <% }) %>
-        <fieldset class="settings-fieldset">
-          <legend>Closing call to action</legend>
-          <label>Eyebrow</label><input name="cta.eyebrow" value="<%= siteContent.services.cta.eyebrow %>" maxlength="150">
-          <div class="settings-row">
-            <div><label>Heading</label><input name="cta.title" value="<%= siteContent.services.cta.title %>" maxlength="180"></div>
-            <div><label>Highlighted heading</label><input name="cta.highlight" value="<%= siteContent.services.cta.highlight %>" maxlength="180"></div>
-          </div>
-          <div class="settings-row">
-            <div><label>Button label</label><input name="cta.buttonLabel" value="<%= siteContent.services.cta.buttonLabel %>" maxlength="80"></div>
-            <div><label>Button link</label><input name="cta.url" value="<%= siteContent.services.cta.url %>" maxlength="500"></div>
-          </div>
-        </fieldset>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save services page</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
-
-    <section class="admin-panel settings-panel" id="partner-content">
-      <div class="panel-heading"><div><p class="eyebrow">Homepage ticker</p><h2>Partners</h2></div></div>
-      <p class="form-privacy">The scrolling partners strip stays hidden until a partner has a name and logo. Add only confirmed partners.</p>
-      <form class="settings-form" data-content-form data-section="partners">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <label>Section eyebrow</label><input name="eyebrow" value="<%= siteContent.partners.eyebrow %>" maxlength="150">
-        <label>Section heading</label><input name="title" value="<%= siteContent.partners.title %>" maxlength="180">
-        <label>Section description</label><textarea name="description" rows="2" maxlength="500"><%= siteContent.partners.description %></textarea>
-        <div class="partner-editor-list" data-partner-list>
-          <% partnerItems.forEach((partner, index) => { %>
-            <div class="settings-item partner-editor" data-partner-row>
-              <div class="settings-row">
-                <div><label>Partner name</label><input name="items.<%= index %>.name" value="<%= partner.name %>" maxlength="120"></div>
-                <div><label>Website link</label><input name="items.<%= index %>.url" value="<%= partner.url %>" maxlength="500" placeholder="https://..."></div>
-              </div>
-              <label>Logo URL</label>
-              <div class="image-setting-row">
-                <input name="items.<%= index %>.logoUrl" value="<%= partner.logoUrl %>" data-image-url aria-label="Partner logo URL">
-                <img class="settings-image-preview" src="<%= partner.logoUrl %>" alt="Partner logo preview" data-image-preview>
-              </div>
-              <div class="image-upload-control" data-image-field>
-                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-cloudinary-file aria-label="Choose partner logo">
-                <button class="button button-secondary" type="button" data-cloudinary-upload>Upload logo</button>
-                <button class="button button-secondary" type="button" data-remove-partner>Remove partner</button>
-                <span class="settings-feedback" data-upload-feedback role="status"></span>
-              </div>
-            </div>
-          <% }) %>
-        </div>
-        <template id="partner-row-template">
-          <div class="settings-item partner-editor" data-partner-row>
-            <div class="settings-row">
-              <div><label>Partner name</label><input name="items.__INDEX__.name" maxlength="120"></div>
-              <div><label>Website link</label><input name="items.__INDEX__.url" maxlength="500" placeholder="https://..."></div>
-            </div>
-            <label>Logo URL</label>
-            <div class="image-setting-row">
-              <input name="items.__INDEX__.logoUrl" data-image-url aria-label="Partner logo URL">
-              <img class="settings-image-preview" src="" alt="Partner logo preview" data-image-preview hidden>
-            </div>
-            <div class="image-upload-control" data-image-field>
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-cloudinary-file aria-label="Choose partner logo">
-              <button class="button button-secondary" type="button" data-cloudinary-upload>Upload logo</button>
-              <button class="button button-secondary" type="button" data-remove-partner>Remove partner</button>
-              <span class="settings-feedback" data-upload-feedback role="status"></span>
-            </div>
-          </div>
-        </template>
-        <button class="button button-secondary" type="button" data-add-partner>Add partner</button>
-        <div class="settings-actions">
-          <button class="button button-primary" type="submit">Save partners</button>
-          <span class="settings-feedback" data-save-feedback role="status"></span>
-        </div>
-      </form>
-    </section>
+          </form>
+        </details>
+      </section>
+    <% }) %>
+    <div hidden aria-hidden="true">
+      <% iconNames.forEach((name) => { %><span data-icon-sprite="<%= name %>"><%- icon(name, 22, 1.6) %></span><% }) %>
+    </div>
   </div>
 </section>

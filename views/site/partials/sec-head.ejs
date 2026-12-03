@@ -1,0 +1,15 @@
+<%# Locals: data (eyebrow,title,highlight,description), extra (optional html for right column) %>
+<div class="sec-head rv">
+  <div>
+    <% if (data.eyebrow) { %><p class="eyebrow"><%= data.eyebrow %></p><% } %>
+    <h2 class="h2"><%= data.title %> <% if (data.highlight) { %><em><%= data.highlight %></em><% } %></h2>
+  </div>
+  <% if (typeof linkLabel !== "undefined" && linkLabel && linkUrl) { %>
+    <div class="sec-head-side">
+      <% if (data.description) { %><p class="lead"><%= data.description %></p><% } %>
+      <a class="tlink" href="<%= linkUrl %>"><span><%= linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a>
+    </div>
+  <% } else if (data.description) { %>
+    <p class="lead"><%= data.description %></p>
+  <% } %>
+</div>

@@ -1,0 +1,3 @@
+<% const tagList = splitList(tags); if (tagList.length) { %>
+  <div class="tags"<% if (typeof style === "string") { %> style="<%= style %>"<% } %>><% tagList.forEach((tag) => { %><span class="tag"><%= tag %></span><% }) %></div>
+<% } %>

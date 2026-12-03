@@ -1,14 +1,12 @@
-<% layout("/layouts/boilerplate") -%>
-
-<section class="page-hero">
-  <div class="shell narrow-shell">
-    <p class="eyebrow">Terms</p>
-    <h1>A few things to <em>know.</em></h1>
-    <p class="hero-lede">These draft terms describe general use of this website. Confirm the final business, service and legal details before launch.</p>
-  </div>
+<% layout("/layouts/site") -%>
+<% const email = siteContent.company.email || "info@zohostar.com"; %>
+<section class="wrap phero">
+  <p class="eyebrow in">Terms</p>
+  <h1 class="h1 in d1" style="max-width: 13ch">Clear terms, <em>plainly put.</em></h1>
+  <p class="lead in d2 phero-lead" style="max-width: 54ch">These draft terms describe how this website may be used. Confirm the final legal details before launch.</p>
 </section>
-<section class="section-pad section-warm">
-  <article class="shell legal-copy">
+<section class="wrap page-tail">
+  <article class="legal rv">
     <p class="eyebrow">Website terms · Draft</p>
     <h2>Using this website</h2>
     <p>You may use this website to learn about Zohostar and to contact us about potential services. Please provide accurate information and do not misuse, disrupt or attempt to gain unauthorised access to the site.</p>
@@ -17,7 +15,7 @@
     <h2>Third-party products</h2>
     <p>Zoho products and services are provided under their respective owners’ terms. Zohostar is an independent business website; no partnership, certification or endorsement is implied by references to third-party products.</p>
     <h2>Updates and contact</h2>
-    <p>We may update the website content from time to time. Questions about these terms can be sent to <a href="mailto:info@zohostar.com">info@zohostar.com</a> (temporary address; confirm before launch).</p>
-    <p class="legal-date">Last updated: November 2026</p>
+    <p>We may update the website content from time to time. Questions about these terms can be sent to <a href="mailto:<%= email %>"><%= email %></a>.</p>
+    <p class="legal-date mono">Last updated: December 2026</p>
   </article>
 </section>

@@ -1,0 +1,17 @@
+<%
+  const logoUrl = siteContent.brand.logoUrl;
+  const customLogo = logoUrl && logoUrl !== "/images/zohostar-logo.svg";
+  const gid = typeof logoId === "string" ? logoId : "A";
+%>
+<% if (customLogo) { %>
+  <img src="<%= optimizeImageUrl(logoUrl, 'brand') %>" alt="Zohostar" width="<%= width %>" height="<%= height %>" style="display:block;width:auto;height:<%= height %>px">
+<% } else { %>
+  <svg viewBox="92 30 660 342" width="<%= width %>" height="<%= height %>" role="img" aria-label="Zohostar" style="display:block">
+    <defs>
+      <linearGradient id="zsTop<%= gid %>" gradientUnits="userSpaceOnUse" x1="383" y1="0" x2="760" y2="0"><stop offset="0" stop-color="#d9533c"/><stop offset="0.12" stop-color="#c9893a"/><stop offset="0.3" stop-color="#1fa35a"/><stop offset="0.5" stop-color="#1a9aa0"/><stop offset="0.62" stop-color="#1f8fd0"/><stop offset="0.85" stop-color="#f2b320"/><stop offset="1" stop-color="#f2b320"/></linearGradient>
+      <linearGradient id="zsBot<%= gid %>" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="688" y2="0"><stop offset="0" stop-color="#5f8a3d"/><stop offset="0.4" stop-color="#1fa35a"/><stop offset="0.5" stop-color="#1fa35a"/><stop offset="0.78" stop-color="#1f8fd0"/><stop offset="1" stop-color="#f0b323"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="1.5" transform="translate(57.15 20.2) scale(.9)"><path stroke="url(#zsTop<%= gid %>)" d="M425,186 L383,158 L528,160 L571,22 L614,160 L760,160 L638,242"/><path stroke="url(#zsBot<%= gid %>)" d="M638,242 L688,382 L571,293 L456,382 L483,305"/></g>
+    <g fill="currentColor"><rect x="111" y="187" width="99" height="3"/><polygon points="192.4,188 209,188 116,307 99.6,307"/><rect x="100" y="305" width="118" height="3"/><path fill-rule="evenodd" d="M210,247.5 a61,60.5 0 1,0 122,0 a61,60.5 0 1,0 -122,0 Z M226,247.5 a45,57.8 0 1,0 90,0 a45,57.8 0 1,0 -90,0 Z"/><rect x="337" y="188" width="13" height="119"/><rect x="419" y="188" width="13" height="119"/><rect x="350" y="245" width="69" height="3"/><path fill-rule="evenodd" d="M438,247.5 a61,60.5 0 1,0 122,0 a61,60.5 0 1,0 -122,0 Z M454,247.5 a45,57.8 0 1,0 90,0 a45,57.8 0 1,0 -90,0 Z"/></g>
+  </svg>
+<% } %>

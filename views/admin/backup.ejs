@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") -%>
+
+<section class="admin-page">
+  <div class="shell">
+    <div class="admin-heading">
+      <div><p class="eyebrow">Administrator workspace</p><h1>Backup &amp; <em>restore.</em></h1></div>
+      <div class="admin-heading-actions">
+        <a class="text-link" href="/admin/settings">Website settings <span>→</span></a>
+        <a class="text-link" href="/admin/dashboard">Back to dashboard <span>→</span></a>
+      </div>
+    </div>
+
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Step 1 · Keep a copy</p><h2>Download a full backup</h2></div></div>
+      <p class="settings-intro">One JSON file with all website content (including content from the previous design), the enquiry email setting and all <%= contactCount %> enquiries. Administrator accounts and passwords are never included. Keep the file somewhere safe.</p>
+      <a class="button button-primary" href="/admin/backup/download">Download backup file ↓</a>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Undo a change</p><h2>Recent saves</h2></div></div>
+      <% if (history.length) { %>
+        <p class="settings-intro">Every time a settings section is saved, the version before it is kept here (last 40 changes). Press <strong>Undo</strong> to put that section back the way it was before that save.</p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>When</th><th>Section</th><th>What happened</th><th>By</th><th></th></tr></thead>
+            <tbody>
+              <% history.forEach((entry) => { %>
+                <tr>
+                  <td><%= entry.at %></td>
+                  <td><strong><%= entry.section %></strong></td>
+                  <td><%= entry.reason %></td>
+                  <td><span><%= entry.by %></span></td>
+                  <td>
+                    <form action="/admin/backup/history/<%= entry.index %>/undo" method="POST" data-confirm="Put “<%= entry.section %>” back to how it was before this change?">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <button class="text-link" type="submit">Undo <span>↺</span></button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="empty-state">No saved changes yet. After you save a section in Website settings, it will appear here.</p>
+      <% } %>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Restore</p><h2>Restore from a backup file</h2></div></div>
+      <form class="settings-form" data-restore-form>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="restore-file">Backup file (.json)</label>
+        <input id="restore-file" type="file" accept="application/json,.json" required data-restore-file>
+        <label class="checkbox-row"><input type="checkbox" checked data-restore-content> Website content and enquiry email setting (replaces the current content; the current version is kept under “Recent saves” so you can undo)</label>
+        <label class="checkbox-row"><input type="checkbox" data-restore-contacts> Enquiries (only adds enquiries that are missing; never changes or deletes existing ones)</label>
+        <div class="settings-actions">
+          <button class="button button-primary" type="submit">Restore backup</button>
+          <span class="settings-feedback" data-restore-feedback role="status"></span>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>

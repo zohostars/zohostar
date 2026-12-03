@@ -1,29 +1,31 @@
-<header class="site-header">
-  <nav class="site-nav shell" aria-label="Main navigation">
+<header class="site-header admin-site-header">
+  <nav class="site-nav shell" aria-label="Administrator navigation">
     <a class="brand" href="/" aria-label="Zohostar home">
-      <img
-        src="<%= optimizeImageUrl(siteContent.brand.logoUrl || '/images/zohostar-logo.svg', 'brand') %>"
-        alt="Zohostar"
-        class="brand-mark"
-        data-default-logo="<%= !siteContent.brand.logoUrl || siteContent.brand.logoUrl === '/images/zohostar-logo.svg' %>">
+      <img src="/images/zohostar-logo.svg" alt="Zohostar" class="brand-mark" data-default-logo="true">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="sr-only">Toggle navigation</span>
       <span class="menu-line-one"></span><span class="menu-line-two"></span>
     </button>
     <div id="primary-nav" class="nav-links">
-      <% siteContent.navigation.links.forEach((link) => {
-        const path = link.url.split(/[?#]/)[0] || "/";
-        const isActive = currentPath === path;
+      <% if (currUser && currUser.role === "admin") {
+        const adminLinks = [
+          ["/admin/dashboard", "Dashboard"],
+          ["/admin/contacts", "Enquiries"],
+          ["/admin/settings", "Website settings"],
+          ["/admin/backup", "Backup"],
+        ];
       %>
-        <a href="<%= link.url %>" class="<%= isActive ? 'is-active' : '' %>" <%= isActive ? 'aria-current="page"' : '' %>><%= link.label %></a>
-      <% }) %>
-      <% if (currUser && currUser.role === "admin") { %>
-        <a class="nav-admin" href="/admin/dashboard">Admin dashboard</a>
+        <% adminLinks.forEach(([href, label]) => { const active = currentPath === href; %>
+          <a href="<%= href %>" class="<%= active ? 'is-active' : '' %>" <%= active ? 'aria-current="page"' : '' %>><%= label %></a>
+        <% }) %>
+        <a href="/" target="_blank" rel="noopener">View website ↗</a>
         <form action="/logout" method="POST" class="inline-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button type="submit" class="nav-signout">Sign out</button>
         </form>
+      <% } else { %>
+        <a href="/">Back to website</a>
       <% } %>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
         <span class="theme-icon" aria-hidden="true">◐</span>

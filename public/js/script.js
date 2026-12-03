@@ -296,6 +296,17 @@ if (contactModal && contactCsrf) {
         const email = contactModal.querySelector("[data-detail-email]");
         email.textContent = details.email;
         email.href = `mailto:${details.email}`;
+        const phoneLink = contactModal.querySelector("[data-detail-phone]");
+        if (phoneLink) {
+          phoneLink.textContent = details.phone || "Not provided";
+          if (details.phone) phoneLink.href = `tel:${details.phone.replace(/[^\d+]/g, "")}`;
+          else phoneLink.removeAttribute("href");
+        }
+        const companyRow = contactModal.querySelector("[data-detail-company-row]");
+        if (companyRow) {
+          companyRow.hidden = !details.company;
+          contactModal.querySelector("[data-detail-company]").textContent = details.company || "";
+        }
         contactModal.querySelector("[data-detail-subject]").textContent =
           details.subject;
         contactModal.querySelector("[data-detail-date]").textContent =
@@ -485,155 +496,4 @@ if (contactModal && contactCsrf) {
         button.disabled = false;
       }
     });
-}
-
-function setNestedValue(target, path, value) {
-  const parts = path.split(".");
-  let current = target;
-  parts.forEach((part, index) => {
-    const isLast = index === parts.length - 1;
-    const key = /^\d+$/.test(part) ? Number(part) : part;
-    if (isLast) {
-      current[key] = value;
-      return;
-    }
-    const nextIsIndex = /^\d+$/.test(parts[index + 1]);
-    if (current[key] === undefined) current[key] = nextIsIndex ? [] : {};
-    current = current[key];
-  });
-}
-
-document.querySelectorAll("[data-content-form]").forEach((form) => {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const button = form.querySelector('button[type="submit"]');
-    const feedback = form.querySelector("[data-save-feedback]");
-    const section = form.dataset.section;
-    const formData = new FormData(form);
-    const csrfToken = formData.get("_csrf");
-    const content = {};
-    formData.forEach((value, key) => {
-      if (key !== "_csrf") setNestedValue(content, key, String(value));
-    });
-    if (section === "partners") {
-      content.items = Array.from(form.querySelectorAll("[data-partner-row]")).map(
-        (row) => ({
-          name: row.querySelector('[name$=".name"]').value,
-          url: row.querySelector('[name$=".url"]').value,
-          logoUrl: row.querySelector('[name$=".logoUrl"]').value,
-        }),
-      );
-    }
-    button.disabled = true;
-    setFeedback(feedback, "Saving…");
-    try {
-      const response = await fetch(`/admin/settings/${encodeURIComponent(section)}`, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "X-CSRF-Token": String(csrfToken || ""),
-        },
-        body: JSON.stringify({ content }),
-      });
-      const result = await readJsonResponse(response);
-      setFeedback(feedback, result.message || "Settings saved.");
-    } catch (error) {
-      setFeedback(
-        feedback,
-        error instanceof Error ? error.message : "Could not save these settings.",
-        true,
-      );
-    } finally {
-      button.disabled = false;
-    }
-  });
-});
-
-document.addEventListener("input", (event) => {
-  const input = event.target;
-  if (!(input instanceof Element) || !input.matches("[data-image-url]")) return;
-  const scope = input.closest("[data-partner-row], .settings-item, .settings-form");
-  const preview = scope?.querySelector("[data-image-preview]");
-  if (!preview) return;
-  preview.src = input.value;
-  preview.hidden = !input.value;
-});
-
-async function uploadCloudinaryImage(button) {
-  const uploadControl = button.closest("[data-image-field]");
-  const fileInput = uploadControl?.querySelector("[data-cloudinary-file]");
-  const feedback = uploadControl?.querySelector("[data-upload-feedback]");
-  const form = button.closest("form");
-  const csrfToken = form?.querySelector('input[name="_csrf"]')?.value;
-  const file = fileInput?.files?.[0];
-  if (!file || !csrfToken) {
-    setFeedback(feedback, "Choose an image before uploading.", true);
-    return;
-  }
-
-  button.disabled = true;
-  setFeedback(feedback, "Uploading image…");
-  try {
-    const response = await fetch("/admin/settings/upload", {
-      method: "POST",
-      headers: {
-        "Content-Type": file.type,
-        "X-CSRF-Token": csrfToken,
-        Accept: "application/json",
-      },
-      body: file,
-    });
-    const result = await readJsonResponse(response);
-    const scope = button.closest("[data-partner-row], .settings-item") || form;
-    const urlInput = scope?.querySelector("[data-image-url]");
-    const preview = scope?.querySelector("[data-image-preview]");
-    if (!urlInput || !preview) {
-      throw new Error("Could not find the image field for this upload.");
-    }
-    urlInput.value = result.url;
-    preview.src = result.url;
-    preview.hidden = false;
-    setFeedback(feedback, "Image uploaded. Save this section to publish it.");
-    fileInput.value = "";
-  } catch (error) {
-    setFeedback(
-      feedback,
-      error instanceof Error ? error.message : "Image upload failed.",
-      true,
-    );
-  } finally {
-    button.disabled = false;
-  }
-}
-
-document.addEventListener("click", (event) => {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const button = target.closest("[data-cloudinary-upload]");
-  if (button) uploadCloudinaryImage(button);
-});
-
-const partnerList = document.querySelector("[data-partner-list]");
-const partnerTemplate = document.getElementById("partner-row-template");
-if (partnerList && partnerTemplate) {
-  const reindexPartnerRows = () => {
-    partnerList.querySelectorAll("[data-partner-row]").forEach((row, index) => {
-      row.querySelectorAll("[name]").forEach((input) => {
-        input.name = input.name.replace(/^items\.\d+\./, `items.${index}.`);
-      });
-    });
-  };
-  document.querySelector("[data-add-partner]")?.addEventListener("click", () => {
-    const index = partnerList.querySelectorAll("[data-partner-row]").length;
-    const template = document.createElement("template");
-    template.innerHTML = partnerTemplate.innerHTML.replaceAll("__INDEX__", index);
-    partnerList.append(template.content);
-  });
-  partnerList.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-remove-partner]");
-    if (!button) return;
-    button.closest("[data-partner-row]")?.remove();
-    reindexPartnerRows();
-  });
 }

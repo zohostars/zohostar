@@ -1,0 +1,73 @@
+<% layout("/layouts/site") -%>
+<%
+  const page = siteContent.aboutPage;
+  const stats = page.stats.filter((stat) => stat.value && stat.label);
+  const members = page.team.members.filter((member) => member.name);
+%>
+
+<section class="wrap phero">
+  <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
+  <h1 class="h1 in d1" style="max-width: 13ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
+  <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 50ch"><%= page.hero.description %></p><% } %>
+</section>
+
+<section class="wrap page-tail">
+  <div class="srow acc-blue rv" style="align-items: start">
+    <%- include("partials/deco.ejs", { strokeWidth: 2 }) %>
+    <div>
+      <% if (page.story.eyebrow) { %><p class="eyebrow"><%= page.story.eyebrow %></p><% } %>
+      <h2 class="h2"><%= page.story.title %> <% if (page.story.highlight) { %><em><%= page.story.highlight %></em><% } %></h2>
+    </div>
+    <div class="story-copy">
+      <% page.story.paragraphs.filter(Boolean).forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+      <% if (page.story.linkLabel) { %><div style="margin-top: 6px"><a class="tlink" href="<%= page.story.linkUrl || '/contact' %>"><span><%= page.story.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a></div><% } %>
+    </div>
+  </div>
+
+  <% if (stats.length) { %>
+    <div class="rv stats">
+      <% stats.forEach((stat) => { %><div class="stat"><span class="big serif"><%= stat.value %></span><span class="muted"><%= stat.label %></span></div><% }) %>
+    </div>
+  <% } %>
+</section>
+
+<section class="band">
+  <div class="wrap sec">
+    <%- include("partials/sec-head.ejs", { data: page.values }) %>
+    <div class="rv values">
+      <% page.values.items.filter((item) => item.title).forEach((item, index) => { %>
+        <div class="value <%= accent(item.accent, index) %>" style="background: var(--bg)">
+          <div class="card-top"><span class="badge"><%- icon(item.icon, 26, 1.5) %></span><span class="num"><%= String(index + 1).padStart(2, "0") %></span></div>
+          <h3 class="h3" style="margin: 26px 0 10px"><%= item.title %></h3>
+          <p class="muted" style="margin: 0; font-size: 15.5px"><%= item.description %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (members.length) { %>
+<section class="band band-flat">
+  <div class="wrap team-sec">
+    <%- include("partials/sec-head.ejs", { data: page.team }) %>
+    <div class="rv team">
+      <% members.forEach((member) => { %>
+        <div class="member" style="background: var(--bg)">
+          <div class="photo">
+            <% if (member.photoUrl) { %>
+              <img src="<%= optimizeImageUrl(member.photoUrl, 'content') %>" alt="<%= member.name %>" loading="lazy">
+            <% } else { %>
+              <%- icon("person", 40, 1.3) %><span class="serif member-ini"><%= initials(member.name) %></span>
+            <% } %>
+          </div>
+          <div class="member-body"><p class="member-name"><%= member.name %></p><% if (member.role) { %><p class="mono member-role"><%= member.role %></p><% } %></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="wrap cta-sec cta-sec-top">
+  <%- include("partials/cta.ejs", { data: page.cta, gid: "AboutCta" }) %>
+</section>

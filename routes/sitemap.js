@@ -1,7 +1,7 @@
 const express = require("express");
 
 const router = express.Router();
-const pages = ["/", "/about", "/services", "/projects", "/contact", "/privacy", "/terms"];
+const pages = ["/", "/services", "/work", "/about", "/contact", "/privacy", "/terms"];
 
 router.get("/sitemap.xml", (req, res) => {
   const baseUrl = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");

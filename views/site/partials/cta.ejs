@@ -1,0 +1,17 @@
+<%# Locals: data (eyebrow,title,highlight,description,buttonLabel,buttonUrl,linkLabel,linkUrl), gid, showEmail %>
+<div class="cta rv">
+  <%- include("star.ejs", { cls: "cta-star", gid: gid, strokeWidth: 3 }) %>
+  <% if (data.eyebrow) { %><p class="mono cta-eyebrow"><span class="soft"><%= data.eyebrow %></span></p><% } %>
+  <h2 class="h1 cta-title"><%= data.title %> <% if (data.highlight) { %><em><%= data.highlight %></em><% } %></h2>
+  <% if (data.description) { %><p class="soft cta-text"><%= data.description %></p><% } %>
+  <div class="cta-actions">
+    <% if (data.buttonLabel) { %>
+      <a class="btn btn-inv" href="<%= data.buttonUrl || '/contact' %>"><span><%= data.buttonLabel %></span><%- icon("arrowUpRight", 17, 1.8, "arr") %></a>
+    <% } %>
+    <% if (data.linkLabel && data.linkUrl) { %>
+      <a class="tlink" href="<%= data.linkUrl %>"><span><%= data.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a>
+    <% } else if (typeof showEmail !== "undefined" && showEmail && siteContent.company.email) { %>
+      <a class="tlink mono" href="mailto:<%= siteContent.company.email %>" style="font-size:15px"><span><%= siteContent.company.email %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a>
+    <% } %>
+  </div>
+</div>

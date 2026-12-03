@@ -16,7 +16,11 @@
         <% contacts.forEach((contact) => { %>
           <article class="enquiry-card" data-contact-card data-contact-id="<%= contact._id %>" data-is-seen="<%= contact.isSeen %>" id="contact-<%= contact._id %>">
             <div class="enquiry-topline">
-              <div><h2><%= contact.name %></h2><a href="mailto:<%= contact.email %>"><%= contact.email %></a></div>
+              <div>
+                <h2><%= contact.name %><% if (contact.company) { %> <small class="enquiry-company">· <%= contact.company %></small><% } %></h2>
+                <a href="mailto:<%= contact.email %>"><%= contact.email %></a>
+                <% if (contact.phone) { %> · <a href="tel:<%= contact.phone.replace(/[^\d+]/g, '') %>"><%= contact.phone %></a><% } %>
+              </div>
               <span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>" data-contact-status aria-live="polite"><%= contact.isSeen ? "Read" : "New" %></span>
             </div>
             <p class="enquiry-topic"><%= contact.subject %> · <%= formatDateTime(contact.msgDate) %></p>

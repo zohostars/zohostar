@@ -20,6 +20,12 @@ const siteSettingSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: {},
     },
+    // Used only by the "content-history" document: recent settings saves,
+    // newest first, so an administrator can undo a change.
+    history: {
+      type: [mongoose.Schema.Types.Mixed],
+      default: undefined,
+    },
   },
   { versionKey: false },
 );
