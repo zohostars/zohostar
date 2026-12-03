@@ -65,7 +65,7 @@
             <tbody>
               <% contacts.forEach((contact) => { %>
                 <tr data-contact-card data-contact-id="<%= contact._id %>" data-is-seen="<%= contact.isSeen %>">
-                  <td><strong><%= contact.name %></strong><span><%= contact.email %></span></td>
+                  <td><strong><%= contact.name %></strong><span><%= contact.email %></span><% if (contact.phone) { %><span><%= contact.phone %></span><% } %></td>
                   <td><%= contact.subject %></td>
                   <td><%= formatDateTime(contact.msgDate) %></td>
                   <td><span class="status-pill <%= contact.isSeen ? 'status-active' : 'status-new' %>" data-contact-status><%= contact.isSeen ? "Read" : "New" %></span></td>

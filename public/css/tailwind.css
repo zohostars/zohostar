@@ -566,3 +566,51 @@
   .footer-grid > div:first-child { grid-column: auto; }
   .footer-bottom { flex-direction: column; gap: 8px; }
 }
+
+/* ---------- Website settings (generic editor), backup page — Dec 2026 ---------- */
+@layer components {
+  .settings-section > summary { list-style: none; cursor: pointer; }
+  .settings-section > summary::-webkit-details-marker { display: none; }
+  .settings-section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 0; }
+  .settings-toggle { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); font-size: 18px; transition: transform .25s ease; }
+  .settings-section[open] .settings-toggle { transform: rotate(45deg); }
+  .settings-help { margin-top: 14px; max-width: 760px; }
+  .settings-field { margin: 0; }
+  .settings-select-row { display: flex; align-items: center; gap: 10px; }
+  .settings-form select { width: 100%; max-width: 360px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); }
+  .settings-icon-preview { display: inline-flex; width: 40px; height: 40px; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; color: var(--green); }
+  .settings-swatch { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--line); }
+  .settings-list { margin: 22px 0; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; }
+  .settings-list-title { margin: 0 0 10px; color: var(--green); font-size: 14px; font-weight: 700; }
+  .settings-list-items { display: flex; flex-direction: column; gap: 10px; }
+  .settings-list .settings-item { margin: 0; padding: 0; }
+  .settings-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; cursor: pointer; font-weight: 600; list-style: none; }
+  .settings-item > summary::-webkit-details-marker { display: none; }
+  .settings-item > summary::before { content: "▸"; color: var(--muted); margin-right: 4px; transition: transform .2s ease; }
+  .settings-item[open] > summary::before { transform: rotate(90deg); }
+  .settings-item-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .settings-item-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+  .settings-row-tools { display: inline-flex; gap: 4px; flex: none; }
+  .settings-mini { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
+  .settings-mini:hover { color: var(--ink); border-color: var(--ink); }
+  .settings-remove:hover { color: var(--coral); border-color: var(--coral); }
+  .settings-string-row { display: flex; align-items: flex-start; gap: 8px; }
+  .settings-string-row input, .settings-string-row textarea { flex: 1; }
+  .settings-add { margin-top: 12px; }
+  .settings-fixed-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .settings-fixed-row .settings-fixed-label { margin: 0; }
+  .settings-actions-sticky { position: sticky; bottom: 0; z-index: 5; margin: 24px -27px -27px; padding: 14px 27px; border-top: 1px solid var(--line); background: var(--surface); }
+  .settings-feedback-error, .settings-feedback.is-error { color: var(--coral); }
+  .settings-feedback-success { color: var(--green); }
+  .checkbox-row { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 500 !important; line-height: 1.5; }
+  .checkbox-row input { width: auto !important; margin-top: 4px; }
+  .admin-footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  .enquiry-company { color: var(--muted); font-size: .8em; font-weight: 500; }
+  .admin-site-header .nav-links a.is-active { color: var(--green); }
+}
+
+/* Built from dynamic class names, so kept outside @layer (never purged). */
+.swatch-blue { background: #45A8EE; }
+.swatch-green { background: #34C176; }
+.swatch-yellow { background: #F5B82E; }
+.swatch-red { background: #F0674F; }

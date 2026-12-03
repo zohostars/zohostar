@@ -28,6 +28,9 @@ const seoMeta = require("./utils/seoMeta.json");
 const formatDateTime = require("./utils/dateTime.js");
 const { getSiteContent } = require("./utils/siteContent.js");
 const optimizeImageUrl = require("./utils/optimizeImageUrl.js");
+const { icon, accent, splitList, splitLines, initials } = require("./utils/icons.js");
+const { DEFAULT_SITE_CONTENT } = require("./utils/siteContentDefaults.js");
+const packageInfo = require("./package.json");
 
 const dbUrl = process.env.ATLASDB_URL || process.env.ATLUSDB_URL;
 const sessionSecret = process.env.SECRET;
@@ -44,6 +47,18 @@ async function main() {
   });
 }
 
+// Helpers available in every view, including error pages.
+Object.assign(app.locals, {
+  icon,
+  accent,
+  splitList,
+  splitLines,
+  initials,
+  optimizeImageUrl,
+  formatDateTime,
+  assetVersion: `${packageInfo.version}-${Date.now().toString(36)}`,
+});
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
@@ -57,8 +72,11 @@ app.use(
     },
   }),
 );
-app.use(express.json({ limit: "64kb" }));
-app.use(express.urlencoded({ extended: true, limit: "64kb", parameterLimit: 20 }));
+const jsonParser = express.json({ limit: "64kb" });
+app.use((req, res, next) =>
+  req.path === "/admin/backup/restore" ? next() : jsonParser(req, res, next),
+);
+app.use(express.urlencoded({ extended: true, limit: "64kb", parameterLimit: 60 }));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use("/", sitemapRouter);
@@ -111,8 +129,6 @@ app.use((req, res, next) => {
   res.locals.primary = req.flash("primary");
   res.locals.currUser = req.user || null;
   res.locals.currentPath = req.path;
-  res.locals.formatDateTime = formatDateTime;
-  res.locals.optimizeImageUrl = optimizeImageUrl;
   next();
 });
 
@@ -123,7 +139,7 @@ app.use(async (req, res, next) => {
 
 app.use((req, res, next) => {
   const domain = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
-  const isPrivatePath = /^\/(admin|login|signup)(?:\/|$)/.test(req.path);
+  const isPrivatePath = /^\/(admin|login|signup|logout)(?:\/|$)/.test(req.path);
   const pageMeta = seoMeta[req.path];
   res.locals.meta = {
     ...(pageMeta || seoMeta["/"]),
@@ -153,7 +169,22 @@ app.use((err, req, res, next) => {
   if (err.type === "entity.parse.failed") {
     return res.status(400).send("Invalid request body.");
   }
-  let { statusCode = 500, message = "Something went wrong!" } = err;
+  const statusCode = Number(err.statusCode || err.status) || 500;
+  // Only show messages we wrote ourselves; hide internal error details.
+  const message =
+    statusCode < 500 || err instanceof ExpressError
+      ? err.message || "Something went wrong."
+      : "Something went wrong on our side. Please try again in a moment.";
+  if (statusCode >= 500) console.error(err);
+  // Make sure the page chrome can render even if an earlier middleware failed.
+  res.locals.siteContent ||= DEFAULT_SITE_CONTENT;
+  res.locals.meta ||= { title: "Zohostar", description: "", keywords: "", robots: "noindex, nofollow" };
+  res.locals.siteOrigin ||= (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
+  res.locals.requestUrl ||= res.locals.siteOrigin;
+  res.locals.currentPath ||= req.path;
+  res.locals.csrfToken ||= "";
+  if (res.locals.currUser === undefined) res.locals.currUser = null;
+  for (const key of ["success", "error", "info", "warning", "primary"]) res.locals[key] ||= [];
   res.status(statusCode).render("error.ejs", { message, statusCode });
 });
 

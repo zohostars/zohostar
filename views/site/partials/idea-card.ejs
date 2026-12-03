@@ -1,0 +1,33 @@
+<%# Locals: idea, index, href, onBg %>
+<a class="work <%= accent(idea.accent, index) %>" href="<%= href %>"<% if (typeof onBg !== "undefined" && onBg) { %> style="background: var(--bg)"<% } %>>
+  <div class="stage" aria-hidden="true">
+    <% if (idea.visual === "invoice") { %>
+      <div class="paper">
+        <div class="paper-head"><span class="mono">INVOICE</span><span class="mono dimmed">#000124</span></div>
+        <span class="bar" style="width: 70%"></span><span class="bar" style="width: 52%"></span><span class="bar" style="width: 82%"></span>
+        <div class="paper-total"><span class="mono">Total</span><span class="bar" style="width: 30%; background: var(--text)"></span></div>
+        <span class="stamp mono">PAID</span>
+      </div>
+    <% } else if (idea.visual === "tasks") { %>
+      <div class="task-list">
+        <div class="task"><span class="box"><%- icon("check", 11, 3.5) %></span><span class="bar" style="width: 58%"></span><span class="av" style="background: var(--blue)"></span></div>
+        <div class="task t2"><span class="box"><%- icon("check", 11, 3.5) %></span><span class="bar" style="width: 44%"></span><span class="av" style="background: var(--red)"></span></div>
+        <div class="task t3"><span class="box"><%- icon("check", 11, 3.5) %></span><span class="bar" style="width: 66%"></span><span class="av" style="background: var(--green)"></span></div>
+        <div class="task"><span class="box" style="border-style: dashed"></span><span class="bar" style="width: 38%"></span><span class="av" style="background: var(--line-2)"></span></div>
+      </div>
+    <% } else { %>
+      <div class="pipe">
+        <div class="pcol"><span class="plabel mono">New</span><span class="pcard"></span><span class="pcard"></span><span class="pcard"></span></div>
+        <div class="pcol"><span class="plabel mono">Qualified</span><span class="pcard"></span><span class="pcard"></span></div>
+        <div class="pcol"><span class="plabel mono">Proposal</span><span class="pcard"></span><span class="pcard deal"></span></div>
+        <div class="pcol"><span class="plabel mono" style="color: var(--green)">Won</span><span class="pcard"></span></div>
+      </div>
+    <% } %>
+  </div>
+  <div class="work-body">
+    <% if (idea.eyebrow) { %><p class="eyebrow" style="margin: 0"><%= idea.eyebrow %></p><% } %>
+    <h3 class="h3"><%= idea.title %></h3>
+    <% if (idea.description) { %><p class="work-desc"><%= idea.description %></p><% } %>
+    <%- include("tags.ejs", { tags: idea.tags, style: "margin-top: auto; padding-top: 10px" }) %>
+  </div>
+</a>

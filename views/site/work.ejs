@@ -1,0 +1,82 @@
+<% layout("/layouts/site") -%>
+<%
+  const page = siteContent.workPage;
+  const clients = siteContent.clients.items.filter((client) => client.name);
+  const cases = clients.filter((client) => client.projectTitle || client.summary);
+  const ideas = siteContent.projectIdeas.items.filter((idea) => idea.title);
+  const categories = [...new Set(ideas.map((idea) => idea.category).filter(Boolean))];
+  const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+%>
+
+<section class="wrap phero">
+  <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
+  <h1 class="h1 in d1" style="max-width: 14ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
+  <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 50ch"><%= page.hero.description %></p><% } %>
+</section>
+
+<% if (clients.length) { %>
+<section class="wrap page-tail">
+  <% if (page.clientsEyebrow) { %><p class="eyebrow"><%= page.clientsEyebrow %></p><% } %>
+  <div class="clients">
+    <% clients.forEach((client, index) => { %><%- include("partials/client-tile.ejs", { client, index }) %><% }) %>
+  </div>
+
+  <% if (cases.length) { %>
+    <div class="cases">
+      <% cases.forEach((client) => { const index = clients.indexOf(client); %>
+        <article class="case <%= accent(client.accent, index) %> rv">
+          <div class="case-visual<%= client.imageUrl ? ' has-image' : '' %>">
+            <% if (client.imageUrl) { %>
+              <img src="<%= optimizeImageUrl(client.imageUrl, 'content') %>" alt="<%= client.projectTitle || client.name %>" loading="lazy">
+            <% } else if (client.logoUrl) { %>
+              <span class="case-logo"><img src="<%= optimizeImageUrl(client.logoUrl, 'partner') %>" alt="<%= client.name %>" loading="lazy"></span>
+            <% } else { %>
+              <span class="case-logo serif"><%= initials(client.name) %></span>
+            <% } %>
+          </div>
+          <div class="case-body">
+            <p class="eyebrow" style="margin: 0"><%= client.name %></p>
+            <% if (client.projectTitle) { %><h3 class="h3 case-title"><%= client.projectTitle %></h3><% } %>
+            <% if (client.summary) { %><p class="muted case-text"><%= client.summary %></p><% } %>
+            <%- include("partials/tags.ejs", { tags: client.tags }) %>
+            <% if (client.industry || client.year || client.scope) { %>
+              <div class="case-meta">
+                <% if (client.industry) { %><span><span class="mono">INDUSTRY</span><br><%= client.industry %></span><% } %>
+                <% if (client.year) { %><span><span class="mono">YEAR</span><br><%= client.year %></span><% } %>
+                <% if (client.scope) { %><span><span class="mono">SCOPE</span><br><%= client.scope %></span><% } %>
+              </div>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<% } %>
+
+<% if (ideas.length) { %>
+<section class="band">
+  <div class="wrap sec">
+    <%- include("partials/sec-head.ejs", { data: page.ideas }) %>
+    <% if (categories.length > 1) { %>
+      <div class="filters" role="group" aria-label="Filter project ideas" data-filters>
+        <button type="button" class="filter on" aria-pressed="true" data-filter="all"><%= page.ideas.allLabel || "All" %></button>
+        <% categories.forEach((category) => { %>
+          <button type="button" class="filter" aria-pressed="false" data-filter="<%= slug(category) %>"><%= category %></button>
+        <% }) %>
+      </div>
+    <% } %>
+    <div class="ideas-grid" data-filter-grid>
+      <% ideas.forEach((idea, index) => { %>
+        <div data-category="<%= slug(idea.category) %>"><%- include("partials/idea-card.ejs", { idea, index, href: "/contact", onBg: true }) %></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="band band-flat">
+  <div class="wrap cta-sec">
+    <%- include("partials/cta.ejs", { data: page.cta, gid: "WorkCta" }) %>
+  </div>
+</section>

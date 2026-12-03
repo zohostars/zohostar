@@ -1,23 +1,23 @@
 {
   "/": {
-    "title": "Zohostar | Websites, Custom Apps & Zoho Solutions",
-    "description": "Zohostar designs and builds responsive websites and custom apps, and connects Zoho and business tools around the way your team works.",
+    "title": "Zohostar | Zoho Creator, CRM, Books & Custom Websites",
+    "description": "Zohostar helps growing teams bring customer, finance and everyday operations together with Zoho — and builds custom websites and business apps around the way your business works.",
     "keywords": "Zohostar, website design, custom web app development, Zoho implementation, workflow integrations"
-  },
-  "/about": {
-    "title": "About Zohostar | Human-first Digital Solutions",
-    "description": "Learn about Zohostar's practical approach to websites, custom applications and connected business systems.",
-    "keywords": "about Zohostar, website and app development, Zoho business solutions"
   },
   "/services": {
     "title": "Websites, Apps & Zoho Services | Zohostar",
     "description": "Explore website and custom app development alongside practical Zoho setup, integrations and workflow automation.",
     "keywords": "website development, custom web apps, Zoho CRM services, Zoho integrations, workflow automation"
   },
-  "/projects": {
-    "title": "Project Examples | Zohostar",
-    "description": "Illustrative website, custom app and connected-workflow concepts Zohostar can shape with businesses.",
-    "keywords": "website project examples, custom app concepts, Zoho workflows, business tools"
+  "/work": {
+    "title": "Our Work & Clients | Zohostar",
+    "description": "Clients Zohostar works with and the kinds of Zoho, website and custom app projects we deliver.",
+    "keywords": "Zohostar clients, Zoho projects, Zoho Creator apps, Zoho CRM implementation, website projects"
+  },
+  "/about": {
+    "title": "About Zohostar | Human-first Digital Solutions",
+    "description": "Learn about Zohostar's practical approach to websites, custom applications and connected business systems.",
+    "keywords": "about Zohostar, website and app development, Zoho business solutions"
   },
   "/contact": {
     "title": "Contact Zohostar | Start a Conversation",

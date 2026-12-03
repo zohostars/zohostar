@@ -1,0 +1,184 @@
+<% layout("/layouts/site") -%>
+<%
+  const page = siteContent.homePage;
+  const hero = page.hero;
+  const words = String(hero.words || "").split("|").map((w) => w.trim()).filter(Boolean);
+  const firstWord = words[0] || "";
+  const longestWord = words.reduce((a, b) => (b.length > a.length ? b : a), firstWord);
+  const apps = siteContent.zohoApps.items.filter((app) => app.name);
+  const half = Math.ceil(apps.length / 2);
+  const rowA = apps.slice(0, half);
+  const rowB = apps.slice(half);
+  const clients = siteContent.clients.items.filter((client) => client.name);
+  const ideas = siteContent.projectIdeas.items.filter((idea) => idea.title);
+%>
+
+<section class="wrap hero">
+  <div class="hero-copy">
+    <% if (hero.eyebrow) { %>
+      <p class="mono in hero-pill">
+        <span class="dots" aria-hidden="true"><span style="background: var(--red)"></span><span style="background: var(--green)"></span><span style="background: var(--blue)"></span><span style="background: var(--yellow)"></span></span>
+        <%= hero.eyebrow %>
+      </p>
+    <% } %>
+    <h1 class="h1 hero-title">
+      <span class="hl"><span><%= hero.titleLine1 %></span></span>
+      <span class="hl hl2"><span><%= hero.titleLine2 %></span></span>
+      <% if (firstWord) { %>
+        <span class="hl hl3 acc-blue" data-typed-wrap><span class="typed" data-typed data-words="<%= JSON.stringify(words) %>" aria-label="<%= firstWord %>"><span class="reserve" aria-hidden="true"><%= longestWord %></span><span class="now" aria-hidden="true"><span data-typed-text><%= firstWord %></span><span class="tcaret"></span></span></span></span>
+      <% } %>
+    </h1>
+    <% if (hero.description) { %><p class="in d1 hero-text"><%= hero.description %></p><% } %>
+    <div class="in d2 hero-actions">
+      <% if (hero.primaryLabel) { %><a class="btn" href="<%= hero.primaryUrl || '/contact' %>"><span><%= hero.primaryLabel %></span><%- icon("arrowUpRight", 17, 1.8, "arr") %></a><% } %>
+      <% if (hero.secondaryLabel) { %><a class="tlink" href="<%= hero.secondaryUrl || '/services' %>"><span><%= hero.secondaryLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a><% } %>
+    </div>
+    <% if (hero.note) { %><p class="serif in d3 hero-note"><%= hero.note %></p><% } %>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <svg class="hero-star" viewBox="330 -20 480 440" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="zsTopH" gradientUnits="userSpaceOnUse" x1="383" y1="0" x2="760" y2="0"><stop offset="0" stop-color="#d9533c"/><stop offset="0.12" stop-color="#c9893a"/><stop offset="0.3" stop-color="#1fa35a"/><stop offset="0.5" stop-color="#1a9aa0"/><stop offset="0.62" stop-color="#1f8fd0"/><stop offset="0.85" stop-color="#f2b320"/><stop offset="1" stop-color="#f2b320"/></linearGradient>
+        <linearGradient id="zsBotH" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="688" y2="0"><stop offset="0" stop-color="#5f8a3d"/><stop offset="0.4" stop-color="#1fa35a"/><stop offset="0.5" stop-color="#1fa35a"/><stop offset="0.78" stop-color="#1f8fd0"/><stop offset="1" stop-color="#f0b323"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="var(--line-2)" stroke-width="1" transform="translate(571 210) scale(1.12) translate(-571 -210)"><path d="M425,186 L383,158 L528,160 L571,22 L614,160 L760,160 L638,242 L688,382 L571,293 L456,382 L483,305"/></g>
+      <g fill="none" stroke-width="2.2" stroke-linejoin="miter" stroke-miterlimit="1.5">
+        <path class="draw" pathLength="1" stroke="url(#zsTopH)" d="M425,186 L383,158 L528,160 L571,22 L614,160 L760,160 L638,242"/>
+        <path class="draw draw2" pathLength="1" stroke="url(#zsBotH)" d="M638,242 L688,382 L571,293 L456,382 L483,305"/>
+      </g>
+    </svg>
+
+    <div class="chip-a in d4"><div class="chip flt acc-blue">
+      <span class="chip-ic"><%- icon("users", 20, 1.6) %></span>
+      <span class="chip-txt"><span class="chip-k">Zoho CRM · Trigger</span><span class="chip-v">Deal moved to Closed Won</span></span>
+    </div></div>
+
+    <div class="code-wrap in d3">
+      <div class="code">
+        <div class="code-head">
+          <span class="mono">deal_won_create_invoice.dg</span>
+          <span class="mono code-lang"><span></span>DELUGE</span>
+        </div>
+        <div class="code-body mono">
+          <div class="ln"><span class="no">1</span><span class="c-cm">// Runs when a deal is marked Closed Won</span></div>
+          <div class="ln"><span class="no">2</span><span>deal = <span class="c-fn">zoho.crm.getRecordById</span>(<span class="c-str">"Deals"</span>, dealId);</span></div>
+          <div class="ln"><span class="no">3</span><span> </span></div>
+          <div class="ln"><span class="no">4</span><span>invoice = <span class="c-fn">Map</span>();</span></div>
+          <div class="ln"><span class="no">5</span><span>invoice.<span class="c-fn">put</span>(<span class="c-str">"customer_id"</span>, deal.<span class="c-fn">get</span>(<span class="c-str">"Books_ID"</span>));</span></div>
+          <div class="ln"><span class="no">6</span><span>invoice.<span class="c-fn">put</span>(<span class="c-str">"line_items"</span>, items);</span></div>
+          <div class="ln"><span class="no">7</span><span> </span></div>
+          <div class="ln"><span class="no">8</span><span>res = <span class="c-fn">zoho.books.createRecord</span>(<span class="c-str">"invoices"</span>, org, invoice);</span></div>
+          <div class="ln"><span class="no">9</span><span><span class="c-kw">info</span> res.<span class="c-fn">get</span>(<span class="c-str">"message"</span>);<span class="caret"></span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chip-b in d5"><div class="chip flt flt2 acc-green">
+      <span class="chip-ic"><%- icon("check", 20, 2.2) %></span>
+      <span class="chip-txt"><span class="chip-k">Zoho Books</span><span class="chip-v">Invoice created automatically</span></span>
+    </div></div>
+
+    <div class="chip-c in d6"><div class="chip flt flt3 acc-yellow">
+      <span class="chip-ic"><%- icon("layers", 20, 1.6) %></span>
+      <span class="chip-txt"><span class="chip-k">Zoho Creator</span><span class="chip-v">Approval app published</span></span>
+    </div></div>
+  </div>
+</section>
+
+<% if (apps.length) { %>
+<section aria-label="<%= page.apps.eyebrow || 'Zoho apps' %>" class="apps-strip">
+  <div class="wrap row-head">
+    <% if (page.apps.eyebrow) { %><p class="eyebrow" style="margin: 0"><%= page.apps.eyebrow %></p><% } %>
+    <% if (page.apps.hint) { %><p class="mono dimmed" style="margin: 0; font-size: 12px"><%= page.apps.hint %></p><% } %>
+  </div>
+  <% [rowA, rowB].forEach((row, rowIndex) => { if (!row.length) return; %>
+    <div class="mq<%= rowIndex ? ' mq-rev' : '' %>"<% if (rowIndex) { %> style="margin-top: 12px"<% } %>>
+      <div class="mq-track">
+        <% for (let copy = 0; copy < 4; copy++) { row.forEach((app, i) => { %>
+          <%- include("partials/app-chip.ejs", { app, index: i + rowIndex * half, hiddenCopy: copy > 0 }) %>
+        <% }) } %>
+      </div>
+    </div>
+  <% }) %>
+</section>
+<% } %>
+
+<% if (clients.length) { %>
+<section class="wrap clients-sec">
+  <div class="row-head">
+    <% if (page.clients.eyebrow) { %><p class="eyebrow" style="margin: 0"><%= page.clients.eyebrow %></p><% } %>
+    <% if (page.clients.linkLabel) { %><a class="tlink" href="<%= page.clients.linkUrl || '/work' %>" style="font-size: 15px"><span><%= page.clients.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a><% } %>
+  </div>
+  <div class="clients">
+    <% clients.forEach((client, index) => { %><%- include("partials/client-tile.ejs", { client, index }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="wrap sec">
+  <%- include("partials/sec-head.ejs", { data: page.services }) %>
+  <div class="bento rv">
+    <% page.services.cards.filter((card) => card.title).forEach((card, index) => { const wide = card.layout !== "standard"; %>
+      <a class="card<%= wide ? ' span2' : '' %> <%= accent(card.accent, index) %>" href="<%= card.url || '/services' %>">
+        <%- include("partials/deco.ejs", { strokeWidth: 2.5 }) %>
+        <% if (wide) { %><div class="feat"><div class="feat-text"><% } %>
+          <div class="card-top"><span class="badge"><%- icon(card.icon, 26, 1.5) %></span><% if (card.label) { %><span class="num"><%= card.label %></span><% } %></div>
+          <h3 class="h3" style="margin-top: 18px<%= card.layout === 'featured-app' ? '; font-size: 38px' : '' %>"><%= card.title %></h3>
+          <% if (card.description) { %><p class="desc"><%= card.description %></p><% } %>
+          <div class="card-foot"><%- include("partials/tags.ejs", { tags: card.tags }) %><span class="go"><%- icon("arrowRight", 18, 1.7) %></span></div>
+        <% if (wide) { %></div>
+          <% if (card.layout === "featured-app") { %><%- include("partials/mini-app.ejs") %><% } else { %><%- include("partials/flow.ejs") %><% } %>
+        </div><% } %>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap sec">
+    <%- include("partials/sec-head.ejs", { data: page.process }) %>
+    <div class="steps rv">
+      <% page.process.steps.filter((step) => step.title).forEach((step, index) => { %>
+        <div class="step <%= accent('', index) %>">
+          <span class="bar-acc"></span>
+          <span class="n serif"><%= String(index + 1).padStart(2, "0") %></span>
+          <% if (step.label) { %><p class="mono step-label"><%= step.label.toUpperCase() %></p><% } %>
+          <h3 class="step-title"><%= step.title %></h3>
+          <p class="step-text"><%= step.description %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (ideas.length) { %>
+<section class="wrap sec">
+  <%- include("partials/sec-head.ejs", { data: page.projects, linkLabel: page.projects.linkLabel, linkUrl: page.projects.linkUrl }) %>
+  <div class="ideas-grid">
+    <% ideas.slice(0, 3).forEach((idea, index) => { %>
+      <div class="rv"><%- include("partials/idea-card.ejs", { idea, index, href: page.projects.linkUrl || "/work" }) %></div>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="divider-top">
+  <div class="wrap sec approach">
+    <div class="rv">
+      <% if (page.approach.eyebrow) { %><p class="eyebrow"><%= page.approach.eyebrow %></p><% } %>
+      <h2 class="h2"><%= page.approach.title %> <% if (page.approach.highlight) { %><em><%= page.approach.highlight %></em><% } %></h2>
+      <% if (page.approach.description) { %><p class="lead" style="margin-top: 26px"><%= page.approach.description %></p><% } %>
+      <% if (page.approach.linkLabel) { %><a class="tlink" href="<%= page.approach.linkUrl || '/about' %>" style="margin-top: 22px"><span><%= page.approach.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a><% } %>
+    </div>
+    <div class="rv why-list">
+      <% page.approach.items.filter((item) => item.title).forEach((item, index) => { %>
+        <div class="why-item <%= accent(item.accent, index) %>"><span class="badge"><%- icon(item.icon, 24, 1.6) %></span><div><h3 class="why-title"><%= item.title %></h3><p class="why-text"><%= item.description %></p></div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="wrap cta-sec">
+  <%- include("partials/cta.ejs", { data: page.cta, gid: "HomeCta", showEmail: true }) %>
+</section>

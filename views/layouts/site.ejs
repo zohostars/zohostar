@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="zs dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= meta.description %>">
+    <meta name="keywords" content="<%= meta.keywords %>">
+    <meta name="author" content="Zohostar">
+    <meta name="robots" content="<%= meta.robots %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= requestUrl %>">
+    <meta property="og:title" content="<%= meta.title %>">
+    <meta property="og:description" content="<%= meta.description %>">
+    <meta property="og:image" content="<%= siteOrigin %>/images/zohostar.png">
+    <meta property="og:site_name" content="Zohostar">
+    <meta name="theme-color" content="#0B0B0C">
+    <title><%= meta.title %></title>
+    <% if (meta.robots === "index, follow") { %>
+      <link rel="canonical" href="<%= requestUrl %>">
+    <% } %>
+    <link rel="icon" href="/images/favicon.ico" sizes="any">
+    <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/images/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="/images/site.webmanifest">
+    <link rel="preload" href="/fonts/BodoniModa-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/InstrumentSans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/js/site-theme.js"></script>
+    <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <%- include("../site/partials/header.ejs") %>
+    <%- include("../site/partials/flash.ejs") %>
+    <main id="main">
+      <%- body %>
+    </main>
+    <%- include("../site/partials/footer.ejs") %>
+    <script src="/js/site.js?v=<%= assetVersion %>" defer></script>
+  </body>
+</html>

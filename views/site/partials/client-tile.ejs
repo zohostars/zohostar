@@ -1,0 +1,8 @@
+<div class="client <%= accent(client.accent, index) %>">
+  <% if (client.logoUrl) { %>
+    <span class="client-av client-av-img"><img src="<%= optimizeImageUrl(client.logoUrl, 'partner') %>" alt="" loading="lazy"></span>
+  <% } else { %>
+    <span class="client-av"><%= initials(client.name) %></span>
+  <% } %>
+  <span class="client-name"><%= client.name %></span>
+</div>

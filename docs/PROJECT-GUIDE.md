@@ -18,8 +18,9 @@ Administrators can open the sign-in page directly at `/login`.
 
 ## For website visitors
 
-1. Browse `/`, `/services`, `/projects`, or `/about`.
-2. Open `/contact` and submit a name, email, topic, and message.
+1. Browse `/`, `/services`, `/work`, or `/about` (`/projects` redirects to `/work`).
+2. Open `/contact` and submit a name, email, **mobile number (required)**, optional
+   company, one or more topics, and a message.
 3. The server trims and validates the submitted values, then saves a valid
    enquiry in MongoDB. The form accepts messages up to 5,000 characters.
 4. The page displays a success or error notice. New enquiries appear in the
@@ -42,7 +43,7 @@ then the first active, verified administrator.
 | `/` | Homepage and overview |
 | `/about` | About the business |
 | `/services` | Zoho services and workflows |
-| `/projects` | Illustrative project concepts |
+| `/work` | Clients, case studies and illustrative project ideas |
 | `/contact` | Enquiry form |
 | `/privacy` | Privacy information (review before launch) |
 | `/terms` | Terms of use (review before launch) |
@@ -387,3 +388,27 @@ Administrator -> /admin/settings -> edit website content -> MongoDB
                               -> upload images -> Cloudinary
 Invitee -> email link (24-hour expiry) -> set password -> /login + emailed OTP
 ```
+
+## December 2026 redesign notes
+
+- Public pages use `views/layouts/site.ejs`, `views/site/*.ejs`, `public/css/site.css`
+  and `public/js/site.js`. Fonts are self-hosted in `public/fonts` (SIL OFL).
+  Admin and sign-in pages keep `views/layouts/boilerplate.ejs` and the Tailwind
+  build in `public/css/output.css`.
+- The theme (dark by default) is stored in the browser under `zs-theme`.
+- All public text lives in `utils/siteContentDefaults.js` and is edited from
+  `/admin/settings`. That form is generated from the defaults, so adding a field
+  there makes it editable automatically. Lists support add, remove and reorder.
+- Content saved before the redesign (sections `home`, `about`, `services`,
+  `navigation`, `footer`, `partners`) is left untouched in the database so the
+  previous version can be restored. Social links from the old footer are reused
+  until the new footer section is saved.
+- Enquiries now store `phone` (required by the form), `company` and `topics`.
+  Older enquiries without a phone keep working.
+- `/admin/backup`: download a JSON backup (website content, enquiry email
+  setting and enquiries — never admin accounts), undo any of the last 40 settings
+  saves, or restore a backup file (content is replaced; enquiries are only added
+  when missing).
+- Rolling back the code: deploy the `backup-before-redesign` git tag (or the
+  backup zip). The old content is still in the database, so the old site comes
+  back as it was.

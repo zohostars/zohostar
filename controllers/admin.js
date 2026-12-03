@@ -7,11 +7,15 @@ const { sendAdminInvite, sendContactReply } = require("../utils/adminEmail");
 const { getContactNotificationEmail } = require("../utils/contactNotifications");
 const formatDateTime = require("../utils/dateTime");
 const {
+  DEFAULT_SITE_CONTENT,
+  FIELD_OPTIONS,
   getSiteContent,
   invalidateSiteContentCache,
-  SOCIAL_PLATFORMS,
   validateSiteContent,
 } = require("../utils/siteContent");
+const settingsMeta = require("../utils/adminSettingsMeta");
+const { ICON_NAMES } = require("../utils/icons");
+const { recordHistory } = require("./backup");
 
 module.exports.adminDashboard = async (req, res) => {
   const [contacts, administrators, unreadCount] = await Promise.all([
@@ -35,10 +39,19 @@ module.exports.adminDashboard = async (req, res) => {
   });
 };
 
-module.exports.renderWebsiteSettings = async (_req, res) => {
+module.exports.renderWebsiteSettings = async (req, res) => {
+  const openSection = settingsMeta.SECTIONS.some((section) => section.key === req.query.open)
+    ? req.query.open
+    : "";
   res.render("admin/settings.ejs", {
     siteContent: await getSiteContent(),
-    socialPlatforms: SOCIAL_PLATFORMS,
+    defaults: DEFAULT_SITE_CONTENT,
+    settingsSections: settingsMeta.SECTIONS,
+    settingsMeta,
+    fieldOptions: FIELD_OPTIONS,
+    iconNames: ICON_NAMES,
+    openSection,
+    adminSettingsPage: true,
   });
 };
 
@@ -52,13 +65,19 @@ module.exports.updateWebsiteContent = async (req, res) => {
     return res.status(400).json({ error: error.message });
   }
 
+  const stored = await SiteSetting.findById("admin-setup").select("websiteContent").lean();
+  await recordHistory({
+    section,
+    previous: stored?.websiteContent?.[section],
+    by: req.user?.email,
+  });
   await SiteSetting.findOneAndUpdate(
     { _id: "admin-setup" },
     { $set: { [`websiteContent.${section}`]: content } },
     { upsert: true, new: true },
   );
   invalidateSiteContentCache();
-  res.json({ success: true, message: "Website settings saved." });
+  res.json({ success: true, message: "Saved. The website now shows these changes." });
 };
 
 module.exports.uploadImage = async (req, res) => {
@@ -184,6 +203,8 @@ module.exports.getContactDetails = async (req, res) => {
     id: String(contact._id),
     name: contact.name,
     email: contact.email,
+    phone: contact.phone || "",
+    company: contact.company || "",
     subject: contact.subject,
     message: contact.message,
     receivedAt: formatDateTime(contact.msgDate),

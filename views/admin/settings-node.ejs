@@ -1,0 +1,113 @@
+<%#
+  Recursive renderer for one value of the website content.
+  Locals: node (current value), tmpl (default value, gives the shape),
+          path (form field name), key (last path segment), depth, inStringList
+%>
+<%
+  const M = settingsMeta;
+  const isImageKey = ["logoUrl", "imageUrl", "photoUrl"].includes(key);
+  const fieldId = "f-" + path.replace(/[^a-zA-Z0-9_]/g, "-");
+%>
+<% if (Array.isArray(tmpl)) { %>
+  <%
+    const fixed = M.FIXED_LISTS.has(key);
+    const itemTmpl = tmpl.length ? tmpl[0] : "";
+    const stringList = typeof itemTmpl === "string";
+    const placeholder = "__I" + depth + "__";
+  %>
+  <div class="settings-list<%= stringList ? ' settings-string-list' : '' %>" data-list="<%= path %>">
+    <p class="settings-list-title"><%= M.groupLabelFor(key) %></p>
+    <div class="settings-list-items" data-list-items>
+      <% (node || []).forEach((item, index) => { %>
+        <% if (stringList) { %>
+          <div class="settings-string-row" data-list-item>
+            <% if (M.TEXTAREA_KEYS.has(key)) { %>
+              <textarea name="<%= path %>.<%= index %>" rows="3" maxlength="5000" aria-label="<%= M.groupLabelFor(key) %> <%= index + 1 %>"><%= item %></textarea>
+            <% } else { %>
+              <input name="<%= path %>.<%= index %>" value="<%= item %>" maxlength="500" aria-label="<%= M.groupLabelFor(key) %> <%= index + 1 %>">
+            <% } %>
+            <% if (!fixed) { %><span class="settings-row-tools"><button type="button" class="settings-mini" data-move="up" aria-label="Move up">↑</button><button type="button" class="settings-mini" data-move="down" aria-label="Move down">↓</button><button type="button" class="settings-mini settings-remove" data-remove-item aria-label="Remove">×</button></span><% } %>
+          </div>
+        <% } else if (fixed) { %>
+          <div class="settings-fixed-row" data-list-item>
+            <% Object.keys(itemTmpl).forEach((childKey) => { %>
+              <% if (childKey === "platform") { %>
+                <label for="<%= fieldId %>-<%= index %>-url" class="settings-fixed-label"><%= item.platform %></label>
+                <input type="hidden" name="<%= path %>.<%= index %>.platform" value="<%= item.platform %>">
+              <% } else { %>
+                <input id="<%= fieldId %>-<%= index %>-<%= childKey %>" name="<%= path %>.<%= index %>.<%= childKey %>" value="<%= item[childKey] %>" maxlength="500" placeholder="https://…">
+              <% } %>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <details class="settings-item" data-list-item>
+            <summary><span class="settings-item-title" data-item-title><%= M.itemTitle(item, index) %></span>
+              <span class="settings-row-tools"><button type="button" class="settings-mini" data-move="up" aria-label="Move up">↑</button><button type="button" class="settings-mini" data-move="down" aria-label="Move down">↓</button><button type="button" class="settings-mini settings-remove" data-remove-item aria-label="Remove">×</button></span>
+            </summary>
+            <div class="settings-item-body">
+              <% Object.keys(itemTmpl).forEach((childKey) => { %>
+                <%- include("settings-node.ejs", { node: item[childKey], tmpl: itemTmpl[childKey], path: path + "." + index + "." + childKey, key: childKey, depth: depth + 1 }) %>
+              <% }) %>
+            </div>
+          </details>
+        <% } %>
+      <% }) %>
+    </div>
+    <% if (!fixed) { %>
+      <template data-item-template data-placeholder="<%= placeholder %>">
+        <% if (stringList) { %>
+          <div class="settings-string-row" data-list-item>
+            <% if (M.TEXTAREA_KEYS.has(key)) { %><textarea name="<%= path %>.<%= placeholder %>" rows="3" maxlength="5000"></textarea><% } else { %><input name="<%= path %>.<%= placeholder %>" maxlength="500"><% } %>
+            <span class="settings-row-tools"><button type="button" class="settings-mini" data-move="up" aria-label="Move up">↑</button><button type="button" class="settings-mini" data-move="down" aria-label="Move down">↓</button><button type="button" class="settings-mini settings-remove" data-remove-item aria-label="Remove">×</button></span>
+          </div>
+        <% } else { const blankItem = M.blank(itemTmpl); %>
+          <details class="settings-item" data-list-item open>
+            <summary><span class="settings-item-title" data-item-title>New item</span>
+              <span class="settings-row-tools"><button type="button" class="settings-mini" data-move="up" aria-label="Move up">↑</button><button type="button" class="settings-mini" data-move="down" aria-label="Move down">↓</button><button type="button" class="settings-mini settings-remove" data-remove-item aria-label="Remove">×</button></span>
+            </summary>
+            <div class="settings-item-body">
+              <% Object.keys(itemTmpl).forEach((childKey) => { %>
+                <%- include("settings-node.ejs", { node: blankItem[childKey], tmpl: itemTmpl[childKey], path: path + "." + placeholder + "." + childKey, key: childKey, depth: depth + 1 }) %>
+              <% }) %>
+            </div>
+          </details>
+        <% } %>
+      </template>
+      <button type="button" class="button button-secondary settings-add" data-add-item>+ Add <%= stringList ? "line" : "item" %></button>
+    <% } %>
+  </div>
+<% } else if (tmpl !== null && typeof tmpl === "object") { %>
+  <% if (path) { %><fieldset class="settings-fieldset"><legend><%= M.groupLabelFor(key) %></legend><% } %>
+  <% Object.keys(tmpl).forEach((childKey) => { %>
+    <%- include("settings-node.ejs", { node: node ? node[childKey] : undefined, tmpl: tmpl[childKey], path: path ? path + "." + childKey : childKey, key: childKey, depth: depth }) %>
+  <% }) %>
+  <% if (path) { %></fieldset><% } %>
+<% } else { %>
+  <% const value = typeof node === "string" ? node : ""; %>
+  <div class="settings-field<%= isImageKey ? ' settings-image-field' : '' %>"<% if (isImageKey) { %> data-image-scope<% } %>>
+    <label for="<%= fieldId %>"><%= M.labelFor(key) %></label>
+    <% if (fieldOptions[key] || key === "icon") { const options = key === "icon" ? iconNames : fieldOptions[key]; %>
+      <div class="settings-select-row">
+        <select id="<%= fieldId %>" name="<%= path %>"<% if (key === "icon") { %> data-icon-select<% } %>>
+          <% options.forEach((option) => { %><option value="<%= option %>"<%= option === value ? " selected" : "" %>><%= M.OPTION_LABELS[option] || M.humanize(option) %></option><% }) %>
+        </select>
+        <% if (key === "icon") { %><span class="settings-icon-preview" data-icon-preview><%- icon(value || "star", 22, 1.6) %></span><% } %>
+        <% if (key === "accent") { %><span class="settings-swatch swatch-<%= value %>" data-swatch></span><% } %>
+      </div>
+    <% } else if (M.TEXTAREA_KEYS.has(key)) { %>
+      <textarea id="<%= fieldId %>" name="<%= path %>" rows="<%= key === 'checks' ? 6 : 3 %>" maxlength="5000"><%= value %></textarea>
+    <% } else if (isImageKey) { %>
+      <div class="image-setting-row">
+        <input id="<%= fieldId %>" name="<%= path %>" value="<%= value %>" maxlength="500" data-image-url placeholder="/images/… or upload">
+        <img class="settings-image-preview" src="<%= value %>" alt="" data-image-preview<%= value ? "" : " hidden" %>>
+      </div>
+      <div class="image-upload-control">
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-image-file aria-label="Choose an image">
+        <button class="button button-secondary" type="button" data-image-upload>Upload</button>
+        <span class="settings-feedback" data-upload-feedback role="status"></span>
+      </div>
+    <% } else { %>
+      <input id="<%= fieldId %>" name="<%= path %>" value="<%= value %>" maxlength="<%= key.endsWith('Url') || key === 'url' ? 500 : 400 %>">
+    <% } %>
+  </div>
+<% } %>

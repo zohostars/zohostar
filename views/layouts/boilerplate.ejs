@@ -6,7 +6,7 @@
     <meta name="description" content="<%= meta.description %>">
     <meta name="keywords" content="<%= meta.keywords %>">
     <meta name="author" content="Zohostar">
-    <meta name="robots" content="<%= meta.robots %>">
+    <meta name="robots" content="noindex, nofollow">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<%= requestUrl %>">
     <meta property="og:title" content="<%= meta.title %>">
@@ -24,7 +24,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
     <link rel="manifest" href="/images/site.webmanifest">
     <script src="/js/theme-init.js"></script>
-    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="/css/output.css?v=<%= assetVersion %>">
   </head>
   <body class="font-serif">
     <%- include("../includes/navbar.ejs") %>
@@ -32,7 +32,8 @@
       <%- include("../includes/flash.ejs") %>
       <%- body %>
     </main>
-    <%- include("../includes/footer.ejs") %>
-    <script src="/js/script.js" defer></script>
+    <footer class="admin-footer shell"><span>© <%= new Date().getFullYear() %> Zohostar · Administrator workspace</span></footer>
+    <script src="/js/script.js?v=<%= assetVersion %>" defer></script>
+    <% if (typeof adminSettingsPage !== "undefined" && adminSettingsPage) { %><script src="/js/admin-settings.js?v=<%= assetVersion %>" defer></script><% } %>
   </body>
 </html>

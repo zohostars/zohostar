@@ -1,0 +1,43 @@
+<%
+  const footer = siteContent.siteFooter;
+  const company = siteContent.company;
+  const socials = footer.socialLinks.filter((item) => item.url);
+  const columns = footer.columns.filter((column) => column.title || column.links.some((link) => link.label));
+  const telHref = (value) => "tel:" + String(value).replace(/[^\d+]/g, "");
+%>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="Zohostar home" class="footer-logo"><%- include("logo.ejs", { logoId: "Foot", width: 140, height: 73 }) %></a>
+        <p><%= footer.brandDescription %></p>
+      </div>
+      <% columns.forEach((column) => { %>
+        <div class="footer-col">
+          <p class="f-head"><%= column.title %></p>
+          <% column.links.filter((link) => link.label && link.url).forEach((link) => { %>
+            <a class="f-link" href="<%= link.url %>"><%= link.label %></a>
+          <% }) %>
+        </div>
+      <% }) %>
+      <div class="footer-col">
+        <p class="f-head">Get in touch</p>
+        <% if (company.email) { %><a class="f-link" href="mailto:<%= company.email %>"><%= company.email %></a><% } %>
+        <% if (company.phone) { %><a class="f-link" href="<%= telHref(company.phone) %>"><%= company.phone %></a><% } %>
+        <% if (company.address) { %><span class="f-text"><%= company.address %></span><% } %>
+      </div>
+      <% if (socials.length) { %>
+        <div class="footer-col">
+          <p class="f-head">Follow</p>
+          <% socials.forEach((social) => { %>
+            <a class="f-link" href="<%= social.url %>" target="_blank" rel="noopener noreferrer"><%= social.platform %></a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+    <div class="footer-bottom">
+      <span>© <%= new Date().getFullYear() %> Zohostar. All rights reserved. · <a class="f-link" href="/privacy">Privacy</a> · <a class="f-link" href="/terms">Terms</a></span>
+      <% if (footer.bottomNote) { %><span><%= footer.bottomNote %></span><% } %>
+    </div>
+  </div>
+</footer>

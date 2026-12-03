@@ -93,6 +93,8 @@ async function sendContactNotification(email, contact) {
     details: [
       { label: "Name", value: contact.name },
       { label: "Email", value: contact.email },
+      ...(contact.phone ? [{ label: "Mobile", value: contact.phone }] : []),
+      ...(contact.company ? [{ label: "Company", value: contact.company }] : []),
       { label: "Topic", value: contact.subject },
       { label: "Received", value: formatDateTime(contact.msgDate) },
     ],
@@ -105,7 +107,7 @@ async function sendContactNotification(email, contact) {
     sender: sender(),
     to: [{ email }],
     replyTo: { email: contact.email },
-    subject: "New Zohostar contact enquiry",
+    subject: `New Zohostar enquiry from ${String(contact.name).slice(0, 60)}`,
     ...content,
   });
 }
