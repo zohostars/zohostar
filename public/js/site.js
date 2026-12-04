@@ -103,6 +103,43 @@
     }
   }
 
+  // ---- Stats count-up (About page) ----------------------------------------
+  const counters = document.querySelectorAll("[data-count]");
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    const run = (el) => {
+      const target = Number(el.dataset.count) || 0;
+      const now = el.querySelector(".count-now");
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const duration = Math.min(2200, 900 + target * 18);
+      const start = performance.now();
+      const frame = (time) => {
+        const progress = Math.min(1, (time - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.max(1, Math.round(eased * target));
+        now.textContent = prefix + value.toLocaleString("en-IN") + (progress === 1 ? suffix : "");
+        if (progress < 1) requestAnimationFrame(frame);
+        else now.textContent = prefix + target.toLocaleString("en-IN") + suffix;
+      };
+      requestAnimationFrame(frame);
+    };
+    counters.forEach((el) => {
+      const now = el.querySelector(".count-now");
+      if (now) now.textContent = (el.dataset.prefix || "") + "1";
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          run(entry.target);
+        });
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach((el) => observer.observe(el));
+  }
+
   // ---- Project idea filters (Work page) -----------------------------------
   const filters = document.querySelector("[data-filters]");
   const grid = document.querySelector("[data-filter-grid]");

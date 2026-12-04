@@ -26,7 +26,16 @@
 
   <% if (stats.length) { %>
     <div class="rv stats">
-      <% stats.forEach((stat) => { %><div class="stat"><span class="big serif"><%= stat.value %></span><span class="muted"><%= stat.label %></span></div><% }) %>
+      <% stats.forEach((stat) => { const m = String(stat.value).trim().match(/^(\D*?)(\d[\d,]*)(\D*)$/); %>
+        <div class="stat">
+          <% if (m) { %>
+            <span class="big serif count" data-count="<%= m[2].replace(/,/g, '') %>" data-prefix="<%= m[1] %>" data-suffix="<%= m[3] %>"><span class="count-reserve" aria-hidden="true"><%= stat.value %></span><span class="count-now"><%= stat.value %></span></span>
+          <% } else { %>
+            <span class="big serif"><%= stat.value %></span>
+          <% } %>
+          <span class="muted"><%= stat.label %></span>
+        </div>
+      <% }) %>
     </div>
   <% } %>
 </section>
