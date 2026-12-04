@@ -2,11 +2,13 @@
 @font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/BodoniModa-normal-400-700.woff2) format('woff2')}
 @font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/BodoniModa-italic-400-700.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/InstrumentSans-normal-400-700.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/SourceSerif4-normal-200-900.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:200 900;font-display:swap;src:url(/fonts/SourceSerif4-italic-200-900.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/JetBrainsMono-normal-400-500.woff2) format('woff2')}
 
 /* Zohostar — shared styles for every page */
 body{margin:0}
-.zs{--ease:cubic-bezier(.2,.7,.2,1);min-height:100vh;font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--text);transition:background-color .5s ease,color .5s ease;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.zs{--ease:cubic-bezier(.2,.7,.2,1);min-height:100vh;font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-optical-sizing:auto;font-size:16px;line-height:1.55;background:var(--bg);color:var(--text);transition:background-color .5s ease,color .5s ease;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .zs.dark{--bg:#0B0B0C;--bg-2:#141416;--bg-3:#1C1C20;--line:#26262B;--line-2:#3A3A41;--text:#F3F1EC;--muted:#A9A69F;--dim:#8A8781;--red:#F0674F;--green:#34C176;--blue:#45A8EE;--yellow:#F5B82E;--btn:#F3F1EC;--btn-text:#0B0B0C;--chip:#151518;--shadow:rgba(0,0,0,.6)}
 .zs.light{--bg:#F5F4F0;--bg-2:#FFFFFF;--bg-3:#ECEAE4;--line:#E2DFD7;--line-2:#C9C5BB;--text:#121212;--muted:#4D4B47;--dim:#66635E;--red:#C4422C;--green:#167A45;--blue:#1767A6;--yellow:#A87200;--btn:#121212;--btn-text:#F5F4F0;--chip:#FFFFFF;--shadow:rgba(40,30,10,.22)}
 .zs *,.zs *::before,.zs *::after{box-sizing:border-box}
@@ -521,6 +523,3 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .count-reserve{visibility:hidden}
 .count-now{font-variant-numeric:lining-nums}
 
-/* About page: every piece of text in the serif (Bodoni Moda) */
-.page-serif,.page-serif *{font-family:'Bodoni Moda',Georgia,serif !important}
-.page-serif{font-optical-sizing:auto}
