@@ -555,22 +555,25 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .about-chip{font-size:11px;padding:6px 10px}
   .about-chip-2{left:auto;right:0}
 }
-@media (prefers-reduced-motion:reduce){.about-card{transition:none}.about-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.about-card{transition:none}.about-card:hover{transform:none}.svc-orbit,.svc-counter,.svc-core svg{animation:none}}
 
-/* Services hero: Zoho apps around the brand star */
-.svc-art{position:relative;width:100%;max-width:560px;height:520px;justify-self:end}
-.svc-lines{position:absolute;inset:0;width:100%;height:100%}
-.svc-lines line{stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:4 6}
-.svc-core{position:absolute;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
-.svc-core svg{width:60px;height:60px}
-.svc-node{position:absolute}
-.svc-node .app{margin:0;box-shadow:0 18px 40px -24px var(--shadow)}
-.svc-node-1{left:50%;top:8%;transform:translate(-50%,-50%)}
-.svc-node-2{left:0;top:30%;transform:translate(0,-50%)}
-.svc-node-3{right:0;top:30%;transform:translate(0,-50%)}
-.svc-node-4{left:0;top:70%;transform:translate(0,-50%)}
-.svc-node-5{right:0;top:70%;transform:translate(0,-50%)}
-.svc-node-6{left:50%;top:92%;transform:translate(-50%,-50%)}
+/* Services hero: Zoho apps orbiting the brand star */
+.svc-art{--r:calc(50cqw - 74px);position:relative;width:100%;max-width:560px;aspect-ratio:1/1;justify-self:end;container-type:inline-size}
+.svc-ring{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed var(--line-2)}
+.svc-ring-inner{width:calc(var(--r) * 1.2);height:calc(var(--r) * 1.2);border-style:solid;border-color:var(--line);opacity:.7}
+.svc-core{position:absolute;left:50%;top:50%;z-index:1;width:112px;height:112px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
+.svc-core svg{width:60px;height:60px;animation:svc-pulse 4s ease-in-out infinite}
+.svc-orbit{position:absolute;left:50%;top:50%;z-index:2;width:0;height:0;animation:svc-spin 48s linear infinite}
+.svc-node{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
+.svc-upright{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.svc-counter{display:block;animation:svc-spin 48s linear infinite reverse}
+.svc-node .app{margin:0;padding:7px 16px 7px 7px;gap:10px;border-radius:16px;box-shadow:0 18px 40px -24px var(--shadow)}
+.svc-node .app-ic{width:36px;height:36px;border-radius:11px}
+.svc-node .app-name{font-size:14px}
+.svc-node .app-name small{display:none}
+.svc-art:hover .svc-orbit,.svc-art:hover .svc-counter{animation-play-state:paused}
+@keyframes svc-spin{to{transform:rotate(360deg)}}
+@keyframes svc-pulse{50%{transform:scale(1.08) rotate(8deg)}}
 
 /* Work hero: a website and a custom app we might build */
 .work-art{position:relative;width:100%;max-width:560px;height:500px;justify-self:end}
@@ -592,17 +595,16 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 
 @media (max-width:900px){
   .svc-art,.work-art{margin:48px auto 0;justify-self:auto}
-  .svc-art{height:460px}
+  .svc-art{max-width:520px}
   .work-art{height:460px}
 }
 @media (max-width:520px){
-  .svc-art{height:400px}
-  .svc-core{width:84px;height:84px}
-  .svc-core svg{width:44px;height:44px}
-  .svc-node .app{padding:6px 12px 6px 6px;gap:8px}
-  .svc-node .app-ic{width:32px;height:32px;border-radius:10px}
+  .svc-art{--r:calc(50cqw - 58px)}
+  .svc-core{width:80px;height:80px}
+  .svc-core svg{width:42px;height:42px}
+  .svc-node .app{padding:5px 10px 5px 5px;gap:7px;border-radius:12px}
+  .svc-node .app-ic{width:28px;height:28px;border-radius:9px}
   .svc-node .app-name{font-size:12px}
-  .svc-node .app-name small{display:none}
   .work-art{height:420px}
   .work-app{width:80%}
 }

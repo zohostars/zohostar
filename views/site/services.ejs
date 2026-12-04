@@ -23,11 +23,8 @@
   </div>
   <% if (orbitApps.length) { %>
     <div class="svc-art in d2" aria-hidden="true">
-      <svg class="svc-lines" viewBox="0 0 560 520" preserveAspectRatio="none" focusable="false">
-        <% [[280,42],[90,156],[470,156],[90,364],[470,364],[280,478]].slice(0, orbitApps.length).forEach(([x, y]) => { %>
-          <line x1="280" y1="260" x2="<%= x %>" y2="<%= y %>"/>
-        <% }) %>
-      </svg>
+      <span class="svc-ring"></span>
+      <span class="svc-ring svc-ring-inner"></span>
       <span class="svc-core">
         <svg viewBox="0 0 500 500" focusable="false">
           <defs>
@@ -41,9 +38,11 @@
           <polygon points="250,30 305,190 475,190 338,290 390,455 250,355 110,455 162,290 25,190 195,190" fill="none" stroke="url(#svcStarGrad)" stroke-width="14" stroke-linejoin="round"/>
         </svg>
       </span>
-      <% orbitApps.forEach((app, index) => { %>
-        <span class="svc-node svc-node-<%= index + 1 %>"><%- include("partials/app-chip.ejs", { app, index }) %></span>
-      <% }) %>
+      <div class="svc-orbit">
+        <% orbitApps.forEach((app, index) => { %>
+          <span class="svc-node" style="--a: <%= Math.round(index * 360 / orbitApps.length) - 90 %>deg"><span class="svc-upright"><span class="svc-counter"><%- include("partials/app-chip.ejs", { app, index }) %></span></span></span>
+        <% }) %>
+      </div>
     </div>
   <% } %>
 </section>
