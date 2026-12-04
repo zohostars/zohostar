@@ -3,7 +3,7 @@ module.exports.homePage = (req, res) => {
 };
 
 module.exports.about = (req, res) => {
-  res.render("site/about.ejs");
+  res.render("site/about.ejs", { bodyClass: "page-serif" });
 };
 
 module.exports.services = (req, res) => {

@@ -28,7 +28,7 @@
     <script src="/js/site-theme.js"></script>
     <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>">
   </head>
-  <body>
+  <body class="<%= typeof bodyClass === 'string' ? bodyClass : '' %>">
     <a class="skip-link" href="#main">Skip to content</a>
     <%- include("../site/partials/header.ejs") %>
     <%- include("../site/partials/flash.ejs") %>
