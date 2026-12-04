@@ -514,7 +514,7 @@ const DEFAULT_SITE_CONTENT = {
         { name: "Ishika", role: "Founder", photoUrl: "/images/team/founder.webp" },
         { name: "[Name]", role: "[Zoho consultant]", photoUrl: "" },
         { name: "Prashant Singh", role: "Sr. Zoho Developer", photoUrl: "/images/team/sr-zoho-developer.webp" },
-        { name: "[Name]", role: "[Web designer]", photoUrl: "" },
+        { name: "Saurabh Mishra", role: "Full Stack Developer", photoUrl: "/images/team/full-stack-developer.webp" },
       ],
     },
     cta: cta(
