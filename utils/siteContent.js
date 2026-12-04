@@ -39,13 +39,13 @@ function mergeWithDefaults(defaultValue, storedValue) {
   return storedValue === undefined ? defaultValue : storedValue;
 }
 
-// Contact details saved while they were still "[Phone number]"-style
+// Contact details that were saved empty or as "[Phone number]"-style
 // placeholders fall back to the real default, or are hidden if there is none.
 const isPlaceholder = (value) => /^\s*\[[^\]]*\]\s*$/.test(String(value || ""));
 function withRealCompanyDetails(content) {
   const company = content.company || {};
   for (const key of Object.keys(company)) {
-    if (!isPlaceholder(company[key])) continue;
+    if (String(company[key] || "").trim() && !isPlaceholder(company[key])) continue;
     const fallback = DEFAULT_SITE_CONTENT.company?.[key];
     company[key] = isPlaceholder(fallback) ? "" : fallback || "";
   }

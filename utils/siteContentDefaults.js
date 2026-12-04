@@ -63,7 +63,7 @@ const DEFAULT_SITE_CONTENT = {
   company: {
     email: "info@zohostar.com",
     phone: "+91 70688 44134",
-    whatsapp: "",
+    whatsapp: "+91 70688 44134",
     address: "",
   },
 

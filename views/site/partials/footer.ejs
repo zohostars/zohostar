@@ -24,6 +24,7 @@
         <p class="f-head">Get in touch</p>
         <% if (company.email) { %><a class="f-link" href="mailto:<%= company.email %>"><%= company.email %></a><% } %>
         <% if (company.phone && /\d/.test(company.phone)) { %><a class="f-link" href="<%= telHref(company.phone) %>"><%= company.phone %></a><% } else if (company.phone) { %><span class="f-text"><%= company.phone %></span><% } %>
+        <% const waDigits = String(company.whatsapp || "").replace(/\D/g, ""); if (waDigits.length >= 7) { %><a class="f-link" href="https://wa.me/<%= waDigits %>" target="_blank" rel="noopener noreferrer">WhatsApp us</a><% } %>
         <% if (company.address) { %><span class="f-text"><%= company.address %></span><% } %>
       </div>
       <% if (socials.length) { %>
