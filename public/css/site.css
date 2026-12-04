@@ -526,3 +526,34 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 
 /* Code sample in the home hero stays monospaced so it reads as code */
 .code .mono,.code-body,.code-body *{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* About hero: team photo collage on the right */
+.phero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(32px,4vw,64px)}
+.about-art{position:relative;width:100%;max-width:560px;height:520px;justify-self:end}
+.about-star{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.about-card{position:absolute;width:31%;margin:0;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow);transition:transform .4s var(--ease)}
+.about-card:hover{transform:translateY(-6px) rotate(0deg)}
+.about-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.about-card figcaption{padding:12px 14px;font-size:14px;line-height:1.35;color:var(--text)}
+.about-card figcaption b{display:block;font-weight:600}
+.about-card figcaption span{display:block;margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.about-card-1{left:0;top:90px;transform:rotate(-4deg)}
+.about-card-2{left:34.5%;top:20px;transform:rotate(2deg);z-index:2}
+.about-card-3{left:69%;top:110px;transform:rotate(-2deg);z-index:3}
+.about-chip{position:absolute;z-index:5;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--text);background:var(--chip);border:1px solid var(--line-2);white-space:nowrap}
+.about-chip i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:middle}
+.about-chip-1{left:4%;bottom:40px}
+.about-chip-2{left:40%;bottom:0}
+@media (max-width:900px){
+  .phero-split{display:block}
+  .about-art{height:440px;margin:48px auto 0;justify-self:auto}
+}
+@media (max-width:520px){
+  .about-art{height:360px}
+  .about-card figcaption{padding:8px 10px;font-size:12px}
+  .about-card figcaption span{font-size:9px}
+  .about-chip{font-size:11px;padding:6px 10px}
+  .about-chip-2{left:auto;right:0}
+}
+@media (prefers-reduced-motion:reduce){.about-card{transition:none}.about-card:hover{transform:none}}
+

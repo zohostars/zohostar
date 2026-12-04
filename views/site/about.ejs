@@ -3,12 +3,40 @@
   const page = siteContent.aboutPage;
   const stats = page.stats.filter((stat) => stat.value && stat.label);
   const members = page.team.members.filter((member) => member.name);
+  const heroPeople = members
+    .filter((member) => member.photoUrl && !/^\[.*\]$/.test(String(member.name).trim()))
+    .slice(0, 3);
 %>
 
-<section class="wrap phero">
-  <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
-  <h1 class="h1 in d1" style="max-width: 13ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
-  <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 50ch"><%= page.hero.description %></p><% } %>
+<section class="wrap phero<%= heroPeople.length ? ' phero-split' : '' %>">
+  <div class="phero-copy">
+    <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
+    <h1 class="h1 in d1" style="max-width: 13ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
+    <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 50ch"><%= page.hero.description %></p><% } %>
+  </div>
+  <% if (heroPeople.length) { %>
+    <div class="about-art in d2" aria-hidden="true">
+      <svg class="about-star" viewBox="0 0 500 500" focusable="false">
+        <defs>
+          <linearGradient id="aboutStarGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--red)"/>
+            <stop offset=".3" stop-color="var(--green)"/>
+            <stop offset=".6" stop-color="var(--blue)"/>
+            <stop offset="1" stop-color="var(--yellow)"/>
+          </linearGradient>
+        </defs>
+        <polygon points="250,30 305,190 475,190 338,290 390,455 250,355 110,455 162,290 25,190 195,190" fill="none" stroke="url(#aboutStarGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <% heroPeople.forEach((member, index) => { %>
+        <figure class="about-card about-card-<%= index + 1 %>">
+          <img src="<%= optimizeImageUrl(member.photoUrl, 'content') %>" alt="" width="400" height="500" loading="eager" decoding="async">
+          <figcaption><b><%= member.name %></b><% if (member.role) { %><span class="mono"><%= member.role %></span><% } %></figcaption>
+        </figure>
+      <% }) %>
+      <span class="about-chip about-chip-1"><i style="background: var(--green)"></i>Zoho Books · CRM · Creator</span>
+      <span class="about-chip about-chip-2"><i style="background: var(--blue)"></i>Real people, real conversations</span>
+    </div>
+  <% } %>
 </section>
 
 <section class="wrap page-tail">
