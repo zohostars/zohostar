@@ -516,7 +516,7 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .pp-sec{padding-bottom:clamp(80px,10vw,130px)}
 
 /* Stats count-up: the final value reserves the width so cards never jump */
-.count{display:inline-grid !important}
+.stat .big.count{display:grid;justify-content:start}
 .count>span{grid-area:1/1}
 .count-reserve{visibility:hidden}
 .count-now{font-variant-numeric:lining-nums}
