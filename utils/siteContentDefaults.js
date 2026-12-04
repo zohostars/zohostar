@@ -452,10 +452,10 @@ const DEFAULT_SITE_CONTENT = {
       linkUrl: "/contact",
     },
     stats: [
-      { value: "[XX]+", label: "Projects delivered" },
-      { value: "[X]+", label: "Years working with Zoho" },
-      { value: "[XX]", label: "Businesses supported" },
-      { value: "[XX]", label: "Zoho apps configured" },
+      { value: "50+", label: "Projects delivered" },
+      { value: "5+", label: "Years working with Zoho" },
+      { value: "30+", label: "Businesses supported" },
+      { value: "30+", label: "Zoho apps configured" },
     ],
     pipeline: {
       eyebrow: "Our development process",
