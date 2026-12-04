@@ -31,6 +31,31 @@
   <% } %>
 </section>
 
+<% const pipeSteps = page.pipeline.steps.filter((step) => step.title); if (pipeSteps.length) { %>
+<section class="wrap pp-sec">
+  <%- include("partials/sec-head.ejs", { data: page.pipeline }) %>
+  <div class="pp-panel rv" style="background: var(--bg-2)">
+    <ol class="pp">
+      <% pipeSteps.forEach((step, index) => { %>
+        <li class="pp-step <%= accent(step.accent, index) %>">
+          <span class="pp-node"><%- icon(step.icon, 24, 1.6) %></span>
+          <span class="pp-num serif"><%= String(index + 1).padStart(2, "0") %></span>
+          <h3 class="pp-title"><%= step.title %></h3>
+          <% if (step.description) { %><p class="pp-text"><%= step.description %></p><% } %>
+          <% if (step.tags) { %><p class="pp-tags"><%= step.tags %></p><% } %>
+        </li>
+      <% }) %>
+    </ol>
+    <% if (page.pipeline.footNote || page.pipeline.linkLabel) { %>
+      <div class="pp-foot">
+        <% if (page.pipeline.footNote) { %><p class="muted" style="margin: 0; font-size: 15px"><%= page.pipeline.footNote %></p><% } %>
+        <% if (page.pipeline.linkLabel) { %><a class="tlink" href="<%= page.pipeline.linkUrl || '/contact' %>"><span><%= page.pipeline.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a><% } %>
+      </div>
+    <% } %>
+  </div>
+</section>
+<% } %>
+
 <section class="band">
   <div class="wrap sec">
     <%- include("partials/sec-head.ejs", { data: page.values }) %>

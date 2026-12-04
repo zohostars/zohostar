@@ -457,6 +457,24 @@ const DEFAULT_SITE_CONTENT = {
       { value: "[XX]", label: "Businesses supported" },
       { value: "[XX]", label: "Zoho apps configured" },
     ],
+    pipeline: {
+      eyebrow: "Our development process",
+      title: "How every project",
+      highlight: "moves forward.",
+      description:
+        "Six clear stages — the same for a one-page website or a full Zoho rollout — so you always know what's happening and what comes next.",
+      steps: [
+        { icon: "clipboard", accent: "blue", title: "Discovery & planning", description: "We learn your goals, users and current process, then agree a clear scope, timeline and deliverables.", tags: "Workshops · Scope · Roadmap" },
+        { icon: "layout", accent: "green", title: "Design & prototyping", description: "Wireframes, layouts and clickable prototypes you review early, so changes happen before any code.", tags: "Wireframes · UI/UX · Feedback" },
+        { icon: "code", accent: "yellow", title: "Development", description: "Zoho configuration, Deluge, integrations and front-end work in a sandbox, shared at every milestone.", tags: "Deluge · APIs · Sandbox" },
+        { icon: "shield", accent: "red", title: "Testing & quality assurance", description: "Functional, data and security checks using real scenarios, plus user acceptance testing with your team.", tags: "UAT · Data · Security" },
+        { icon: "cloudUpload", accent: "blue", title: "Deployment & go-live", description: "A planned rollout with data migration, training and handover notes — released in stages where it helps.", tags: "Migration · Training · Handover" },
+        { icon: "refresh", accent: "green", title: "Continuous improvement", description: "After launch we monitor, fix and plan the next phase, so the system grows with your business.", tags: "Support · Monitoring · Next phase" },
+      ],
+      footNote: "Hover any stage — or watch the pipeline run on its own.",
+      linkLabel: "Plan your project with us",
+      linkUrl: "/contact",
+    },
     values: {
       eyebrow: "What we value",
       title: "Three habits behind",
