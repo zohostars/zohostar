@@ -561,16 +561,16 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .svc-art{position:relative;width:100%;max-width:560px;height:520px;justify-self:end}
 .svc-lines{position:absolute;inset:0;width:100%;height:100%}
 .svc-lines line{stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:4 6}
-.svc-core{position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
-.svc-core svg{width:72px;height:72px}
-.svc-node{position:absolute;transform:translate(-50%,-50%)}
+.svc-core{position:absolute;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
+.svc-core svg{width:60px;height:60px}
+.svc-node{position:absolute}
 .svc-node .app{margin:0;box-shadow:0 18px 40px -24px var(--shadow)}
-.svc-node-1{left:20%;top:13.5%}
-.svc-node-2{left:80%;top:13.5%}
-.svc-node-3{left:7%;top:50%;transform:translate(-20%,-50%)}
-.svc-node-4{left:93%;top:50%;transform:translate(-80%,-50%)}
-.svc-node-5{left:20%;top:86.5%}
-.svc-node-6{left:80%;top:86.5%}
+.svc-node-1{left:50%;top:8%;transform:translate(-50%,-50%)}
+.svc-node-2{left:0;top:30%;transform:translate(0,-50%)}
+.svc-node-3{right:0;top:30%;transform:translate(0,-50%)}
+.svc-node-4{left:0;top:70%;transform:translate(0,-50%)}
+.svc-node-5{right:0;top:70%;transform:translate(0,-50%)}
+.svc-node-6{left:50%;top:92%;transform:translate(-50%,-50%)}
 
 /* Work hero: a website and a custom app we might build */
 .work-art{position:relative;width:100%;max-width:560px;height:500px;justify-self:end}
@@ -597,8 +597,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 }
 @media (max-width:520px){
   .svc-art{height:400px}
-  .svc-core{width:96px;height:96px}
-  .svc-core svg{width:52px;height:52px}
+  .svc-core{width:84px;height:84px}
+  .svc-core svg{width:44px;height:44px}
   .svc-node .app{padding:6px 12px 6px 6px;gap:8px}
   .svc-node .app-ic{width:32px;height:32px;border-radius:10px}
   .svc-node .app-name{font-size:12px}
