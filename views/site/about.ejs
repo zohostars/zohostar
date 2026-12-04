@@ -89,7 +89,7 @@
         <div class="member" style="background: var(--bg)">
           <div class="photo">
             <% if (member.photoUrl) { %>
-              <img src="<%= optimizeImageUrl(member.photoUrl, 'content') %>" alt="<%= member.name %>" loading="lazy">
+              <img src="<%= optimizeImageUrl(member.photoUrl, 'content') %>" alt="<%= member.name.trim().startsWith('[') ? (member.role || 'Team member').replace(/[\[\]]/g, '') : member.name %>" loading="lazy">
             <% } else { %>
               <%- icon("person", 40, 1.3) %>
               <% if (member.name.trim().startsWith("[")) { %><span>[Photo]</span><% } else { %><span class="serif member-ini"><%= initials(member.name) %></span><% } %>

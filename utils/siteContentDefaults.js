@@ -511,9 +511,9 @@ const DEFAULT_SITE_CONTENT = {
       description:
         "Add team photos, names and roles here — consultants, developers and designers your clients will actually talk to.",
       members: [
-        { name: "[Name]", role: "[Founder]", photoUrl: "" },
+        { name: "[Name]", role: "Founder", photoUrl: "/images/team/founder.webp" },
         { name: "[Name]", role: "[Zoho consultant]", photoUrl: "" },
-        { name: "[Name]", role: "[Zoho developer]", photoUrl: "" },
+        { name: "[Name]", role: "Sr. Zoho Developer", photoUrl: "/images/team/sr-zoho-developer.webp" },
         { name: "[Name]", role: "[Web designer]", photoUrl: "" },
       ],
     },
