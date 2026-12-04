@@ -39,14 +39,26 @@ function mergeWithDefaults(defaultValue, storedValue) {
   return storedValue === undefined ? defaultValue : storedValue;
 }
 
+// Contact details that were saved empty or as "[Phone number]"-style
+// placeholders fall back to the real default, or are hidden if there is none.
+const isPlaceholder = (value) => /^\s*\[[^\]]*\]\s*$/.test(String(value || ""));
+function withRealCompanyDetails(content) {
+  const company = content.company || {};
+  for (const key of Object.keys(company)) {
+    if (String(company[key] || "").trim() && !isPlaceholder(company[key])) continue;
+    const fallback = DEFAULT_SITE_CONTENT.company?.[key];
+    company[key] = isPlaceholder(fallback) ? "" : fallback || "";
+  }
+  return content;
+}
+
 async function getSiteContent() {
   if (cachedContent && Date.now() < cacheExpiresAt) return cachedContent;
   const settings = await SiteSetting.findById("admin-setup")
     .select("websiteContent")
     .lean();
-  cachedContent = mergeWithDefaults(
-    DEFAULT_SITE_CONTENT,
-    withLegacyContent(settings?.websiteContent),
+  cachedContent = withRealCompanyDetails(
+    mergeWithDefaults(DEFAULT_SITE_CONTENT, withLegacyContent(settings?.websiteContent)),
   );
   cacheExpiresAt = Date.now() + CACHE_TTL_MS;
   return cachedContent;

@@ -62,9 +62,9 @@ const DEFAULT_SITE_CONTENT = {
 
   company: {
     email: "info@zohostar.com",
-    phone: "[Phone number]",
-    whatsapp: "",
-    address: "[Office address]",
+    phone: "+91 70688 44134",
+    whatsapp: "+91 70688 44134",
+    address: "",
   },
 
   siteFooter: {

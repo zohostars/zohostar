@@ -1,4 +1,4 @@
-<%# Locals: data (eyebrow,title,highlight,description,buttonLabel,buttonUrl,linkLabel,linkUrl), gid, showEmail %>
+<%# Locals: data (eyebrow,title,highlight,description,buttonLabel,buttonUrl,linkLabel,linkUrl), gid. Email and phone from siteContent.company are shown under the buttons. %>
 <div class="cta rv">
   <%- include("star.ejs", { cls: "cta-star", gid: gid, strokeWidth: 3 }) %>
   <% if (data.eyebrow) { %><p class="mono cta-eyebrow"><span class="soft"><%= data.eyebrow %></span></p><% } %>
@@ -10,8 +10,13 @@
     <% } %>
     <% if (data.linkLabel && data.linkUrl) { %>
       <a class="tlink" href="<%= data.linkUrl %>"><span><%= data.linkLabel %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a>
-    <% } else if (typeof showEmail !== "undefined" && showEmail && siteContent.company.email) { %>
-      <a class="tlink mono" href="mailto:<%= siteContent.company.email %>" style="font-size:15px"><span><%= siteContent.company.email %></span><%- icon("arrowRight", 18, 1.7, "arr") %></a>
     <% } %>
   </div>
+  <% const ctaCompany = siteContent.company || {}; const ctaPhone = /\d/.test(ctaCompany.phone || "") ? ctaCompany.phone : ""; %>
+  <% if (ctaCompany.email || ctaPhone) { %>
+    <p class="mono cta-contact">
+      <% if (ctaCompany.email) { %><a href="mailto:<%= ctaCompany.email %>"><%- icon("mail", 15, 1.7) %><span><%= ctaCompany.email %></span></a><% } %>
+      <% if (ctaPhone) { %><a href="tel:<%= String(ctaPhone).replace(/[^\d+]/g, "") %>"><%- icon("phone", 15, 1.7) %><span><%= ctaPhone %></span></a><% } %>
+    </p>
+  <% } %>
 </div>
