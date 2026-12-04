@@ -609,3 +609,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
   .work-app{width:80%}
 }
 
+/* Email and phone under every page's closing call to action */
+.cta-contact{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 28px;margin:28px 0 0;font-size:14px}
+.cta-contact a{display:inline-flex;align-items:center;gap:8px;color:inherit;opacity:.8;text-decoration:none;transition:opacity .2s ease}
+.cta-contact a:hover{opacity:1}
+
