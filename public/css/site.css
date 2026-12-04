@@ -557,3 +557,53 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.about-card{transition:none}.about-card:hover{transform:none}}
 
+/* Services hero: Zoho apps around the brand star */
+.svc-art{position:relative;width:100%;max-width:560px;height:520px;justify-self:end}
+.svc-lines{position:absolute;inset:0;width:100%;height:100%}
+.svc-lines line{stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:4 6}
+.svc-core{position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
+.svc-core svg{width:72px;height:72px}
+.svc-node{position:absolute;transform:translate(-50%,-50%)}
+.svc-node .app{margin:0;box-shadow:0 18px 40px -24px var(--shadow)}
+.svc-node-1{left:20%;top:13.5%}
+.svc-node-2{left:80%;top:13.5%}
+.svc-node-3{left:7%;top:50%;transform:translate(-20%,-50%)}
+.svc-node-4{left:93%;top:50%;transform:translate(-80%,-50%)}
+.svc-node-5{left:20%;top:86.5%}
+.svc-node-6{left:80%;top:86.5%}
+
+/* Work hero: a website and a custom app we might build */
+.work-art{position:relative;width:100%;max-width:560px;height:500px;justify-self:end}
+.work-browser{position:absolute;left:0;top:20px;width:78%;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 30px 60px -30px var(--shadow);transform:rotate(-3deg)}
+.work-browser-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.work-dots{display:flex;gap:6px}
+.work-dots i{width:9px;height:9px;border-radius:50%}
+.work-url{flex:1;padding:5px 12px;border-radius:999px;background:var(--bg-3);color:var(--dim);font-size:11px}
+.work-browser-body{padding:24px 22px 26px}
+.wb-line{display:block;height:12px;border-radius:6px;background:var(--bg-3);margin-bottom:12px}
+.wb-line-lg{width:72%;height:18px}
+.wb-line-md{width:52%}
+.wb-btn{display:block;width:96px;height:28px;margin:18px 0 22px;border-radius:999px;background:var(--text);opacity:.85}
+.wb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wb-cards span{height:70px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.work-app{position:absolute;right:0;bottom:40px;width:62%;z-index:2;transform:rotate(2deg)}
+.work-app .am{background:var(--bg-2);box-shadow:0 30px 60px -24px var(--shadow)}
+.work-chip{left:6%;bottom:6px}
+
+@media (max-width:900px){
+  .svc-art,.work-art{margin:48px auto 0;justify-self:auto}
+  .svc-art{height:460px}
+  .work-art{height:460px}
+}
+@media (max-width:520px){
+  .svc-art{height:400px}
+  .svc-core{width:96px;height:96px}
+  .svc-core svg{width:52px;height:52px}
+  .svc-node .app{padding:6px 12px 6px 6px;gap:8px}
+  .svc-node .app-ic{width:32px;height:32px;border-radius:10px}
+  .svc-node .app-name{font-size:12px}
+  .svc-node .app-name small{display:none}
+  .work-art{height:420px}
+  .work-app{width:80%}
+}
+

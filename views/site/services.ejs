@@ -3,17 +3,49 @@
   const page = siteContent.servicesPage;
   const items = page.items.filter((item) => item.title);
   const apps = siteContent.zohoApps.items.filter((app) => app.name);
+  const preferredApps = ["Zoho Books", "Zoho CRM", "Zoho Creator", "Zoho Inventory", "Zoho Flow", "Zoho Analytics"];
+  const orbitApps = [
+    ...preferredApps.map((name) => apps.find((app) => app.name === name)).filter(Boolean),
+    ...apps.filter((app) => !preferredApps.includes(app.name)),
+  ].slice(0, 6);
 %>
 
-<section class="wrap phero">
-  <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
-  <h1 class="h1 in d1" style="max-width: 14ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
-  <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 52ch"><%= page.hero.description %></p><% } %>
-  <div class="in d3 jumps">
-    <% items.forEach((item, index) => { %>
-      <a class="jump <%= accent(item.accent, index) %>" href="#<%= item.id %>"><span class="dotc"><%- icon(item.icon, 15, 1.8) %></span><%= item.jumpLabel || item.title %></a>
-    <% }) %>
+<section class="wrap phero<%= orbitApps.length ? ' phero-split' : '' %>">
+  <div class="phero-copy">
+    <% if (page.hero.eyebrow) { %><p class="eyebrow in"><%= page.hero.eyebrow %></p><% } %>
+    <h1 class="h1 in d1" style="max-width: 14ch"><%= page.hero.title %> <% if (page.hero.highlight) { %><em><%= page.hero.highlight %></em><% } %></h1>
+    <% if (page.hero.description) { %><p class="lead in d2 phero-lead" style="max-width: 52ch"><%= page.hero.description %></p><% } %>
+    <div class="in d3 jumps">
+      <% items.forEach((item, index) => { %>
+        <a class="jump <%= accent(item.accent, index) %>" href="#<%= item.id %>"><span class="dotc"><%- icon(item.icon, 15, 1.8) %></span><%= item.jumpLabel || item.title %></a>
+      <% }) %>
+    </div>
   </div>
+  <% if (orbitApps.length) { %>
+    <div class="svc-art in d2" aria-hidden="true">
+      <svg class="svc-lines" viewBox="0 0 560 520" preserveAspectRatio="none" focusable="false">
+        <% [[110,70],[450,70],[40,260],[520,260],[110,450],[450,450]].slice(0, orbitApps.length).forEach(([x, y]) => { %>
+          <line x1="280" y1="260" x2="<%= x %>" y2="<%= y %>"/>
+        <% }) %>
+      </svg>
+      <span class="svc-core">
+        <svg viewBox="0 0 500 500" focusable="false">
+          <defs>
+            <linearGradient id="svcStarGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--red)"/>
+              <stop offset=".3" stop-color="var(--green)"/>
+              <stop offset=".6" stop-color="var(--blue)"/>
+              <stop offset="1" stop-color="var(--yellow)"/>
+            </linearGradient>
+          </defs>
+          <polygon points="250,30 305,190 475,190 338,290 390,455 250,355 110,455 162,290 25,190 195,190" fill="none" stroke="url(#svcStarGrad)" stroke-width="14" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <% orbitApps.forEach((app, index) => { %>
+        <span class="svc-node svc-node-<%= index + 1 %>"><%- include("partials/app-chip.ejs", { app, index }) %></span>
+      <% }) %>
+    </div>
+  <% } %>
 </section>
 
 <section class="wrap srows">
