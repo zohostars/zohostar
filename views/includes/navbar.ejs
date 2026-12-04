@@ -1,7 +1,7 @@
 <header class="site-header admin-site-header">
   <nav class="site-nav shell" aria-label="Administrator navigation">
     <a class="brand" href="/" aria-label="Zohostar home">
-      <img src="/images/zohostar-logo.svg" alt="Zohostar" class="brand-mark" data-default-logo="true">
+      <%- include("../site/partials/logo.ejs", { logoId: "Adm", width: 104, height: 54 }) %>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="sr-only">Toggle navigation</span>
@@ -27,9 +27,10 @@
       <% } else { %>
         <a href="/">Back to website</a>
       <% } %>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
-        <span class="theme-icon" aria-hidden="true">◐</span>
-        <span class="theme-label">Theme</span>
+      <button class="switch" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <%- icon("moonSmall", 15, 1.8) %>
+        <%- icon("sunSmall", 15, 1.8) %>
+        <span class="knob"><span class="knob-moon"><%- icon("moonSmall", 16, 2) %></span><span class="knob-sun"><%- icon("sunSmall", 16, 2) %></span></span>
       </button>
     </div>
   </nav>

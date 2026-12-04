@@ -1,6 +1,6 @@
 const Contact = require("../models/contact");
 const { getContactNotificationEmail } = require("../utils/contactNotifications");
-const { sendContactNotification } = require("../utils/adminEmail");
+const { sendContactNotification, sendContactThankYou } = require("../utils/adminEmail");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -92,6 +92,12 @@ module.exports.contact = async (req, res) => {
       "contactNotice",
       "Your enquiry was received, but our email alert could not be sent. If it's urgent, please also email or call us directly.",
     );
+  }
+  // The visitor's thank-you email must never block or fail the submission.
+  try {
+    await sendContactThankYou(contact);
+  } catch (thankYouError) {
+    console.error(`Thank-you email for contact ${contact._id} could not be sent:`, thankYouError);
   }
   req.flash("contactSent", "1");
   res.redirect("/contact#enquiry");

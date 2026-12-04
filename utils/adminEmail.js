@@ -132,7 +132,47 @@ async function sendContactReply(contact, subject, message) {
   });
 }
 
+// Thank-you email to the person who sent the contact form. Sent from the
+// business inbox (verify this address as a sender in Brevo).
+const CONTACT_SIGNATURE = {
+  name: process.env.CONTACT_SIGNATURE_NAME || "Satyaveer Singh",
+  phone: process.env.CONTACT_SIGNATURE_PHONE || "+91 70688 44134",
+  email: process.env.CONTACT_FROM_EMAIL || "info@zohostar.com",
+};
+
+async function sendContactThankYou(contact) {
+  const api = createEmailApi();
+  const firstName = String(contact.name || "").trim().split(/\s+/)[0] || "there";
+  const content = renderBrandedEmail({
+    preheader: "Thank you for connecting with Zohostar — we've received your enquiry",
+    title: "Thank you for connecting with us",
+    intro: `Hi ${firstName}, thank you for reaching out to Zohostar. We've received your enquiry and a member of our team will read it properly and get back to you shortly with a few questions and the next steps.`,
+    details: [
+      ...(contact.subject ? [{ label: "You asked about", value: contact.subject }] : []),
+      ...(contact.phone ? [{ label: "We'll reach you on", value: contact.phone }] : []),
+    ],
+    message: contact.message,
+    signature: [
+      "Warm regards,",
+      CONTACT_SIGNATURE.name,
+      "Zohostar",
+      `Phone: ${CONTACT_SIGNATURE.phone}`,
+      `Email: ${CONTACT_SIGNATURE.email}`,
+    ],
+    notice: "If anything is urgent, simply reply to this email or call us on the number above.",
+    footer: "You received this email because you contacted Zohostar through zohostar.com.",
+  });
+  await api.sendTransacEmail({
+    sender: { email: CONTACT_SIGNATURE.email, name: "Zohostar" },
+    to: [{ email: contact.email, name: contact.name }],
+    replyTo: { email: CONTACT_SIGNATURE.email, name: `${CONTACT_SIGNATURE.name} · Zohostar` },
+    subject: "Thank you for connecting with Zohostar",
+    ...content,
+  });
+}
+
 module.exports = {
+  sendContactThankYou,
   sendAdminOtp,
   sendAdminVerification,
   sendAdminInvite,

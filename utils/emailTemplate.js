@@ -42,6 +42,7 @@ function renderBrandedEmail({
   message,
   action,
   notice,
+  signature = [],
   footer = "This is an automated email from Zohostar.",
 }) {
   const paragraphs = [];
@@ -77,6 +78,18 @@ function renderBrandedEmail({
       `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 22px;"><tr><td align="center" style="border-radius:6px;background:#4f46e5;"><a href="${escapeHtml(actionUrl)}" style="display:inline-block;padding:14px 22px;border:1px solid #4f46e5;border-radius:6px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;text-decoration:none;">${escapeHtml(action.label)}</a></td></tr></table><p style="margin:0 0 22px;color:#697084;font-size:13px;line-height:1.6;">If the button doesn’t work, copy and paste this link into your browser:<br><a href="${escapeHtml(actionUrl)}" style="color:#4338ca;overflow-wrap:anywhere;">${escapeHtml(actionUrl)}</a></p>`,
     );
   }
+  if (signature.length) {
+    const [first, ...rest] = signature;
+    paragraphs.push(
+      `<p style="margin:0 0 22px;color:#303545;font-size:15px;line-height:1.7;">${escapeHtml(first)}<br>${rest
+        .map((line, index) =>
+          index === 0
+            ? `<strong style="color:#171923;">${escapeHtml(line)}</strong>`
+            : escapeHtml(line),
+        )
+        .join("<br>")}</p>`,
+    );
+  }
   if (notice) {
     paragraphs.push(
       `<p style="margin:0;color:#697084;font-size:13px;line-height:1.65;">${escapeHtml(notice)}</p>`,
@@ -92,6 +105,7 @@ function renderBrandedEmail({
   }
   if (message) textSections.push(`Message:\n${message}`);
   if (action) textSections.push(`${action.label}: ${actionUrl}`);
+  if (signature.length) textSections.push(signature.join("\n"));
   if (notice) textSections.push(notice);
   textSections.push(`${footer}\n© ${new Date().getFullYear()} Zohostar`);
 
