@@ -142,22 +142,28 @@ const CONTACT_SIGNATURE = {
 
 async function sendContactThankYou(contact) {
   const api = createEmailApi();
-  const firstName = String(contact.name || "").trim().split(/\s+/)[0] || "there";
+  const name = String(contact.name || "").trim() || "there";
+  const siteUrl = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
   const content = renderBrandedEmail({
     preheader: "Thank you for connecting with Zohostar — we've received your enquiry",
-    title: "Thank you for connecting with us",
-    intro: `Hi ${firstName}, thank you for reaching out to Zohostar. We've received your enquiry and a member of our team will read it properly and get back to you shortly with a few questions and the next steps.`,
+    title: "Thank you for connecting with us!",
+    intro: `Hi ${name}, thank you for reaching out to Zohostar. We've successfully received your enquiry. Our team will review your requirements and get back to you shortly.`,
     details: [
-      ...(contact.subject ? [{ label: "You asked about", value: contact.subject }] : []),
-      ...(contact.phone ? [{ label: "We'll reach you on", value: contact.phone }] : []),
+      { label: "Name", value: contact.name },
+      { label: "Email", value: contact.email },
+      ...(contact.phone ? [{ label: "Phone", value: contact.phone }] : []),
+      ...(contact.subject ? [{ label: "Interested in", value: contact.subject }] : []),
+      ...(contact.message ? [{ label: "Message", value: contact.message }] : []),
     ],
-    message: contact.message,
+    action: { label: "Visit our website", url: siteUrl },
+    outro: "Our team will contact you soon to discuss the next steps.",
     signature: [
       "Warm regards,",
       CONTACT_SIGNATURE.name,
       "Zohostar",
       `Phone: ${CONTACT_SIGNATURE.phone}`,
       `Email: ${CONTACT_SIGNATURE.email}`,
+      `Website: ${siteUrl.replace(/^https?:\/\//, "")}`,
     ],
     notice: "If anything is urgent, simply reply to this email or call us on the number above.",
     footer: "You received this email because you contacted Zohostar through zohostar.com.",

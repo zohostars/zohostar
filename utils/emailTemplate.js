@@ -1,6 +1,3 @@
-const fs = require("node:fs");
-const path = require("node:path");
-
 const HTML_ENTITIES = {
   "&": "&amp;",
   "<": "&lt;",
@@ -9,12 +6,10 @@ const HTML_ENTITIES = {
   "'": "&#39;",
 };
 
-const logoSvg = fs
-  .readFileSync(path.join(__dirname, "../public/images/zohostar-logo.svg"), "utf8")
-  .replace(/<metadata>[\s\S]*?<\/metadata>/, "")
-  .replace('width="847" height="403"', 'width="180" height="86"')
-  .replace('aria-label="ZOHO logo"', 'aria-label="Zohostar logo"')
-  .replace("<svg ", '<svg style="display:block;width:180px;height:86px;" ');
+// Email clients (Gmail, Outlook) strip inline SVG, so the logo is a hosted PNG.
+const SITE_URL = (process.env.DOMAIN || "https://zohostar.com").replace(/\/$/, "");
+const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
+const LOGO_URL = process.env.EMAIL_LOGO_URL || `${SITE_URL}/images/email-logo.png`;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => HTML_ENTITIES[character]);
@@ -40,6 +35,7 @@ function renderBrandedEmail({
   code,
   details = [],
   message,
+  outro,
   action,
   notice,
   signature = [],
@@ -60,7 +56,7 @@ function renderBrandedEmail({
     const rows = details
       .map(
         ({ label, value }) =>
-          `<tr><td style="padding:11px 14px;border-bottom:1px solid #e7e9ef;"><span style="display:block;color:#697084;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${escapeHtml(label)}</span><span style="display:block;margin-top:4px;color:#171923;font-size:15px;line-height:1.5;">${escapeHtml(value)}</span></td></tr>`,
+          `<tr><td style="padding:11px 14px;border-bottom:1px solid #e7e9ef;"><span style="display:block;color:#697084;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${escapeHtml(label)}</span><span style="display:block;margin-top:4px;color:#171923;font-size:15px;line-height:1.5;white-space:pre-line;">${escapeHtml(value)}</span></td></tr>`,
       )
       .join("");
     paragraphs.push(
@@ -70,6 +66,11 @@ function renderBrandedEmail({
   if (message) {
     paragraphs.push(
       `<div style="margin:0 0 22px;padding:16px;border-left:3px solid #4f46e5;background:#f7f8fc;color:#303545;font-size:15px;line-height:1.7;white-space:normal;">${escapeHtml(message).replace(/\r?\n/g, "<br>")}</div>`,
+    );
+  }
+  if (outro) {
+    paragraphs.push(
+      `<p style="margin:0 0 22px;color:#444b5c;font-size:16px;line-height:1.65;">${escapeHtml(outro)}</p>`,
     );
   }
   const actionUrl = action ? safeActionUrl(action.url) : null;
@@ -104,10 +105,11 @@ function renderBrandedEmail({
     );
   }
   if (message) textSections.push(`Message:\n${message}`);
+  if (outro) textSections.push(outro);
   if (action) textSections.push(`${action.label}: ${actionUrl}`);
   if (signature.length) textSections.push(signature.join("\n"));
   if (notice) textSections.push(notice);
-  textSections.push(`${footer}\n© ${new Date().getFullYear()} Zohostar`);
+  textSections.push(`${footer}\n© ${new Date().getFullYear()} Zohostar · ${SITE_URL}`);
 
   const htmlContent = `<!doctype html>
 <html lang="en">
@@ -124,12 +126,14 @@ function renderBrandedEmail({
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;border-collapse:separate;border-spacing:0;">
             <tr>
               <td style="padding:20px 30px;background:#ffffff;border-radius:10px 10px 0 0;">
-                <table role="presentation" cellpadding="0" cellspacing="0">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td>
-                      ${logoSvg}
+                    <td align="center">
+                      <a href="${escapeHtml(SITE_URL)}" style="text-decoration:none;"><img src="${escapeHtml(LOGO_URL)}" width="180" height="86" alt="Zohostar" style="display:block;width:180px;height:86px;border:0;outline:none;text-decoration:none;color:#171923;font-size:22px;font-weight:700;"></a>
                     </td>
-                    <td valign="middle" style="padding-left:14px;color:#697084;font-size:12px;letter-spacing:.04em;">
+                  </tr>
+                  <tr>
+                    <td align="center" style="padding-top:6px;color:#697084;font-size:12px;letter-spacing:.04em;">
                       Thoughtful technology for better work
                     </td>
                   </tr>
@@ -146,7 +150,7 @@ function renderBrandedEmail({
             <tr>
               <td style="padding:20px 30px;background:#f8f9fc;border-top:1px solid #e7e9ef;border-radius:0 0 10px 10px;color:#697084;font-size:12px;line-height:1.6;">
                 <p style="margin:0 0 5px;">${escapeHtml(footer)}</p>
-                <p style="margin:0;">© ${new Date().getFullYear()} Zohostar</p>
+                <p style="margin:0;">© ${new Date().getFullYear()} Zohostar · <a href="${escapeHtml(SITE_URL)}" style="color:#4338ca;text-decoration:none;">${escapeHtml(SITE_HOST)}</a></p>
               </td>
             </tr>
           </table>

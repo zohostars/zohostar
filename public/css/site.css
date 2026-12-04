@@ -526,3 +526,86 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 
 /* Code sample in the home hero stays monospaced so it reads as code */
 .code .mono,.code-body,.code-body *{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* About hero: team photo collage on the right */
+.phero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(32px,4vw,64px)}
+.about-art{position:relative;width:100%;max-width:560px;height:520px;justify-self:end}
+.about-star{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.about-card{position:absolute;width:31%;margin:0;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow);transition:transform .4s var(--ease)}
+.about-card:hover{transform:translateY(-6px) rotate(0deg)}
+.about-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.about-card figcaption{padding:12px 14px;font-size:14px;line-height:1.35;color:var(--text)}
+.about-card figcaption b{display:block;font-weight:600}
+.about-card figcaption span{display:block;margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.about-card-1{left:0;top:90px;transform:rotate(-4deg)}
+.about-card-2{left:34.5%;top:20px;transform:rotate(2deg);z-index:2}
+.about-card-3{left:69%;top:110px;transform:rotate(-2deg);z-index:3}
+.about-chip{position:absolute;z-index:5;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--text);background:var(--chip);border:1px solid var(--line-2);white-space:nowrap}
+.about-chip i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:middle}
+.about-chip-1{left:4%;bottom:40px}
+.about-chip-2{left:40%;bottom:0}
+@media (max-width:900px){
+  .phero-split{display:block}
+  .about-art{height:440px;margin:48px auto 0;justify-self:auto}
+}
+@media (max-width:520px){
+  .about-art{height:360px}
+  .about-card figcaption{padding:8px 10px;font-size:12px}
+  .about-card figcaption span{font-size:9px}
+  .about-chip{font-size:11px;padding:6px 10px}
+  .about-chip-2{left:auto;right:0}
+}
+@media (prefers-reduced-motion:reduce){.about-card{transition:none}.about-card:hover{transform:none}.svc-orbit,.svc-counter,.svc-core svg{animation:none}}
+
+/* Services hero: Zoho apps orbiting the brand star */
+.svc-art{--r:calc(50cqw - 74px);position:relative;width:100%;max-width:560px;aspect-ratio:1/1;justify-self:end;container-type:inline-size}
+.svc-ring{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed var(--line-2)}
+.svc-ring-inner{width:calc(var(--r) * 1.2);height:calc(var(--r) * 1.2);border-style:solid;border-color:var(--line);opacity:.7}
+.svc-core{position:absolute;left:50%;top:50%;z-index:1;width:112px;height:112px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 24px 60px -20px var(--shadow)}
+.svc-core svg{width:60px;height:60px;animation:svc-pulse 4s ease-in-out infinite}
+.svc-orbit{position:absolute;left:50%;top:50%;z-index:2;width:0;height:0;animation:svc-spin 48s linear infinite}
+.svc-node{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
+.svc-upright{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.svc-counter{display:block;animation:svc-spin 48s linear infinite reverse}
+.svc-node .app{margin:0;padding:7px 16px 7px 7px;gap:10px;border-radius:16px;box-shadow:0 18px 40px -24px var(--shadow)}
+.svc-node .app-ic{width:36px;height:36px;border-radius:11px}
+.svc-node .app-name{font-size:14px}
+.svc-node .app-name small{display:none}
+.svc-art:hover .svc-orbit,.svc-art:hover .svc-counter{animation-play-state:paused}
+@keyframes svc-spin{to{transform:rotate(360deg)}}
+@keyframes svc-pulse{50%{transform:scale(1.08) rotate(8deg)}}
+
+/* Work hero: a website and a custom app we might build */
+.work-art{position:relative;width:100%;max-width:560px;height:500px;justify-self:end}
+.work-browser{position:absolute;left:0;top:20px;width:78%;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 30px 60px -30px var(--shadow);transform:rotate(-3deg)}
+.work-browser-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.work-dots{display:flex;gap:6px}
+.work-dots i{width:9px;height:9px;border-radius:50%}
+.work-url{flex:1;padding:5px 12px;border-radius:999px;background:var(--bg-3);color:var(--dim);font-size:11px}
+.work-browser-body{padding:24px 22px 26px}
+.wb-line{display:block;height:12px;border-radius:6px;background:var(--bg-3);margin-bottom:12px}
+.wb-line-lg{width:72%;height:18px}
+.wb-line-md{width:52%}
+.wb-btn{display:block;width:96px;height:28px;margin:18px 0 22px;border-radius:999px;background:var(--text);opacity:.85}
+.wb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wb-cards span{height:70px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.work-app{position:absolute;right:0;bottom:40px;width:62%;z-index:2;transform:rotate(2deg)}
+.work-app .am{background:var(--bg-2);box-shadow:0 30px 60px -24px var(--shadow)}
+.work-chip{left:6%;bottom:6px}
+
+@media (max-width:900px){
+  .svc-art,.work-art{margin:48px auto 0;justify-self:auto}
+  .svc-art{max-width:520px}
+  .work-art{height:460px}
+}
+@media (max-width:520px){
+  .svc-art{--r:calc(50cqw - 58px)}
+  .svc-core{width:80px;height:80px}
+  .svc-core svg{width:42px;height:42px}
+  .svc-node .app{padding:5px 10px 5px 5px;gap:7px;border-radius:12px}
+  .svc-node .app-ic{width:28px;height:28px;border-radius:9px}
+  .svc-node .app-name{font-size:12px}
+  .work-art{height:420px}
+  .work-app{width:80%}
+}
+
