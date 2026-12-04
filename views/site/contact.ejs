@@ -22,7 +22,7 @@
         <a class="info acc-blue" href="mailto:<%= company.email %>"><span class="badge"><%- icon("mail", 22, 1.6) %></span><span><span class="mono info-k">EMAIL</span><span class="info-v"><%= company.email %></span></span></a>
       <% } %>
       <% if (company.phone) { %>
-        <a class="info acc-green" href="<%= telHref(company.phone) %>"><span class="badge"><%- icon("phone", 22, 1.6) %></span><span><span class="mono info-k">PHONE</span><span class="info-v"><%= company.phone %></span></span></a>
+        <% if (/\d/.test(company.phone)) { %><a class="info acc-green" href="<%= telHref(company.phone) %>"><% } else { %><div class="info acc-green"><% } %><span class="badge"><%- icon("phone", 22, 1.6) %></span><span><span class="mono info-k">PHONE</span><span class="info-v"><%= company.phone %></span></span><%- /\d/.test(company.phone) ? "</a>" : "</div>" %>
       <% } %>
       <% if (waDigits) { %>
         <a class="info acc-green" href="https://wa.me/<%= waDigits %>" target="_blank" rel="noopener noreferrer"><span class="badge"><%- icon("phone", 22, 1.6) %></span><span><span class="mono info-k">WHATSAPP</span><span class="info-v"><%= company.whatsapp %></span></span></a>

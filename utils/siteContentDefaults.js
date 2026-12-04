@@ -62,9 +62,9 @@ const DEFAULT_SITE_CONTENT = {
 
   company: {
     email: "info@zohostar.com",
-    phone: "",
+    phone: "[Phone number]",
     whatsapp: "",
-    address: "",
+    address: "[Office address]",
   },
 
   siteFooter: {
@@ -452,10 +452,10 @@ const DEFAULT_SITE_CONTENT = {
       linkUrl: "/contact",
     },
     stats: [
-      { value: "", label: "Projects delivered" },
-      { value: "", label: "Years working with Zoho" },
-      { value: "", label: "Businesses supported" },
-      { value: "", label: "Zoho apps configured" },
+      { value: "[XX]+", label: "Projects delivered" },
+      { value: "[X]+", label: "Years working with Zoho" },
+      { value: "[XX]", label: "Businesses supported" },
+      { value: "[XX]", label: "Zoho apps configured" },
     ],
     values: {
       eyebrow: "What we value",
@@ -491,8 +491,13 @@ const DEFAULT_SITE_CONTENT = {
       title: "The people you'll",
       highlight: "work with.",
       description:
-        "Consultants, developers and designers you'll actually talk to.",
-      members: [{ name: "", role: "", photoUrl: "" }],
+        "Add team photos, names and roles here — consultants, developers and designers your clients will actually talk to.",
+      members: [
+        { name: "[Name]", role: "[Founder]", photoUrl: "" },
+        { name: "[Name]", role: "[Zoho consultant]", photoUrl: "" },
+        { name: "[Name]", role: "[Zoho developer]", photoUrl: "" },
+        { name: "[Name]", role: "[Web designer]", photoUrl: "" },
+      ],
     },
     cta: cta(
       "Start with a conversation",

@@ -23,7 +23,7 @@
       <div class="footer-col">
         <p class="f-head">Get in touch</p>
         <% if (company.email) { %><a class="f-link" href="mailto:<%= company.email %>"><%= company.email %></a><% } %>
-        <% if (company.phone) { %><a class="f-link" href="<%= telHref(company.phone) %>"><%= company.phone %></a><% } %>
+        <% if (company.phone && /\d/.test(company.phone)) { %><a class="f-link" href="<%= telHref(company.phone) %>"><%= company.phone %></a><% } else if (company.phone) { %><span class="f-text"><%= company.phone %></span><% } %>
         <% if (company.address) { %><span class="f-text"><%= company.address %></span><% } %>
       </div>
       <% if (socials.length) { %>
@@ -36,7 +36,7 @@
       <% } %>
     </div>
     <div class="footer-bottom">
-      <span>© <%= new Date().getFullYear() %> Zohostar. All rights reserved. · <a class="f-link" href="/privacy">Privacy</a> · <a class="f-link" href="/terms">Terms</a></span>
+      <span>© <%= new Date().getFullYear() %> Zohostar. All rights reserved.</span>
       <% if (footer.bottomNote) { %><span><%= footer.bottomNote %></span><% } %>
     </div>
   </div>

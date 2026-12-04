@@ -11,7 +11,7 @@ const SECTIONS = [
   { key: "workPage", preview: "/work", title: "Work page", help: "Page text. Clients and case studies are edited in “Clients & case studies”; project cards in “Project ideas”." },
   { key: "clients", preview: "/work", title: "Clients & case studies", help: "Shown on the Home and Work pages. Fill in a project title or summary to show a case study for that client on the Work page." },
   { key: "projectIdeas", preview: "/work", title: "Project ideas", help: "Illustrative project cards on the Home page (first three) and the Work page. The category creates the filter buttons." },
-  { key: "aboutPage", preview: "/about", title: "About page", help: "Statistics and team members stay hidden until you fill them in." },
+  { key: "aboutPage", preview: "/about", title: "About page", help: "Replace the [XX] numbers and the [Name] / [Role] team placeholders with real details. Remove a stat or member to hide it; remove all of them to hide that section." },
   { key: "contactPage", preview: "/contact", title: "Contact page & enquiry form", help: "Topics are the options visitors pick on the enquiry form." },
   { key: "zohoApps", preview: "/", title: "Zoho apps list", help: "The scrolling app tiles on the Home page and the app list on the Services page." },
   { key: "siteFooter", preview: "/", title: "Footer & social links", help: "Footer columns and social profiles. Only social platforms with a link are shown." },
