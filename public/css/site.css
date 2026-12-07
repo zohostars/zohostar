@@ -614,3 +614,49 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .cta-contact a{display:inline-flex;align-items:center;gap:8px;color:inherit;opacity:.8;text-decoration:none;transition:opacity .2s ease}
 .cta-contact a:hover{opacity:1}
 
+/* Website chat assistant */
+.zchat{position:fixed;right:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:70;font-size:15px}
+.zchat-fab{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 16px;border:0;border-radius:999px;background:var(--text);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 18px 40px -14px var(--shadow);transition:transform .25s var(--ease)}
+.zchat-fab:hover{transform:translateY(-2px)}
+.zchat-fab-ic{display:grid;place-items:center}
+.zchat-ic-close{display:none}
+.zchat.is-open .zchat-ic-open{display:none}
+.zchat.is-open .zchat-ic-close{display:block}
+.zchat.is-open .zchat-fab{padding:0 16px}
+.zchat.is-open .zchat-fab-label{display:none}
+.zchat-panel{position:absolute;right:0;bottom:70px;display:flex;flex-direction:column;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));border-radius:24px;overflow:hidden;background:var(--bg);color:var(--text);border:1px solid var(--line-2);box-shadow:0 30px 80px -24px var(--shadow);animation:zchat-in .25s var(--ease)}
+.zchat-panel[hidden]{display:none}
+@keyframes zchat-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.zchat-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.zchat-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.zchat-star{width:24px;height:24px}
+.zchat-who{display:flex;flex-direction:column;flex:1;line-height:1.3}
+.zchat-who b{font-weight:600}
+.zchat-who span{color:var(--muted);font-size:11px}
+.zchat-x{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.zchat-x:hover{background:var(--bg-3);color:var(--text)}
+.zchat-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.zchat-msg{display:flex}
+.zchat-user{justify-content:flex-end}
+.zchat-bubble{margin:0;max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.zchat-bot .zchat-bubble{background:var(--bg-2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.zchat-user .zchat-bubble{background:var(--text);color:var(--bg);border-bottom-right-radius:6px}
+.zchat-typing .zchat-bubble{color:var(--muted)}
+.zchat-foot{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.zchat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.zchat-chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--chip);color:var(--text);font:inherit;font-size:14px;text-decoration:none;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.zchat-chip:hover{border-color:var(--text)}
+.zchat-form{display:flex;align-items:flex-end;gap:8px}
+.zchat-input{flex:1;min-width:0;padding:11px 14px;border-radius:16px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:none}
+.zchat-input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.zchat-send{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--text);color:var(--bg);cursor:pointer}
+.zchat-skip{margin-top:8px;padding:4px 2px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.zchat-err{margin:0 0 8px;color:var(--red);font-size:13px}
+@media (max-width:520px){
+  .zchat-fab{height:52px}
+  .zchat-fab-label{display:none}
+  .zchat-fab{padding:0 15px}
+  .zchat-panel{position:fixed;right:10px;left:10px;bottom:76px;width:auto;height:min(560px,calc(100dvh - 96px))}
+}
+@media (prefers-reduced-motion:reduce){.zchat-panel{animation:none}.zchat-fab{transition:none}}
+

@@ -84,12 +84,17 @@ async function sendAdminInvite(email, inviteUrl) {
   });
 }
 
-async function sendContactNotification(email, contact) {
+async function sendContactNotification(email, contact, { via = "form" } = {}) {
   const api = createEmailApi();
+  const fromChat = via === "chat";
   const content = renderBrandedEmail({
-    preheader: "A new enquiry was submitted through the Zohostar website",
-    title: "New contact enquiry",
-    intro: "A visitor has sent a new enquiry through the Zohostar contact form.",
+    preheader: fromChat
+      ? "A visitor left their details in the Zohostar website chat"
+      : "A new enquiry was submitted through the Zohostar website",
+    title: fromChat ? "New website chat" : "New contact enquiry",
+    intro: fromChat
+      ? "A visitor chatted with the Zohostar website assistant and left their details. The full chat is below."
+      : "A visitor has sent a new enquiry through the Zohostar contact form.",
     details: [
       { label: "Name", value: contact.name },
       { label: "Email", value: contact.email },
@@ -107,7 +112,7 @@ async function sendContactNotification(email, contact) {
     sender: sender(),
     to: [{ email }],
     replyTo: { email: contact.email },
-    subject: `New Zohostar enquiry from ${String(contact.name).slice(0, 60)}`,
+    subject: `${fromChat ? "New website chat" : "New Zohostar enquiry"} from ${String(contact.name).slice(0, 60)}`,
     ...content,
   });
 }
