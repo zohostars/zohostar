@@ -660,3 +660,22 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.zchat-panel{animation:none}.zchat-fab{transition:none}}
 
+/* Brand splash on the first page of a visit (public/js/splash.js) */
+.zsplash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);color:var(--text);transition:opacity .55s ease,visibility .55s ease;animation:zsplash-out .5s ease 3.4s forwards}
+.zsplash.is-done{opacity:0;visibility:hidden}
+.zsplash::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%);pointer-events:none}
+.zsplash-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;text-align:center}
+.zsplash-logo{width:min(300px,64vw);height:auto;overflow:visible}
+.zsplash-img{display:block;height:96px;width:auto;animation:zsplash-fade .6s ease .2s both}
+.zsplash-star{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,.05,.25,1) .15s forwards}
+.zsplash-star-2{animation-duration:.7s;animation-delay:1.05s}
+.zsplash-word{animation:zsplash-fade .7s ease .45s both}
+.zsplash-tag{margin:0;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;animation:zsplash-fade .6s ease .8s both}
+.zsplash-bar{position:relative;display:block;width:120px;height:2px;border-radius:2px;overflow:hidden;background:var(--line)}
+.zsplash-bar span{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--green),var(--blue),var(--yellow));transform-origin:left;animation:zsplash-bar 1.5s cubic-bezier(.6,.05,.25,1) .1s both}
+.zsplash-lock,.zsplash-lock body{overflow:hidden}
+@keyframes zsplash-fade{from{opacity:0;transform:translateY(6px)}}
+@keyframes zsplash-bar{from{transform:scaleX(0)}}
+@keyframes zsplash-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.zsplash{display:none}}
+
