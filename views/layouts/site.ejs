@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="zs dark">
+<html lang="en" class="zs light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
     <meta property="og:description" content="<%= meta.description %>">
     <meta property="og:image" content="<%= siteOrigin %>/images/zohostar.png">
     <meta property="og:site_name" content="Zohostar">
-    <meta name="theme-color" content="#0B0B0C">
+    <meta name="theme-color" content="#F5F4F0">
     <title><%= meta.title %></title>
     <% if (meta.robots === "index, follow") { %>
       <link rel="canonical" href="<%= requestUrl %>">
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>">
   </head>
   <body class="<%= typeof bodyClass === 'string' ? bodyClass : '' %>">
+    <%- include("../site/partials/splash.ejs") %>
     <a class="skip-link" href="#main">Skip to content</a>
     <%- include("../site/partials/header.ejs") %>
     <%- include("../site/partials/flash.ejs") %>

@@ -1,6 +1,6 @@
 // Runs in <head> before the page paints so the saved theme never flashes.
 (function () {
-  var theme = "dark";
+  var theme = "light"; // default for first-time visitors on every device
   try {
     var saved = localStorage.getItem("zs-theme") || localStorage.getItem("zohostar-theme");
     if (saved === "light" || saved === "dark") theme = saved;
