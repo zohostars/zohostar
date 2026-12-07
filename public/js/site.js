@@ -22,7 +22,8 @@
       root.classList.remove("dark", "light");
       root.classList.add(next);
       try {
-        localStorage.setItem("zs-theme", next);
+        // Kept for this visit only; every new visit opens in light.
+        sessionStorage.setItem("zs-theme", next);
       } catch (error) {
         /* storage unavailable */
       }

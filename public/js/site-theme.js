@@ -1,9 +1,12 @@
-// Runs in <head> before the page paints so the saved theme never flashes.
+// Runs in <head> before the page paints so the theme never flashes.
+// The site always opens in the light theme, on every device. If a visitor
+// switches to dark, that lasts only for the rest of that visit (tab session).
 (function () {
-  var theme = "light"; // default for first-time visitors on every device
+  var theme = "light";
   try {
-    var saved = localStorage.getItem("zs-theme") || localStorage.getItem("zohostar-theme");
-    if (saved === "light" || saved === "dark") theme = saved;
+    localStorage.removeItem("zs-theme"); // older builds remembered the theme forever
+    var chosen = sessionStorage.getItem("zs-theme");
+    if (chosen === "light" || chosen === "dark") theme = chosen;
   } catch (error) {}
   var root = document.documentElement;
   root.classList.remove("dark", "light");
