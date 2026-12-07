@@ -1,0 +1,25 @@
+<%# Website chat assistant. Behaviour lives in public/js/chat.js. %>
+<%
+  const chatCompany = siteContent.company || {};
+  const chatWa = String(chatCompany.whatsapp || "").replace(/\D/g, "");
+%>
+<div class="zchat" data-chat data-csrf="<%= csrfToken %>"<% if (chatWa.length >= 7) { %> data-whatsapp="<%= chatWa %>"<% } %>>
+  <button class="zchat-fab" type="button" aria-expanded="false" aria-controls="zchat-panel" data-chat-toggle>
+    <span class="zchat-fab-ic" aria-hidden="true">
+      <svg class="zchat-ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+      <svg class="zchat-ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </span>
+    <span class="zchat-fab-label">Chat with us</span>
+  </button>
+  <section class="zchat-panel" id="zchat-panel" role="dialog" aria-label="Chat with Zohostar" hidden>
+    <header class="zchat-head">
+      <span class="zchat-avatar" aria-hidden="true"><%- include("star.ejs", { cls: "zchat-star", gid: "Chat", strokeWidth: 24 }) %></span>
+      <span class="zchat-who"><b>Zohostar</b><span class="mono">Usually replies within a working day</span></span>
+      <button class="zchat-x" type="button" aria-label="Close chat" data-chat-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="zchat-log" data-chat-log aria-live="polite"></div>
+    <div class="zchat-foot" data-chat-foot></div>
+  </section>
+</div>

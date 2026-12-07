@@ -46,6 +46,12 @@ const contactSchema = new mongoose.Schema({
     required: true,
     default: Date.now,
   },
+  // Where the enquiry came from: the contact form or the website chat.
+  source: {
+    type: String,
+    enum: ["form", "chat"],
+    default: undefined,
+  },
   isSeen: {
     type: Boolean,
     default: false,
