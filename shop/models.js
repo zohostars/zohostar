@@ -172,6 +172,8 @@ const requestSchema = new Schema(
   { timestamps: true },
 );
 
+const subscriberSchema = new Schema({ email: text(254, { required: true, unique: true, lowercase: true }) }, { timestamps: true });
+
 const settingSchema = new Schema({ _id: String, values: { type: Schema.Types.Mixed, default: {} } });
 
 module.exports = {
@@ -183,5 +185,6 @@ module.exports = {
   Review: model("ShopReview", reviewSchema, "shop_reviews"),
   Customer: model("ShopCustomer", customerSchema, "shop_customers"),
   Request: model("ShopRequest", requestSchema, "shop_requests"),
+  Subscriber: model("ShopSubscriber", subscriberSchema, "shop_subscribers"),
   Setting: model("ShopSetting", settingSchema, "shop_settings"),
 };

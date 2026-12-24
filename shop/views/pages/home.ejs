@@ -1,33 +1,45 @@
 <% layout('layouts/shop') %>
-<% const photos = products.filter((item) => item.images.length); const half = Math.ceil(photos.length / 2); %>
-<section class="hero wrap">
-  <div class="hero-text">
-    <h1><%= shop.heroTitle %></h1>
-    <p><%= shop.heroText %></p>
-    <p class="hero-actions"><a class="btn big" href="/shop">See all products</a><a class="btn quiet big" href="/custom">Send your own design</a></p>
-  </div>
-  <% if (shop.heroImage) { %>
-    <img class="hero-one" src="<%= img(shop.heroImage, 1200) %>" alt="">
-  <% } else if (photos.length > 5) { %>
-    <div class="reel" data-reel>
-      <% [photos.slice(0, half), photos.slice(half)].forEach((list) => { %>
-        <div class="reel-col"><div class="reel-run"><% [0, 1].forEach((copy) => { list.forEach((product) => { %><a href="/p/<%= product.slug %>"<%- copy ? ' tabindex="-1" aria-hidden="true"' : '' %>><%- include('../partials/photo', { item: product, eager: !copy, hex: '' }) %></a><% }) }) %></div></div>
-      <% }) %>
-      <button class="reel-stop" type="button" data-reel-stop aria-label="Pause moving photos"><span class="when-on"><%- ico('pause', 20) %></span><span class="when-off"><%- ico('play', 20) %></span></button>
+<% const photos = products.filter((item) => item.images.length); %>
+<section class="banner">
+  <div class="wrap banner-in">
+    <div class="hero-text">
+      <% if (shop.heroNote) { %><p class="hand"><%= shop.heroNote %><svg width="96" height="34" viewBox="0 0 96 34" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 27c14 6 26 0 34-6C27 13 31 3 38 9c5-9 14-1 1 12 12 11 34 8 54-2"/></svg></p><% } %>
+      <h1><%= shop.heroTitle %></h1>
+      <p><%= shop.heroText %></p>
+      <p class="hero-actions"><a class="btn big" href="/shop">Shop now</a><a class="btn quiet big" href="/custom">Send your own design</a></p>
     </div>
-  <% } %>
+    <img class="<%= shop.heroImage ? 'hero-one' : 'hero-set' %>" src="<%= shop.heroImage ? img(shop.heroImage, 1200) : '/hero.webp' %>" alt="<%= shop.heroImage ? '' : 'Crocheted heart plant, rose purse and two soft toys' %>" fetchpriority="high">
+  </div>
 </section>
-
-<nav class="wrap cats" aria-label="Categories">
-  <% categories.forEach((item) => { const cover = item.image || (rows.find((row) => String(row.category._id) === String(item._id)) || { items: [] }).items.map((p) => p.images[0] && p.images[0].url).find(Boolean); %>
-    <a href="/c/<%= item.slug %>"><img src="<%= cover ? img(cover, 300) : `/art/${item.art}/${item.tone}.svg` %>" alt="" width="180" height="180" loading="lazy"><%= item.name %></a>
-  <% }) %>
-</nav>
+<ul class="wrap trust">
+  <li><%- ico('gift', 34) %><span>Handmade<br>one by one</span></li>
+  <li><%- ico('palette', 34) %><span>Made in<br>your colour</span></li>
+  <li><%- ico('shield', 34) %><span><%= onlinePayment ? 'Secure online' : 'Cash on' %><br><%= onlinePayment ? 'payment' : 'delivery' %></span></li>
+  <li><%- ico('whatsapp', 34) %><span>Help on<br>WhatsApp</span></li>
+</ul>
 
 <section class="wrap block">
-  <div class="block-head"><h2>Picked for you</h2><a href="/shop">See all</a></div>
+  <h2 class="mid">Shop by category</h2>
+  <nav class="tiles" aria-label="Categories">
+    <% categories.forEach((item) => { const cover = item.image || (rows.find((row) => String(row.category._id) === String(item._id)) || { items: [] }).items.map((p) => p.images[0] && p.images[0].url).find(Boolean); %>
+      <a href="/c/<%= item.slug %>"><img src="<%= cover ? img(cover, 500) : `/art/${item.art}/${item.tone}.svg` %>" alt="" width="498" height="664"><b><%= item.name %></b></a>
+    <% }) %>
+    <a href="/custom" class="tile-own"><span class="hand">Your idea,<br>our hook</span><b>Custom design</b></a>
+  </nav>
+</section>
+
+<section class="wrap block">
+  <h2 class="mid">Featured products</h2>
   <% if (products.length) { %><div class="grid"><% products.forEach((product) => { %><%- include('../partials/card', { product }) %><% }) %></div>
   <% } else { %><p class="empty">New pieces are on the hook. Message us on WhatsApp to order in the meantime.</p><% } %>
+</section>
+
+<section class="why">
+  <div class="why-photos"><img src="/products/crochet-poncho-with-sunburst-patterns.webp" alt="Bright crocheted sunburst squares" loading="lazy" width="498" height="664"><img src="/products/colourful-granny-square-crochet-cardigan.webp" alt="Crocheted granny squares" loading="lazy" width="498" height="664"></div>
+  <div class="why-text"><h2>Why Ishiloops</h2>
+    <ul><li><%- ico('check', 20) %>Every piece is crocheted by hand</li><li><%- ico('check', 20) %>Pick a colour and see it before you order</li><li><%- ico('check', 20) %>Send a picture and we make your design</li><li><%- ico('check', 20) %>Follow your order from hook to doorstep</li></ul>
+    <a class="btn" href="/shop">See all products</a></div>
+  <p class="hand why-note">Crochet more,<br>worry less</p>
 </section>
 
 <% rows.forEach(({ category, items }) => { if (items.length < 3) return; %>
@@ -37,7 +49,12 @@
   </section>
 <% }) %>
 
-<section class="wrap block"><div class="own">
-  <div><h2>Have something else in mind?</h2><p>Send a picture or describe it. We'll tell you if we can crochet it, what it will cost and how long it will take.</p></div>
-  <a class="btn big" href="/custom">Send your design</a>
-</div></section>
+<% if (praise.length) { %><section class="wrap block"><h2 class="mid">What our customers say</h2>
+  <div class="slider" data-slider><div class="track quotes" data-track tabindex="0" role="group" aria-label="Customer reviews"><% praise.forEach((review) => { %><figure><p class="stars" aria-label="<%= review.rating %> out of 5"><%- ico('star', 20).repeat(review.rating) %></p><blockquote><%= review.text %></blockquote><figcaption><%= review.name %>, on <a href="/p/<%= review.product.slug %>"><%= review.product.name %></a></figcaption></figure><% }) %></div>
+  <button class="arrow prev" type="button" aria-label="Scroll back" data-prev hidden><%- ico('left') %></button><button class="arrow next" type="button" aria-label="Scroll forward" data-next hidden><%- ico('right') %></button></div></section><% } %>
+
+<% if (photos.length > 5) { %><div class="reel" data-reel><div class="reel-run"><% [0, 1].forEach((copy) => { photos.forEach((product) => { %><a href="/p/<%= product.slug %>"<%- copy ? ' tabindex="-1" aria-hidden="true"' : '' %>><%- include('../partials/photo', { item: product, hex: '' }) %></a><% }) }) %></div>
+  <button class="reel-stop" type="button" data-reel-stop aria-label="Pause moving photos"><span class="when-on"><%- ico('pause', 20) %></span><span class="when-off"><%- ico('play', 20) %></span></button></div><% } %>
+
+<section class="news"><div class="wrap news-in"><%- ico('mail', 44) %><div><h2>Hear about new pieces first</h2><p>We email only when something new is ready. Write to us any time to stop.</p></div>
+  <form action="/subscribe" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" maxlength="254" required><button>Subscribe</button></form></div></section>

@@ -15,6 +15,10 @@ const PATHS = {
   twitter: '<path d="m5 5 14 14M19 5 5 19"/>',
   whatsapp: '<path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900L4 20Z"/><path d="M9 8.500c-.6 2.800 3.300 6.900 6.400 6.600l.6-1.700-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-.9-2L9 8.500Z" fill="currentColor" stroke="none"/>',
   star: '<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900-4.300-4.100 5.900-.8L12 3.500Z" fill="currentColor"/>',
+  gift: '<rect x="4" y="9.500" width="16" height="11" rx="1.500"/><path d="M3 9.500h18M12 9.500v11M12 9.500C8 9.500 6.500 7.800 6.800 6.200 7.200 4 11 4 12 9.500c1-5.500 4.800-5.500 5.200-3.300.3 1.600-1.200 3.300-5.200 3.300Z"/>',
+  palette: '<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.700 0 2-1.200 1.400-2.300-.7-1.400.2-2.700 1.700-2.700h2.400c1.700 0 3-1.300 3-3.300 0-4.900-3.800-8.700-8.500-8.700Z"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.500" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/>',
+  shield: '<path d="M12 3.500 5 6v5.500c0 4.300 2.800 7.300 7 9 4.200-1.700 7-4.700 7-9V6l-7-2.500Z"/><path d="m9 12 2.200 2.200L15.200 10"/>',
+  mail: '<rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
 };
 module.exports = (name, size = 24) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ""}</svg>`;

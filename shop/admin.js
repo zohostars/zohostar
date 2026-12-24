@@ -3,7 +3,7 @@ const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const { isLoggedIn, isAdmin, verifyCsrfToken } = require("../middleware");
-const { Category, Product, Order, Coupon, Review, Request } = require("./models");
+const { Category, Product, Order, Coupon, Review, Request, Subscriber } = require("./models");
 const { GROUPS, getSettings, cleanSettings, saveSettings } = require("./settings");
 const { MOTIF_NAMES, TONE_NAMES, TONES, artDataUri } = require("./art");
 const PALETTE = require("./palette");
@@ -300,6 +300,11 @@ router.get("/orders.csv", async (req, res) => {
   res.set({ "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="ishiloops-orders.csv"', "Cache-Control": "no-store" });
   res.send(`\ufeff${[head, ...rows].map((row) => row.map(cell).join(",")).join("\r\n")}`);
 });
+router.get("/subscribers.csv", async (req, res) => {
+  const list = await Subscriber.find().sort({ createdAt: -1 }).lean();
+  res.set({ "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="ishiloops-newsletter.csv"', "Cache-Control": "no-store" });
+  res.send(["Email,Joined", ...list.map((item) => `${/^[=+\-@]/.test(item.email) ? "'" : ""}${item.email.replace(/,/g, "")},${item.createdAt.toISOString().slice(0, 10)}`)].join("\r\n"));
+});
 router.get("/orders/:id", async (req, res, next) => {
   const order = await Order.findById(req.params.id).lean();
   return order ? res.render("admin/shop/order", { order, canRefund: razorpay.isConfigured() }) : next();
@@ -365,7 +370,7 @@ router.post("/reviews/:id", guarded(async (req) => {
   const step = !before ? 0 : to === "approved" ? 1 : before.status === "approved" ? -1 : 0;
   if (step) await Product.updateOne({ _id: before.product }, { $inc: { ratingSum: step * before.rating, ratingCount: step } });
 }, `${BASE}/reviews`));
-router.get("/requests", async (req, res) => res.render("admin/shop/requests", { list: await Request.find().sort({ isDone: 1, createdAt: -1 }).limit(200).lean(), small: (url) => cloud.img(url, 300) }));
+router.get("/requests", async (req, res) => res.render("admin/shop/requests", { subscribers: await Subscriber.countDocuments(), list: await Request.find().sort({ isDone: 1, createdAt: -1 }).limit(200).lean(), small: (url) => cloud.img(url, 300) }));
 router.post("/requests/:id", guarded(async (req) => {
   await Request.updateOne({ _id: req.params.id }, { $set: { isDone: req.body.done === "1" } });
 }, `${BASE}/requests`));

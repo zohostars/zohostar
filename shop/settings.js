@@ -17,9 +17,10 @@ const GROUPS = [
   {
     title: "Home page",
     fields: [
-      ["heroTitle", "Main heading", "line", "Flowers that never need water"],
-      ["heroText", "Text under the heading", "text", "Bouquets, cardigans, toys and bags, crocheted by hand and made to be kept."],
-      ["heroImage", "Main photo link (upload one below)", "image", ""],
+      ["heroNote", "Handwritten line above the heading", "line", "Handmade happiness"],
+      ["heroTitle", "Main heading", "line", "Crochet gifts made to be kept"],
+      ["heroText", "Text under the heading", "text", "Bouquets, cardigans, toys and bags, crocheted by hand in the colour you choose."],
+      ["heroImage", "Banner photo link. Empty = the banner made from your products", "image", ""],
       ["logoUrl", "Logo image link (upload one below)", "image", ""],
     ],
   },

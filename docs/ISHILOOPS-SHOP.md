@@ -25,6 +25,10 @@ The server works out every price, checks Razorpay's signature, and fetches the p
 
 Every product has a colour list. When a customer picks a colour, `shop/public/tint.js` changes the matching yarn in the photo on their screen. In the product form you can tap the yarn that should change, test a colour, or add a real photo for a colour, which is then shown instead. The chosen colour is saved with the order.
 
+## Home page
+
+The banner text and photo are in **Shop settings**. Products ticked for the home page appear under Featured products. "What our customers say" appears by itself once you publish a review from a delivered order. Newsletter emails can be downloaded from **Requests**; the shop only collects them.
+
 ## Run locally
 
 Set `DOMAIN=http://localhost:3000`, `SHOP_DOMAIN=http://ishiloops.localhost:3000` and `NODE_ENV=development`, then open `http://ishiloops.localhost:3000`. Without a Brevo key, sign-in codes are printed in the terminal.

@@ -3,7 +3,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const { rateLimit } = require("express-rate-limit");
 const { verifyCsrfToken } = require("../middleware");
-const { Category, Product, Order, Review, Customer, Request } = require("./models");
+const { Category, Product, Order, Review, Customer, Request, Subscriber } = require("./models");
 const { MAX_QTY, makeLine, addLine, lineKey, findCoupon, priceCart } = require("./cart");
 const orders = require("./orders");
 const razorpay = require("./razorpay");
@@ -34,8 +34,9 @@ router.get("/", async (req, res) => {
   let products = await Product.find({ isActive: true, featured: true, category: { $in: active } }).sort({ position: 1, _id: 1 }).limit(24).lean();
   if (!products.length) products = await Product.find({ isActive: true, category: { $in: active } }).sort({ createdAt: -1 }).limit(20).lean();
   const rows = await Promise.all(res.locals.categories.map(async (category) => ({ category, items: await Product.find({ isActive: true, category: category._id }).sort({ position: 1, _id: 1 }).limit(12).lean() })));
+  const praise = await Review.find({ status: "approved", rating: { $gte: 1 }, text: { $ne: "" } }).sort({ createdAt: -1 }).limit(10).populate("product", "name slug").lean();
   res.render("pages/home", {
-    products, rows,
+    products, rows, praise: praise.filter((review) => review.product),
     structured: { "@context": "https://schema.org", "@type": "Store", name: "Ishiloops", url: shopOrigin(), telephone: `+${res.locals.shop.whatsapp}`, email: res.locals.shop.email },
   });
 });
@@ -505,6 +506,16 @@ router.post("/custom/upload", limit(12, 60, "Too many pictures. Try again later,
   } catch {
     res.status(502).json({ error: "The picture couldn't be uploaded. Try again." });
   }
+});
+
+router.post("/subscribe", formLimiter, async (req, res) => {
+  const email = valid.email(req.body.email);
+  if (!email) req.flash("problem", "Enter a valid email address.");
+  else {
+    if (!req.body.website) await Subscriber.updateOne({ email }, { $setOnInsert: { email } }, { upsert: true });
+    req.flash("notice", "You're on the list. We'll email you when new pieces are ready.");
+  }
+  res.redirect("/");
 });
 
 const POLICIES = { delivery: ["Delivery policy", "shippingPolicy"], returns: ["Returns and refunds", "returnsPolicy"], privacy: ["Privacy policy", "privacyPolicy"], terms: ["Terms of use", "termsPolicy"] };
