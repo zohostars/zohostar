@@ -1,0 +1,43 @@
+<% layout('layouts/shop') %>
+<% const photos = products.filter((item) => item.images.length); const half = Math.ceil(photos.length / 2); %>
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1><%= shop.heroTitle %></h1>
+    <p><%= shop.heroText %></p>
+    <p class="hero-actions"><a class="btn big" href="/shop">See all products</a><a class="btn quiet big" href="/custom">Send your own design</a></p>
+  </div>
+  <% if (shop.heroImage) { %>
+    <img class="hero-one" src="<%= img(shop.heroImage, 1200) %>" alt="">
+  <% } else if (photos.length > 5) { %>
+    <div class="reel" data-reel>
+      <% [photos.slice(0, half), photos.slice(half)].forEach((list) => { %>
+        <div class="reel-col"><div class="reel-run"><% [0, 1].forEach((copy) => { list.forEach((product) => { %><a href="/p/<%= product.slug %>"<%- copy ? ' tabindex="-1" aria-hidden="true"' : '' %>><%- include('../partials/photo', { item: product, eager: !copy, hex: '' }) %></a><% }) }) %></div></div>
+      <% }) %>
+      <button class="reel-stop" type="button" data-reel-stop aria-label="Pause moving photos"><span class="when-on"><%- ico('pause', 20) %></span><span class="when-off"><%- ico('play', 20) %></span></button>
+    </div>
+  <% } %>
+</section>
+
+<nav class="wrap cats" aria-label="Categories">
+  <% categories.forEach((item) => { const cover = item.image || (rows.find((row) => String(row.category._id) === String(item._id)) || { items: [] }).items.map((p) => p.images[0] && p.images[0].url).find(Boolean); %>
+    <a href="/c/<%= item.slug %>"><img src="<%= cover ? img(cover, 300) : `/art/${item.art}/${item.tone}.svg` %>" alt="" width="180" height="180" loading="lazy"><%= item.name %></a>
+  <% }) %>
+</nav>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Picked for you</h2><a href="/shop">See all</a></div>
+  <% if (products.length) { %><div class="grid"><% products.forEach((product) => { %><%- include('../partials/card', { product }) %><% }) %></div>
+  <% } else { %><p class="empty">New pieces are on the hook. Message us on WhatsApp to order in the meantime.</p><% } %>
+</section>
+
+<% rows.forEach(({ category, items }) => { if (items.length < 3) return; %>
+  <section class="wrap block">
+    <div class="block-head"><h2><%= category.name %></h2><a href="/c/<%= category.slug %>">See all <%= category.name.toLowerCase() %></a></div>
+    <%- include('../partials/slider', { items, label: category.name }) %>
+  </section>
+<% }) %>
+
+<section class="wrap block"><div class="own">
+  <div><h2>Have something else in mind?</h2><p>Send a picture or describe it. We'll tell you if we can crochet it, what it will cost and how long it will take.</p></div>
+  <a class="btn big" href="/custom">Send your design</a>
+</div></section>

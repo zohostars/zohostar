@@ -1,0 +1,20 @@
+<header class="top" data-top>
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Ishiloops home"><img src="<%= shop.logoUrl ? img(shop.logoUrl, 400) : '/logo.png' %>" alt="Ishiloops" width="648" height="513"></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <form class="menu-search" action="/shop" role="search"><input type="search" name="q" value="<%= query %>" placeholder="Search tulips, totes, pandas" aria-label="Search products"><button aria-label="Search"><%- ico('search', 20) %></button></form>
+      <% categories.forEach((item) => { const on = path === '/c/' + item.slug; %><a href="/c/<%= item.slug %>"<%- on ? ' aria-current="page"' : '' %>><%= item.name %></a><% }) %>
+      <a href="/custom"<%- path === '/custom' ? ' aria-current="page"' : '' %>>Custom design</a>
+      <span class="menu-more"><a href="/track">Track your order</a><a href="/contact">Contact us</a><a href="/feedback">We'd love your thoughts</a></span>
+    </nav>
+    <div class="tools">
+      <form class="search" action="/shop" role="search"><input type="search" name="q" value="<%= query %>" placeholder="Search" aria-label="Search products"><button aria-label="Search"><%- ico('search', 20) %></button></form>
+      <a class="tool" href="/account" aria-label="<%= customer ? 'Your account' : 'Sign in' %>"><%- ico('user') %></a>
+      <a class="tool tool-wish" href="/wishlist" aria-label="Wishlist"><%- ico('heart') %></a>
+      <a class="tool" href="/bag" aria-label="Bag"><%- ico('bag') %><b class="count" data-count<%- bagCount ? '' : ' hidden' %>><%= bagCount %></b></a>
+      <button class="tool burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-burger><%- ico('menu', 28) %></button>
+    </div>
+  </div>
+  <span class="yarn" data-yarn></span>
+</header>
+<p class="strip">If you want to create your own design, click on <a href="/custom">Customize Design</a> and upload your design.</p>

@@ -1,0 +1,16 @@
+<% layout('layouts/shop') %>
+<section class="wrap block"><h1>Your bag</h1>
+<% if (!bag.lines.length) { %><div class="empty"><p>Your bag is empty.</p><p><a class="btn" href="/shop">See all products</a></p></div>
+<% } else { %><div class="two">
+  <ul class="lines-list"><% bag.lines.forEach((line) => { %><li>
+    <% if (line.missing) { %><span class="line-photo"></span><div><p class="bad-text"><%= line.problem %></p></div>
+    <% } else { %><a class="line-photo" href="/p/<%= line.product.slug %>"><%- include('../partials/photo', { item: { ...line.product, images: line.image ? [{ url: line.image }] : [] }, hex: line.hex }) %></a>
+    <div><h2><a href="/p/<%= line.product.slug %>"><%= line.product.name %></a></h2><p class="hint"><%= [line.product.colours.length && `Colour: ${line.colour || 'as in photo'}`, line.size && `Size: ${line.size}`].filter(Boolean).join(', ') %></p><p class="price"><strong><%= rs(line.product.price) %></strong></p><% if (line.problem) { %><p class="bad-text"><%= line.problem %></p><% } %></div><% } %>
+    <div class="line-tools"><% if (!line.missing) { %><form action="/bag/update" method="post" data-auto><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="key" value="<%= line.key %>"><label class="qty">Quantity <select name="qty"><% for (let n = 1; n <= maxQty; n += 1) { %><option<%= n === line.qty ? ' selected' : '' %>><%= n %></option><% } %></select></label><button class="btn quiet">Update</button></form><% } %>
+    <form action="/bag/update" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="key" value="<%= line.key %>"><button class="link" name="qty" value="0">Remove</button></form></div>
+  </li><% }) %></ul>
+  <aside class="panel"><h2>Summary</h2><%- include('../partials/coupon', { back: 'bag' }) %><%- include('../partials/sums', { bag: { ...bag, couponCode: bag.coupon && bag.coupon.code } }) %>
+    <% if (bag.toFree > 0) { %><p class="hint">Add <%= rs(bag.toFree) %> more for free delivery.</p><% } %>
+    <% if (bag.hasProblem) { %><p class="bad-text">Fix the marked items to continue.</p><% } else { %><a class="btn big full" href="/checkout">Go to checkout</a><% } %>
+    <a class="link" href="/shop">Keep shopping</a></aside>
+</div><% } %></section>

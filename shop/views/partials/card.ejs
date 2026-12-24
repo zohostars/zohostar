@@ -1,0 +1,23 @@
+<% const save = off(product); const gone = product.stock === 0; const dots = product.colours.slice(0, 5); %>
+<article class="card" data-card>
+  <a class="card-photo" href="/p/<%= product.slug %>" tabindex="-1" aria-hidden="true"><%- include('photo', { item: product, alt: '', hex: '' }) %></a>
+  <span class="tags"><% if (gone) { %><b class="tag gone">Sold out</b><% } else { %><% if (product.clearance) { %><b class="tag clear">Clearance</b><% } %><% if (save) { %><b class="tag off">-<%= save %>%</b><% } %><% } %></span>
+  <button class="wish<%= wishlist.includes(String(product._id)) ? ' on' : '' %>" type="button" data-wish="<%= product._id %>" aria-pressed="<%= wishlist.includes(String(product._id)) %>" aria-label="Save <%= product.name %>"><%- ico('heart', 20) %></button>
+  <div class="card-body">
+    <h3><a href="/p/<%= product.slug %>"><%= product.name %></a></h3>
+    <p class="price"><strong><%= rs(product.price) %></strong><% if (save) { %> <s><%= rs(product.mrp) %></s><% } %></p>
+    <% if (dots.length) { %>
+      <div class="dots" role="group" aria-label="Colour of <%= product.name %>">
+        <button class="dot photo-dot" type="button" aria-pressed="true" aria-label="Colour in photo" data-dot="" data-hex="" title="Colour in photo"></button>
+        <% dots.forEach((colour) => { %><button class="dot" type="button" aria-pressed="false" aria-label="<%= colour.name %>" title="<%= colour.name %>" data-dot="<%= colour.name %>" data-hex="<%= colour.hex %>" data-image="<%= colour.image ? img(colour.image, 600) : '' %>"></button><% }) %>
+        <a class="more" href="/p/<%= product.slug %>" aria-label="More colours for <%= product.name %>">+<%= product.colours.length - dots.length + (product.customColour ? 1 : 0) %></a>
+      </div>
+    <% } %>
+    <form action="/bag/add" method="post" data-add>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= product._id %>"><input type="hidden" name="card" value="1"><input type="hidden" name="colour" value="" data-colour>
+      <% if (gone) { %><a class="btn quiet" href="/p/<%= product.slug %>">See details</a><% } else { %>
+        <button class="btn" name="buy" value="1">Buy Now</button><button class="btn quiet square" aria-label="Add <%= product.name %> to bag"><%- ico('bag', 20) %></button>
+      <% } %>
+    </form>
+  </div>
+</article>

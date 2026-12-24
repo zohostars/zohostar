@@ -1,0 +1,2 @@
+<form class="coupon" action="/bag/coupon" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="back" value="<%= back %>">
+<% if (bag.coupon) { %><p><strong><%= bag.coupon.code %></strong> applied</p><button class="link" name="remove" value="1">Remove</button><% } else { %><label>Coupon code <input name="code" maxlength="20" autocomplete="off" required></label><button class="btn quiet">Apply</button><% } %></form>

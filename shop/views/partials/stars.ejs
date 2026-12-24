@@ -1,0 +1,1 @@
+<fieldset class="rate"><legend>Rating</legend><% for (let n = 5; n >= 1; n -= 1) { %><label title="<%= n %> out of 5"><input type="radio" name="rating" value="<%= n %>"><span class="sr"><%= n %> out of 5</span><%- ico('star', 28) %></label><% } %></fieldset>

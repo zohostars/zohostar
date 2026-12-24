@@ -1,0 +1,2 @@
+<% layout('layouts/shop') %>
+<section class="wrap block"><h1>Your wishlist</h1><% if (products.length) { %><div class="grid"><% products.forEach((product) => { %><%- include('../partials/card', { product }) %><% }) %></div><% } else { %><div class="empty"><p>Tap the heart on a piece to keep it here.</p><p><a class="btn" href="/shop">See all products</a></p></div><% } %></section>

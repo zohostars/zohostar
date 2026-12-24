@@ -1,0 +1,20 @@
+<% layout('layouts/shop') %>
+<section class="wrap block">
+  <div class="list-head">
+    <h1><%= category ? category.name : filters.q ? `Results for “${filters.q}”` : 'All products' %></h1>
+    <p><%= category ? category.blurb : `${total} ${total === 1 ? 'piece' : 'pieces'}` %></p>
+  </div>
+  <form class="filters" method="get" data-filters>
+    <% if (filters.q) { %><input type="hidden" name="q" value="<%= filters.q %>"><% } %>
+    <label>Sort <select name="sort"><option value="">Our picks</option><% Object.entries(sorts).forEach(([key, [label]]) => { %><option value="<%= key %>"<%= filters.sort === key ? ' selected' : '' %>><%= label %></option><% }) %></select></label>
+    <span class="range"><label>From ₹ <input name="min" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="<%= filters.min %>"></label><label>to ₹ <input name="max" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="<%= filters.max %>"></label></span>
+    <label class="tick"><input type="checkbox" name="stock" value="1"<%= filters.stock ? ' checked' : '' %>> Available now</label>
+    <label class="tick"><input type="checkbox" name="clearance" value="1"<%= filters.clearance ? ' checked' : '' %>> Clearance</label>
+    <button class="btn quiet">Apply</button>
+    <% if (filters.sort || filters.min || filters.max || filters.stock || filters.clearance) { %><a href="<%= path %><%= filters.q ? '?q=' + encodeURIComponent(filters.q) : '' %>">Clear filters</a><% } %>
+  </form>
+  <% if (products.length) { %>
+    <div class="grid" data-grid><% products.forEach((product) => { %><%- include('../partials/card', { product }) %><% }) %></div>
+    <% if (pages > 1) { %><nav class="pages" aria-label="Pages" data-pages><% if (page > 1) { %><a class="btn quiet" href="<%= link({ page: page - 1 }) %>">Previous</a><% } %><span>Page <%= page %> of <%= pages %></span><% if (page < pages) { %><a class="btn quiet" rel="next" href="<%= link({ page: page + 1 }) %>" data-next-page>Show more</a><% } %></nav><% } %>
+  <% } else { %><div class="empty"><p>Nothing matches this yet. Try a shorter word, or send us a picture and we'll make it.</p><p><a class="btn" href="/shop">See all products</a> <a class="btn quiet" href="/custom">Send your design</a></p></div><% } %>
+</section>

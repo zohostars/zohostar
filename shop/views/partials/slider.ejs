@@ -1,0 +1,5 @@
+<div class="slider" data-slider>
+  <div class="track" data-track tabindex="0" role="group" aria-label="<%= label %>"><% items.forEach((product) => { %><%- include('card', { product }) %><% }) %></div>
+  <button class="arrow prev" type="button" aria-label="Scroll back" data-prev hidden><%- ico('left') %></button>
+  <button class="arrow next" type="button" aria-label="Scroll forward" data-next><%- ico('right') %></button>
+</div>

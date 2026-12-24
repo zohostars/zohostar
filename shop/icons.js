@@ -1,0 +1,20 @@
+const PATHS = {
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  heart: '<path d="M12 20.3C5.6 15.7 3 12.400 3 8.800A4.700 4.700 0 0 1 12 6.900a4.700 4.700 0 0 1 9 1.900c0 3.600-2.600 6.900-9 11.500Z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>',
+  bag: '<path d="M5 8.500h14l1 12H4l1-12Z"/><path d="M8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  left: '<path d="m14.500 5-7 7 7 7"/>',
+  right: '<path d="m9.500 5 7 7-7 7"/>',
+  up: '<path d="m5 14.500 7-7 7 7"/>',
+  pause: '<path d="M9 6v12M15 6v12"/>',
+  play: '<path d="M8 5.500v13l10.500-6.500Z"/>',
+  facebook: '<path d="M14 8.500h2.500V5H14c-2.500 0-4 1.600-4 4v2H7.500v3.500H10V21h3.500v-6.500h2.700l.6-3.500h-3.300V9.300c0-.5.2-.8.500-.8Z" fill="currentColor" stroke="none"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.600" cy="7.400" r=".9" fill="currentColor"/>',
+  twitter: '<path d="m5 5 14 14M19 5 5 19"/>',
+  whatsapp: '<path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900L4 20Z"/><path d="M9 8.500c-.6 2.800 3.300 6.900 6.400 6.600l.6-1.700-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-.9-2L9 8.500Z" fill="currentColor" stroke="none"/>',
+  star: '<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900-4.300-4.100 5.900-.8L12 3.500Z" fill="currentColor"/>',
+  check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+};
+module.exports = (name, size = 24) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ""}</svg>`;

@@ -1,0 +1,2 @@
+<% layout('layouts/shop') %>
+<section class="wrap block narrow"><h1>Track your order</h1><form class="panel" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><%- include('../partials/field', { name: 'number', label: 'Order number, for example IL261224ABCDE', form, errors: {}, extra: 'maxlength="20" required' }) %><%- include('../partials/field', { name: 'contact', label: 'Email or mobile number used for the order', form, errors: {}, extra: 'maxlength="254" required' }) %><button class="btn big full">Find my order</button></form></section>

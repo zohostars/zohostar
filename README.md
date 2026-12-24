@@ -40,3 +40,7 @@ The initial administrator setup is available only when this flag is enabled and 
 Set the public contact details and notification recipient to monitored business addresses, and add confirmed phone, address and social details if needed. Review the privacy and terms pages against the actual business and applicable legal requirements before publishing.
 
 Zoho is a third-party product brand. The site describes Zohostar as an independent business and does not claim Zoho partnership, certification or endorsement.
+
+## Ishiloops shop
+
+The same app also runs the Ishiloops shop at `ishiloops.zohostar.com`. Its code is in `shop/`, and it is managed from `/admin/shop`. Setup steps are in [docs/ISHILOOPS-SHOP.md](docs/ISHILOOPS-SHOP.md).

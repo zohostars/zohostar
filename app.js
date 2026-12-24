@@ -31,6 +31,9 @@ const optimizeImageUrl = require("./utils/optimizeImageUrl.js");
 const { icon, accent, splitList, splitLines, initials } = require("./utils/icons.js");
 const { DEFAULT_SITE_CONTENT } = require("./utils/siteContentDefaults.js");
 const packageInfo = require("./package.json");
+const { isShopHost } = require("./shop/host");
+const { createShopApp } = require("./shop");
+const shopAdminRouter = require("./shop/admin");
 
 const dbUrl = process.env.ATLASDB_URL || process.env.ATLUSDB_URL;
 const sessionSecret = process.env.SECRET;
@@ -62,6 +65,24 @@ Object.assign(app.locals, {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  collectionName: "zohostar_sessions",
+  crypto: {
+    secret: sessionEncryptionSecret,
+  },
+  touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+  console.error("Mongo session store error:", err);
+});
+
+// ishiloops.<domain> is a separate shop with its own pages, cookies and security rules.
+const shopApp = createShopApp({ store });
+app.use((req, res, next) => (isShopHost(req.hostname) ? shopApp(req, res, next) : next()));
+
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -81,19 +102,8 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use("/", sitemapRouter);
 app.use(express.static(path.join(__dirname, "/public")));
-
-const store = MongoStore.create({
-  mongoUrl: dbUrl,
-  collectionName: "zohostar_sessions",
-  crypto: {
-    secret: sessionEncryptionSecret,
-  },
-  touchAfter: 24 * 3600,
-});
-
-store.on("error", (err) => {
-  console.error("Mongo session store error:", err);
-});
+app.use("/products", express.static(path.join(__dirname, "shop/public/products"))); // shop photos in the admin area
+app.get("/shop-assets/tint.js", (req, res) => res.sendFile(path.join(__dirname, "shop/public/tint.js")));
 
 const sessionOptions = {
   store,
@@ -153,6 +163,7 @@ app.use((req, res, next) => {
 app.use("/", authRouter);
 app.use("/", homeRouter);
 app.use("/", othersRouter);
+app.use("/admin/shop", shopAdminRouter);
 app.use("/admin", adminRouter);
 
 app.all(/.*/, (req, res, next) => {

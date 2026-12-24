@@ -1,0 +1,19 @@
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img src="/logo.png" alt="Ishiloops" width="648" height="513" loading="lazy">
+      <p>Handmade crochet flowers, cardigans, toys and bags.</p>
+    </div>
+    <nav aria-label="Shop"><h2>Shop</h2><a href="/shop">All products</a><% categories.forEach((item) => { %><a href="/c/<%= item.slug %>"><%= item.name %></a><% }) %><a href="/custom">Custom design</a></nav>
+    <nav aria-label="Help"><h2>Help</h2><a href="/track">Track your order</a><a href="/policy/delivery">Delivery policy</a><a href="/policy/returns">Returns and refunds</a><a href="/policy/privacy">Privacy policy</a><a href="/policy/terms">Terms of use</a><a href="/feedback">We'd love your thoughts</a></nav>
+    <div><h2>Reach us</h2><% if (shop.phone) { %><a href="tel:+91<%= shop.phone.replace(/\D/g, '') %>"><%= shop.phone %></a><% } %><a href="mailto:<%= shop.email %>"><%= shop.email %></a><p class="lines"><%= shop.address %></p></div>
+  </div>
+  <p class="wrap foot-end">© <%= new Date().getFullYear() %> Ishiloops</p>
+</footer>
+<div class="social" aria-label="Social links">
+  <% if (shop.facebook) { %><a href="<%= shop.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><%- ico('facebook') %></a><% } %>
+  <% if (shop.instagram) { %><a href="<%= shop.instagram %>" target="_blank" rel="noopener" aria-label="Instagram"><%- ico('instagram') %></a><% } %>
+  <% if (shop.twitter) { %><a href="<%= shop.twitter %>" target="_blank" rel="noopener" aria-label="Twitter"><%- ico('twitter') %></a><% } %>
+  <% if (shop.whatsapp) { %><a class="wa" href="https://wa.me/<%= shop.whatsapp %>" target="_blank" rel="noopener" aria-label="WhatsApp"><%- ico('whatsapp') %></a><% } %>
+</div>
+<button class="to-top" type="button" aria-label="Back to top" data-to-top hidden><%- ico('up') %></button>

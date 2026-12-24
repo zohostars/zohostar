@@ -1,0 +1,14 @@
+<% layout('layouts/shop') %>
+<section class="wrap block narrow"><h1>Send your own design</h1>
+<% if (sent) { %><div class="panel"><p><strong>We have your request.</strong> We'll contact you on the number you gave with a price and making time.</p><p><a class="btn" href="/shop">See all products</a></p></div><% } else { %>
+<p>Tell us what you'd like us to crochet. We reply with a price before anything is made.</p>
+<form class="panel fields" method="post" data-upload-form><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<%- include('../partials/field', { name: 'name', label: 'Your name', form, errors, extra: 'autocomplete="name" maxlength="80" required' }) %>
+<%- include('../partials/field', { name: 'phone', label: 'Mobile number', form, errors, extra: 'type="tel" autocomplete="tel-national" maxlength="15" required' }) %>
+<%- include('../partials/field', { name: 'email', label: 'Email (optional)', form, errors, extra: 'type="email" autocomplete="email" maxlength="254"', wide: true }) %>
+<label class="field"><span>What is it?</span><select name="item"><% [...categories.map((item) => item.name), 'Something else'].forEach((item) => { %><option<%= form.item === item ? ' selected' : '' %>><%= item %></option><% }) %></select></label>
+<%- include('../partials/field', { name: 'budget', label: 'Budget in ₹ (optional)', form, errors, extra: 'inputmode="numeric" maxlength="40"' }) %>
+<%- include('../partials/field', { name: 'message', label: 'Describe it: size, colours, who it is for', form, errors, extra: 'maxlength="3000" required', area: true, wide: true }) %>
+<%- include('../partials/field', { name: 'neededBy', label: 'Needed by (optional)', form, errors, extra: 'type="date"' }) %>
+<% if (canUpload) { %><div class="field wide"><span>Pictures of your design (up to 4)</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple data-files aria-label="Pictures of your design"><input type="hidden" name="images" data-images><div class="previews" data-previews></div><em class="err" role="alert" data-upload-error></em></div><% } else { %><p class="wide hint">Have a picture? <a href="https://wa.me/<%= shop.whatsapp %>">Send it on WhatsApp</a> after you send this form.</p><% } %>
+<button class="btn big wide">Send request</button></form><% } %></section>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <% if (noindex) { %><meta name="robots" content="noindex"><% } else { %><link rel="canonical" href="<%= url %>"><% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ishiloops">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:url" content="<%= url %>">
+  <meta property="og:image" content="<%= image ? (image.startsWith('/') ? origin + image : image) : origin + '/icon.png' %>">
+  <meta name="theme-color" content="#ffe4e6">
+  <meta name="csrf" content="<%= csrfToken %>">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preload" href="/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shop.css?v=<%= assetVersion %>">
+  <% if (structured) { %><script type="application/ld+json"><%- json(structured) %></script><% } %>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <%- include('../partials/header') %>
+  <main id="main">
+    <% if (notice) { %><p class="flash ok" role="status"><%= notice %></p><% } %>
+    <% if (problem) { %><p class="flash bad" role="alert"><%= problem %></p><% } %>
+    <%- body %>
+  </main>
+  <%- include('../partials/footer') %>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/tint.js?v=<%= assetVersion %>" defer></script>
+  <script src="/shop.js?v=<%= assetVersion %>" defer></script>
+  <% if (pageScript) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script src="/<%= pageScript %>?v=<%= assetVersion %>" defer></script><% } %>
+</body>
+</html>

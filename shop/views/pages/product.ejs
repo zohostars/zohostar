@@ -1,0 +1,52 @@
+<% layout('layouts/shop') %>
+<% const save = off(product); const gone = product.stock === 0; const pics = product.images.length ? product.images : [null]; %>
+<div class="wrap product" data-card>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/c/<%= category.slug %>"><%= category.name %></a></nav>
+  <div class="gallery">
+    <div class="stage">
+      <%- include('../partials/photo', { item: product, eager: true, hex: '' }) %>
+      <span class="tags"><% if (product.clearance) { %><b class="tag clear">Clearance</b><% } %><% if (save) { %><b class="tag off">-<%= save %>%</b><% } %></span>
+    </div>
+    <% if (pics.length > 1) { %><div class="thumbs"><% pics.forEach((pic, index) => { %><button type="button" data-thumb="<%= img(pic.url, 1200) %>" aria-label="Photo <%= index + 1 %>" aria-pressed="<%= index === 0 %>"><img src="<%= img(pic.url, 200) %>" alt=""></button><% }) %></div><% } %>
+  </div>
+  <div class="info">
+    <h1><%= product.name %></h1>
+    <% if (product.ratingCount) { %><p class="rating"><a href="#reviews"><%- ico('star', 18) %> <%= rating.toFixed(1) %> from <%= product.ratingCount %> <%= product.ratingCount === 1 ? 'review' : 'reviews' %></a></p><% } %>
+    <p class="price big"><strong><%= rs(product.price) %></strong><% if (save) { %> <s><%= rs(product.mrp) %></s> <span>You save <%= rs(product.mrp - product.price) %></span><% } %></p>
+    <p class="lines"><%= product.description %></p>
+    <form action="/bag/add" method="post" data-add>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= product._id %>">
+      <% if (product.colours.length) { %>
+        <fieldset class="colours"><legend>Colour: <strong data-colour-name>As in photo</strong></legend>
+          <span class="near" aria-hidden="true"><img alt="" data-near></span>
+          <label class="swatch photo-dot" title="As in photo"><input type="radio" name="colour" value="" checked data-hex=""><span>As in photo</span></label>
+          <% product.colours.forEach((colour) => { %><label class="swatch" title="<%= colour.name %>" data-swatch="<%= colour.hex %>"><input type="radio" name="colour" value="<%= colour.name %>" data-hex="<%= colour.hex %>" data-image="<%= colour.image ? img(colour.image, 1200) : '' %>"><span><%= colour.name %></span></label><% }) %>
+          <% if (product.customColour) { %><label class="swatch own-colour" title="Your own colour"><input type="radio" name="colour" value="Custom #e58fb0" data-hex="#e58fb0" data-own><span>Your own colour</span></label><label class="own-pick"><input type="color" value="#e58fb0" data-picker>Your own colour</label><% } %>
+        </fieldset>
+        <p class="hint">The photo changes to show your colour. Real yarn may look slightly different, and small details stay as they are.</p>
+      <% } %>
+      <% if (product.sizes.length) { %><fieldset class="sizes"><legend>Size</legend><% product.sizes.forEach((size) => { %><label><input type="radio" name="size" value="<%= size %>" required><span><%= size %></span></label><% }) %></fieldset><% } %>
+      <% if (gone) { %><p class="flash bad">Sold out right now. <a href="https://wa.me/<%= shop.whatsapp %>">Ask us on WhatsApp</a> when it will be back.</p>
+      <% } else { %>
+        <% if (product.stock !== null && product.stock <= 5) { %><p class="low">Only <%= product.stock %> left</p><% } %>
+        <div class="buy"><label class="qty">Quantity <select name="qty"><% for (let n = 1; n <= Math.min(10, product.stock === null ? 10 : product.stock); n += 1) { %><option><%= n %></option><% } %></select></label>
+        <button class="btn big" name="buy" value="1">Buy Now</button><button class="btn quiet big">Add to bag</button></div>
+      <% } %>
+    </form>
+    <div class="info-links"><button type="button" class="link" data-wish="<%= product._id %>" aria-pressed="<%= wishlist.includes(String(product._id)) %>"><%- ico('heart', 20) %> <span data-wish-text><%= wishlist.includes(String(product._id)) ? 'Saved to wishlist' : 'Save to wishlist' %></span></button>
+    <a class="link" href="https://wa.me/<%= shop.whatsapp %>?text=<%= encodeURIComponent(`Hi, I have a question about ${product.name}: ${origin}/p/${product.slug}`) %>" target="_blank" rel="noopener"><%- ico('whatsapp', 20) %> Ask about this</a>
+    <button type="button" class="link" data-share hidden>Share</button></div>
+    <dl class="facts">
+      <% product.details.forEach((item) => { %><div><dt><%= item.label %></dt><dd><%= item.value %></dd></div><% }) %>
+      <% if (product.stock === null) { %><div><dt>Availability</dt><dd>Made to order</dd></div><% } %>
+      <% if (shop.dispatchText) { %><div><dt>Delivery time</dt><dd><%= shop.dispatchText %></dd></div><% } %>
+      <div><dt>Payment</dt><dd><%= [onlinePayment && 'UPI, cards and net banking', shop.codEnabled && 'cash on delivery'].filter(Boolean).join(', or ') || 'Message us to order' %></dd></div>
+      <div><dt>Returns</dt><dd><a href="/policy/returns">Read the returns policy</a></dd></div>
+    </dl>
+  </div>
+</div>
+<section class="wrap block" id="reviews"><h2>Reviews</h2>
+  <% if (reviews.length) { %><div class="reviews"><% reviews.forEach((review) => { %><article><p class="stars" aria-label="<%= review.rating %> out of 5"><%- ico('star', 18).repeat(review.rating) %></p><% if (review.text) { %><p class="lines"><%= review.text %></p><% } %><p class="hint"><%= review.name %>, <%= date(review.createdAt) %></p></article><% }) %></div>
+  <% } else { %><p class="hint">No reviews yet. Customers can review a piece once it has been delivered.</p><% } %>
+</section>
+<% if (related.length) { %><section class="wrap block"><h2>More <%= category.name.toLowerCase() %></h2><%- include('../partials/slider', { items: related, label: 'More ' + category.name }) %></section><% } %>

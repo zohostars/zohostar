@@ -1,0 +1,284 @@
+{
+ "black-and-white-granny-square-cardigan": {
+  "base": "#222026",
+  "dark": true
+ },
+ "pink-rosebud-cardigan": {
+  "base": "#bd888d",
+  "tol": 26
+ },
+ "cream-cardigan-with-red-hearts": {
+  "base": "#a40915",
+  "tol": 22
+ },
+ "colourful-flower-cardigan": {
+  "base": "#dd4852",
+  "tol": 24
+ },
+ "romantic-heart-patch-cardigan": {
+  "base": "#631b20",
+  "tol": 18,
+  "box": [
+   0,
+   0,
+   1,
+   0.77
+  ]
+ },
+ "crochet-daisy-flower-cardigan": {
+  "base": "#2d4895",
+  "tol": 42
+ },
+ "patchwork-panda-crochet-vest-cardigan": {
+  "base": "#b63e58",
+  "tol": 26
+ },
+ "crochet-strawberry-cardigan": {
+  "base": "#99252e",
+  "tol": 22
+ },
+ "colourful-granny-square-crochet-cardigan": {
+  "base": "#bb81a3",
+  "tol": 24
+ },
+ "crochet-poncho-with-sunburst-patterns": {
+  "base": "#e65478",
+  "tol": 22
+ },
+ "colourful-crochet-sweater-with-heart-motifs": {
+  "base": "#9779ce",
+  "tol": 20
+ },
+ "sky-cloud-crochet-cardigan": {
+  "base": "#93b1dd",
+  "tol": 42
+ },
+ "bunny": {
+  "base": "#c21320",
+  "tol": 22,
+  "box": [
+   0.36,
+   0.4,
+   0.61,
+   0.55
+  ]
+ },
+ "crochet-cute-doll-with-daisy": {
+  "base": "#c18084",
+  "tol": 22
+ },
+ "heart-stick": {
+  "base": "#bc1819",
+  "tol": 20
+ },
+ "cute-panda": {
+  "base": "#222026",
+  "dark": true,
+  "box": [
+   0.17,
+   0.2,
+   0.78,
+   0.84
+  ]
+ },
+ "crochet-purple-bird-with-flower": {
+  "base": "#7d2278",
+  "tol": 22
+ },
+ "crochet-yellow-bird-with-sun-flower": {
+  "base": "#d89c1e",
+  "tol": 15,
+  "box": [
+   0.28,
+   0.25,
+   0.77,
+   0.6
+  ]
+ },
+ "crochet-blue-bird-with-flower": {
+  "base": "#8da0b9",
+  "tol": 30,
+  "min": 7,
+  "box": [
+   0.31,
+   0.38,
+   0.81,
+   0.72
+  ]
+ },
+ "crochet-pink-bird-with-tulip-flower": {
+  "base": "#ce8c8c",
+  "tol": 20,
+  "box": [
+   0.19,
+   0.39,
+   0.66,
+   0.7
+  ],
+  "min": 8
+ },
+ "crochet-bunny-in-red-hood": {
+  "base": "#76131d",
+  "tol": 20
+ },
+ "crochet-duck-doll-with-scarf": {
+  "base": "#d888a9",
+  "tol": 20
+ },
+ "blue-penguin-crochet-plush": {
+  "base": "#4494d3",
+  "tol": 42
+ },
+ "crochet-radha-and-krishna": {
+  "base": "#b0225b",
+  "tol": 18
+ },
+ "crochet-teddy-bear-with-baby-doll": {
+  "base": "#5d8e17",
+  "tol": 20,
+  "box": [
+   0,
+   0.46,
+   0.28,
+   0.76
+  ]
+ },
+ "crochet-pink-love-teddy": {
+  "base": "#e568ac",
+  "tol": 18
+ },
+ "rose-purse": {
+  "base": "#fc7893",
+  "tol": 36
+ },
+ "crochet-frog-tote-bag": {
+  "base": "#4d7e39",
+  "tol": 22,
+  "box": [
+   0.15,
+   0.33,
+   0.91,
+   0.87
+  ]
+ },
+ "colourful-crochet-tote-bag": {
+  "base": "#fde86d",
+  "tol": 16,
+  "box": [
+   0.24,
+   0,
+   0.86,
+   0.41
+  ]
+ },
+ "crochet-tote-bag-with-frog-and-stars": {
+  "base": "#84a9eb",
+  "tol": 42
+ },
+ "crochet-tote-with-heart-motifs": {
+  "base": "#aa1214",
+  "tol": 18
+ },
+ "crochet-tote-bag-with-smiley-faces": {
+  "base": "#e9b14e",
+  "tol": 18,
+  "box": [
+   0.15,
+   0.41,
+   0.9,
+   0.84
+  ]
+ },
+ "crochet-heart-tote-bag": {
+  "base": "#c90b18",
+  "tol": 18
+ },
+ "crochet-rose-handbag": {
+  "base": "#ff7d8d",
+  "tol": 36,
+  "box": [
+   0.1,
+   0.3,
+   0.85,
+   0.82
+  ]
+ },
+ "crochet-rose-handbag-design-2": {
+  "base": "#e73245",
+  "tol": 30,
+  "box": [
+   0.1,
+   0.4,
+   0.85,
+   0.84
+  ]
+ },
+ "crochet-blue-flower-tote-bag": {
+  "base": "#3e64d2",
+  "tol": 42
+ },
+ "red-crochet-crossbody-bag": {
+  "base": "#d80c24",
+  "tol": 18
+ },
+ "open-tulip": {
+  "base": "#31599d",
+  "tol": 42
+ },
+ "heart-plant": {
+  "base": "#8c1718",
+  "tol": 20
+ },
+ "valentine-pot": {
+  "base": "#a70818",
+  "tol": 18,
+  "box": [
+   0,
+   0,
+   1,
+   0.56
+  ]
+ },
+ "gloves": {
+  "base": "#551219",
+  "tol": 22
+ },
+ "close-tulip": {
+  "base": "#901e29",
+  "tol": 36,
+  "box": [
+   0,
+   0.25,
+   1,
+   0.68
+  ]
+ },
+ "flower-bouquet": {
+  "base": "#549bd0",
+  "tol": 42
+ },
+ "flower-pot": {
+  "base": "#e2ab40",
+  "tol": 18,
+  "box": [
+   0.15,
+   0.08,
+   0.8,
+   0.6
+  ]
+ },
+ "panda-bouquet": {
+  "base": "#e87b85",
+  "tol": 22,
+  "box": [
+   0.3,
+   0.24,
+   0.85,
+   0.53
+  ]
+ },
+ "stitch-plushie": {
+  "base": "#2e92d8",
+  "tol": 42
+ }
+}

@@ -27,6 +27,7 @@
     <script src="/js/site-theme.js"></script>
     <link rel="stylesheet" href="/css/output.css?v=<%= assetVersion %>">
     <link rel="stylesheet" href="/css/admin.css?v=<%= assetVersion %>">
+    <% if (typeof shopAdminPage !== "undefined" && shopAdminPage) { %><link rel="stylesheet" href="/css/shop-admin.css?v=<%= assetVersion %>"><% } %>
   </head>
   <body>
     <%- include("../includes/navbar.ejs") %>
@@ -38,5 +39,6 @@
     <script src="/js/script.js?v=<%= assetVersion %>" defer></script>
     <script src="/js/site.js?v=<%= assetVersion %>" defer></script>
     <% if (typeof adminSettingsPage !== "undefined" && adminSettingsPage) { %><script src="/js/admin-settings.js?v=<%= assetVersion %>" defer></script><% } %>
+    <% if (typeof shopAdminPage !== "undefined" && shopAdminPage) { %><script src="/shop-assets/tint.js?v=<%= assetVersion %>" defer></script><script src="/js/shop-admin.js?v=<%= assetVersion %>" defer></script><% } %>
   </body>
 </html>
